@@ -158,9 +158,7 @@ Für die Generierung von Trend-Diagrammen wurde die Bibliothek JFreeChart
 
 Eine Übersicht des CCU-Historians ist in der folgenden Abbildung zu finden:
 
-![CCU-Historian Funktionsübersicht](https://github.com/mdzio/ccu-historian/wiki/media/functional-overview.svg)
-
-![CCU-Historian Funktionsübersicht](./media/cover.png)
+![CCU-Historian Funktionsübersicht](./media/functional-overview.png)
 
 Neben der Grundfunktionalität eines Langzeitarchivs, wie sie bereits in 
 der Einleitung beschrieben worden ist,  bietet der CCU-Historian 
