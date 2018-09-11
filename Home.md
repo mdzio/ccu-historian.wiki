@@ -160,6 +160,8 @@ Eine Übersicht des CCU-Historians ist in der folgenden Abbildung zu finden:
 
 ![CCU-Historian Funktionsübersicht](./media/functional-overview.svg)
 
+![CCU-Historian Funktionsübersicht](./media/cover.png)
+
 Neben der Grundfunktionalität eines Langzeitarchivs, wie sie bereits in 
 der Einleitung beschrieben worden ist,  bietet der CCU-Historian 
 zusätzliche Möglichkeiten, die im Folgenden beschrieben werden.
