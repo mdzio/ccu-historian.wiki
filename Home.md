@@ -1,4 +1,4 @@
-<div style="text-align: center">
+<center>
 
 # CCU-Historian Handbuch
 
@@ -6,7 +6,7 @@ Langzeitarchiv für die Zentrale (CCU) des Hausautomations-Systems HomeMatic
 
 ![](./media/cover.png)
 
-</div>
+</center>
 
 # Inhalt
 
@@ -71,8 +71,6 @@ Langzeitarchiv für die Zentrale (CCU) des Hausautomations-Systems HomeMatic
     * [Vordefinierte Variablen für die Skripte](#vordefinierte-variablen-für-die-skripte)
 * [Unterstützung](#unterstützung)
   * [Erstellung eines Fehlerprotokolls](#erstellung-eines-fehlerprotokolls)
-* [Anhang](#anhang)
-  * [Änderungshistorie](#änderungshistorie)
 
 # Einleitung
 
@@ -160,11 +158,15 @@ und/oder Trend-Diagrammen erstellen.
 Für die Generierung von Trend-Diagrammen wurde die Bibliothek JFreeChart
 (<http://www.jfree.org/jfreechart/>) verwendet.
 
-# Zusätzliche Funktionalität
+# Funktionsübersicht
 
-Neben der Grundfunktionalität eines Langzeitarchivs bietet der
-CCU-Historian zusätzliche Möglichkeiten, die im Folgenden beschrieben
-sind.
+Eine Übersicht des CCU-Historians ist in der folgenden Abbildung zu finden:
+
+![CCU-Historian Funktionsübersicht](media/functional-overview.svg)
+
+Neben der Grundfunktionalität eines Langzeitarchivs, wie sie bereits in 
+der Einleitung beschrieben worden ist,  bietet der CCU-Historian 
+zusätzliche Möglichkeiten, die im Folgenden beschrieben werden.
 
 ## Vorverarbeitung aller Wertaktualisierungen
 
@@ -238,8 +240,8 @@ Folgende Konfigurationsoptionen müssen zum Beispiel für eine
 Zwischenspeicherung von einem Tag gesetzt werden:
 ```
 logSystem.fileLevel=Level.OFF
-historian.metaCycle=24\*60\*60\*1000
-historian.bufferTime=24\*60\*60\*1000
+historian.metaCycle=24*60*60*1000
+historian.bufferTime=24*60*60*1000
 ```
 ## Meldungsanalyse
 
@@ -421,7 +423,7 @@ wird durch die Konfigurationsoptionen `database.dir`
 (Standardeinstellung **./data**) und `database.name`
 (Standardeinstellung **history**) vorgegeben. Die Dateiendung ist immer
 `.mv.db`. Daraus resultiert dann der vollständige Dateipfad
-*\<Installationsverzeichnis vom CCU-Historian\>`/data/history.mv.db`.
+\<Installationsverzeichnis vom CCU-Historian\>`/data/history.mv.db`.
 
 Mit einer einfachen Dateikopie kann das komplette Archiv an anderer
 Stelle gesichert werden. Der CCU-Historian darf während des Kopierens
@@ -1231,25 +1233,25 @@ Komprimiert die Zeitreihen erneut (s.a. [Vorverarbeitung aller Wertaktualisierun
 
 Das interne Datenmodell der HomeMatic CCU sieht in groben Zügen wie
 folgt aus: Jedes an der CCU angeschlossene Gerät besitzt eine eindeutige
-Serien-Nummer. Jedes Gerät stellt eine Anzahl an Kanälen zur Verfügung,
-die über eine Kanal-Nummer identifiziert werden. Jeder Kanal besitzt
+Seriennummer. Jedes Gerät stellt eine Anzahl an Kanälen zur Verfügung,
+die über eine Kanalnummer identifiziert werden. Jeder Kanal besitzt
 eine Anzahl an Datenpunkten, die über ihren Namen identifiziert werden.
 Um einen Datenpunkt eindeutig zu identifizieren wird also die
-Serien-Nummer des Geräts, die Kanal-Nummer und der Name des Datenpunktes
+Seriennummer des Geräts, die Kanalnummer und der Name des Datenpunktes
 benötigt.
 
 Mit diesen Informationen legt der CCU-Historian eine Tabelle für jeden
 Datenpunkt an. In dieser wird dann die gesamte Historie des Datenpunktes
 gespeichert. Der Tabellenname wird nach folgender Regel für numerische
 (Logikwert, Werteliste, Zahl, Alarm) Datenpunkte generiert:
-**D**\_*Schnittstellenname***\_***Kanalname***\_***Datenpunkt*
+**D**\_*Schnittstellenname*\_*Seriennummer*\_*Kanalnummer*\_*Datenpunkt*
 
 Für Datenpunkte vom Typ Zeichenkette gilt folgende Regel:
-**C**\_*Schnittstellenname***\_***Kanalname***\_***Datenpunkt*
+**C**\_*Schnittstellenname*\_*Seriennummer*\_*Kanalnummer*\_*Datenpunkt*
 
-Der Schnittstellenname ist z.B. **BidCos\_RF**, **BidCos\_Wired** oder
-**System**. Alle nicht alphanumerischen Zeichen werden durch einen
-Unterstrich (**\_**) ersetzt.
+Der Schnittstellenname ist z.B. `BidCos_RF`, `BidCos_Wired` oder
+`System`. Alle nicht alphanumerischen Zeichen werden durch einen
+Unterstrich (`_`) ersetzt.
 
 Eine Historientabelle besitzt folgenden Aufbau:
 
@@ -1272,23 +1274,28 @@ Eine Historientabelle besitzt folgenden Aufbau:
 <tr class="even">
 <td>2</td>
 <td>VALUE</td>
-<td>DOUBLE (numerischer Datenpunkte) VARCHAR (Zeichenkettendatenpunkte)</td>
+<td>DOUBLE (numerischer Datenpunkte)<br/>
+VARCHAR (Zeichenkettendatenpunkte)</td>
 <td>Wert</td>
 </tr>
 <tr class="odd">
 <td>3</td>
 <td>STATE</td>
 <td>INTEGER</td>
-<td><p>Status:</p>
-<p>1=Der Wert wurde durch ein Event von der CCU übermittelt.</p></td>
+<td>
+
+Status: 3 \
+(s.a. [Zustände von archivierten Messwerten](#zustände-von-archivierten-messwerten))
+
+</td>
 </tr>
 </tbody>
 </table>
 
-Die Tabelle zu einem Datenpunkt wird erst dann angelegt, wenn der erste
-Datensatz beim CCU-Historian eintrifft.
+**Die Tabelle zu einem Datenpunkt wird erst dann angelegt, wenn die erste
+Aktualisierung des Wertes, beim CCU-Historian eintrifft.**
 
-Alle Datenpunkte mit den Namen RAIN\_COUNTER oder SUNSHINEDURATION
+Alle Datenpunkte mit den Namen `RAIN_COUNTER` oder `SUNSHINEDURATION`
 werden als Zähler behandelt, die nur bis zu einem Maximalwert zählen und
 dann überlaufen. Der CCU-Historian bemerkt diese Überläufe und
 korrigiert automatisch alle nachfolgenden Werte.
@@ -1300,24 +1307,24 @@ eindeutige Objekt-Identifikation (eine Zahl) referenziert. Diese ID
 ändert sich auch bei Umbenennung der Variable nicht. Der CCU-Historian
 nutzt diesen Umstand, um einen eindeutigen Tabellennamen im folgenden
 Format zu generieren:
-**D\_***Schnittstellenname***\_***SystemvariablenID* **\_VALUE**
+**D**\_*Schnittstellenname*\_*SystemvariablenID*\_*VALUE*
 
 Für Systemvariablen vom Datentyp Zeichenkette gilt folgende Regel:
-**C\_***Schnittstellenname***\_***SystemvariablenID* **\_ VALUE**
+**C**\_*Schnittstellenname*\_*SystemvariablenID*\_*VALUE*
 
-Der Schnittstellenname ist z.B. **SysVar**.
+Der Schnittstellenname ist i.d.R. `SysVar`.
 
 Die angelegten Tabellen haben denselben Aufbau wie die Historientabellen
-der Gerätedatenpunkte (s.a. Abschnitt 6.1). Falls der Datentyp einer
+der Gerätedatenpunkte (s.a. [Historientabellen für Gerätedatenpunkte](#historientabellen-für-gerätedatenpunkte)). Falls der Datentyp einer
 bestehenden Systemvariable zwischen numerisch (Logikwert, Werteliste,
 Zahl, Alarm) und Zeichenkette wechselt, so wird für diese Systemvariable
 eine zweite Tabelle angelegt, um den geänderten Datentyp speichern zu
-können. Das Feld *TABLE\_NAME* in der Tabelle *DATA\_POINTS* gibt immer
+können. Das Feld `TABLE_NAME` in der Tabelle `DATA_POINTS` gibt immer
 den jeweils gültigen Tabellennamen an.
 
 Die Werte der Systemvariablen werden zyklisch vom CCU-Historian
 abgefragt. Die Zykluszeit wird mit der Konfigurationsoption
-*historian.sysVarDataCycle* gesetzt. Wenn sich der Wert einer
+`historian.sysVarDataCycle` gesetzt. Wenn sich der Wert einer
 Systemvariablen zwischen zwei Abfragen ändert, so wird der tatsächliche
 Zeitpunkt der Änderung abgespeichert. Wenn sich der Wert mehrmals
 zwischen zwei Abfragen ändert, so kann nur die letzte Änderung ermittelt
@@ -1327,7 +1334,7 @@ sollte nicht eingestellt werden.
 ## Tabelle DATA\_POINTS mit Meta-Informationen
 
 Für jeden Datenpunkt pflegt der CCU-Historian einen Eintrag in der
-Tabelle *DATA\_POINTS*. Die Tabelle hat folgenden Aufbau:
+Tabelle `DATA_POINTS`. Die Tabelle hat folgenden Aufbau:
 
 <table>
 <thead>
@@ -1397,72 +1404,72 @@ Tabelle *DATA\_POINTS*. Die Tabelle hat folgenden Aufbau:
 <td>10</td>
 <td>TAB_ORDER</td>
 <td>INT</td>
-<td><p>Für die Beschreibung der Spalten 9 bis 17 wird auf die Dokumentation der <a href="http://www.homematic.com/fileadmin/pdfs/einleitungen/HM_XmlRpc_V1_502__2_.pdf">XML-RPC-Schnittstelle</a> verwiesen (Abschnitt 3.2).</p>
-<p>Bei Systemvariablen werden die Felder 11, 12, 13, 15, 17 mit Informationen aus der Logikschicht der CCU gefüllt.</p></td>
+<td><p>Für die Beschreibung der Spalten 10 bis 18 wird auf die Dokumentation der <a href="https://www.eq-3.de/Downloads/eq3/download%20bereich/hm_web_ui_doku/HM_XmlRpc_API.pdf">XML-RPC-Schnittstelle</a> verwiesen (Abschnitt 3.2).</p>
+<p>Bei Systemvariablen werden die Felder 12, 13, 14, 16, 18 mit Informationen aus der Logikschicht der CCU gefüllt.</p></td>
 </tr>
 <tr class="odd">
 <td>11</td>
 <td>MAXIMUM</td>
 <td>DOUBLE</td>
-<td></td>
+<td>s.o.</td>
 </tr>
 <tr class="even">
 <td>12</td>
 <td>UNIT</td>
 <td>VARCHAR</td>
-<td></td>
+<td>s.o.</td>
 </tr>
 <tr class="odd">
 <td>13</td>
 <td>MINIMUM</td>
 <td>DOUBLE</td>
-<td></td>
+<td>s.o.</td>
 </tr>
 <tr class="even">
 <td>14</td>
 <td>CONTROL</td>
 <td>VARCHAR</td>
-<td></td>
+<td>s.o.</td>
 </tr>
 <tr class="odd">
 <td>15</td>
 <td>OPERATIONS</td>
 <td>INT</td>
-<td></td>
+<td>s.o.</td>
 </tr>
 <tr class="even">
 <td>16</td>
 <td>FLAGS</td>
 <td>INT</td>
-<td></td>
+<td>s.o.</td>
 </tr>
 <tr class="odd">
 <td>17</td>
 <td>TYPE</td>
 <td>VARCHAR</td>
-<td></td>
+<td>s.o.</td>
 </tr>
 <tr class="even">
 <td>18</td>
 <td>DEFAULT_VALUE</td>
 <td>DOUBLE</td>
-<td></td>
+<td>s.o.</td>
 </tr>
 </tbody>
 </table>
 
 Wenn vom CCU-Historian Werte von einem unbekannten Gerätedatenpunkt
 empfangen werden, werden als erstes die Spalten 1 bis 6 und 9 in der
-Tabelle *DATA\_POINTS* gefüllt und eine neue Historientabelle angelegt.
+Tabelle `DATA_POINTS` gefüllt und eine neue Historientabelle angelegt.
 Dadurch können die empfangenen Werte sofort in die Datenbank
 weggeschrieben werden. In einem separaten Arbeitszyklus (s.a.
-Konfigurationsoption *historian.metaCycle*) werden die
+Konfigurationsoption `historian.metaCycle`) werden die
 Meta-Informationen in den restlichen Spalten nachgepflegt.
 
 Die Meta-Informationen von Systemvariablen werden kontinuierlich
 abgeglichen. Wenn z.B. der Name einer Systemvariablen geändert wird,
 wird der neue Name beim nächsten Zyklus automatisch nachgepflegt. Bei
-Systemvariablen wird in der Spalte *INTERFACE* der Wert *SysVar*
+Systemvariablen wird in der Spalte `INTERFACE` der Wert `SysVar`
 eingetragen.
 
 Eventuelle weitere, hier nicht dokumentierte Tabellen werden vom
@@ -1472,62 +1479,67 @@ des CCU-Historians ändern oder nicht mehr vorhanden sein.
 ## Beispiele für SQL-Anfragen
 
 Alle am 22.1.2011 gesendeten Helligkeitswerte des Bewegungsmelders mit
-der Serien-Nummer GEQ0126000 sortiert nach dem Zeitstempel abfragen:
+der Seriennummer GEQ0126000 sortiert nach dem Zeitstempel abfragen:
 
-SELECT \* FROM V\_GEQ0126000\_1\_BRIGHTNESS WHERE TS\>='2011-01-22' AND
-TS\<'2011-01-23' ORDER BY TS
+```
+SELECT * FROM V_GEQ0126000_1_BRIGHTNESS WHERE TS>='2011-01-22' AND TS<'2011-01-23' ORDER BY TS
+```
 
 Die minimale und maximale Helligkeit an diesem Tag abfragen:
 
-SELECT MIN(VALUE), MAX(VALUE) FROM V\_GEQ0126000\_1\_BRIGHTNESS WHERE
-TS\>='2011-01-22' AND TS\<'2011-01-23'
+```
+SELECT MIN(VALUE), MAX(VALUE) FROM V_GEQ0126000_1_BRIGHTNESS WHERE TS>='2011-01-22' AND TS<'2011-01-23'
+```
 
 Anzahl der Kommunikationsstörungen an diesem Tag mit diesem Gerät:
 
-SELECT COUNT(\*) FROM V\_GEQ0126000\_0\_UNREACH WHERE VALUE\<\>0.0 AND
-TS\>='2011-01-22' AND TS\<'2011-01-23'
+```
+SELECT COUNT(*) FROM V_GEQ0126000_0_UNREACH WHERE VALUE<>0.0 AND TS>='2011-01-22' AND TS<'2011-01-23'
+```
 
 Die zuletzt vom Gerät übermittelte (also aktuelle) Helligkeit:
 
-SELECT \* FROM V\_GEQ0126000\_1\_BRIGHTNESS WHERE TS=(SELECT MAX(TS)
-FROM V\_GEQ0126000\_1\_BRIGHTNESS)
+```
+SELECT * FROM V_GEQ0126000_1_BRIGHTNESS WHERE TS=(SELECT MAX(TS) FROM V_GEQ0126000_1_BRIGHTNESS)
+```
 
 Den Helligkeitsverlauf vom 22.1.2011 als CSV-Datei exportieren. Die
-Datei wird im Verzeichnis von der Datei ccu-historian.exe erstellt.
+Datei wird im Verzeichnis von der Datei `ccu-historian.exe` erstellt.
 Verwendete Hochkommas im SQL-Ausdruck müssen verdoppelt werden:
 
-CALL CSVWRITE ('Helligkeitsverlauf.csv', 'SELECT \* FROM
-V\_GEQ0126000\_1\_BRIGHTNESS WHERE TS\>=''2011-01-22'' AND
-TS\<''2011-01-23'' ORDER BY TS')
+```
+CALL CSVWRITE ('Helligkeitsverlauf.csv', 'SELECT * FROM V_GEQ0126000_1_BRIGHTNESS WHERE TS>=''2011-01-22'' AND TS<''2011-01-23'' ORDER BY TS')
+```
 
-Anmerkung: Über die Web-Schnittstelle des CCU-Historians (s.a. Abschnitt
-7) können auch CSV-Daten exportiert werden.
+**Anmerkung:** Über die Web-Schnittstelle des CCU-Historians (s.a. [Web-Schnittstelle](#web-schnittstelle)) können auch CSV-Daten exportiert werden.
 
 Eine Auflistung aller vorhandenen Historien-Tabellen liefert folgender
 SQL-Ausdruck:
 
-SELECT TABLE\_NAME FROM INFORMATION\_SCHEMA.TABLES WHERE TABLE\_NAME
-LIKE 'V\\\_%'
+```
+SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME LIKE 'V\\_%'
+```
 
 Die Existenz einer Tabelle kann mit folgender Abfrage festgestellt
 werden. Sie liefert einen Wert ungleich 0, falls die angegebene Tabelle
-*V\_GEQ0126000\_1\_BRIGHTNESS* existiert:
+`V_GEQ0126000_1_BRIGHTNESS` existiert:
 
-SELECT COUNT(\*) FROM INFORMATION\_SCHEMA.TABLES WHERE
-TABLE\_NAME='V\_GEQ0126000\_1\_BRIGHTNESS'
+```
+SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME='V_GEQ0126000_1_BRIGHTNESS'
+```
 
 ## Web-Bedienschnittstelle
 
 Auf die Web-Bedienschnittstelle der Datenbank kann lokal mit der
 Web-Adresse <http://localhost:8082> zugegriffen werden. Dazu muss die
-Konfigurationsoption *database.webEnable=true* gesetzt sein. Falls der
+Konfigurationsoption `database.webEnable=true` gesetzt sein. Falls der
 Zugriff auch von anderen Rechnern aus erlaubt sein soll, so muss die
-Option *database.webAllowOthers=true* zusätzlich gesetzt werden.
+Option `database.webAllowOthers=true` zusätzlich gesetzt werden.
 
 Für den Zugriff auf die Datenbank muss als erstes eine Anmeldung
 erfolgen. Die Angaben für *JDBC URL*, *Benutzername* und *Passwort*
-hängen von den Konfigurationsoptionen *database.dir*, *database.name*,
-*database.user* und *database.password* ab. Wenn die Standardwerte für
+hängen von den Konfigurationsoptionen `database.dir`, `database.name`,
+`database.user` und `database.password` ab. Wenn die Standardwerte für
 diese Optionen verwendet werden, ist der Anmelde-Dialog wie folgt
 auszufüllen:
 
@@ -1545,9 +1557,9 @@ ausgeführten SQL-Ausdrücken angezeigt.
 Die eingebettete Datenbank unterstützt das PostgreSQL-Netzwerkprotokoll.
 Dadurch kann der PostgreSQL-ODBC-Treiber auch für den Zugriff auf die
 CCU-Historian-Datenbank verwendet werden. In der Konfiguration muss die
-Option *database.pgEnable=true* gesetzt sein. Falls der Zugriff auch von
+Option `database.pgEnable=true` gesetzt sein. Falls der Zugriff auch von
 anderen Rechnern aus erlaubt sein soll, so muss die Option
-*database.pgAllowOthers=true* zusätzlich gesetzt werden.
+`database.pgAllowOthers=true` zusätzlich gesetzt werden.
 
 Der PostgreSQL-ODBC-Treiber ist unter folgender URL zu finden:
 <http://www.postgresql.org/ftp/odbc/versions>
@@ -1577,7 +1589,7 @@ werden. Die Einstellungen sind wie folgt zu setzen:
 Das Feld *Database* setzt den Dateinamen (ohne Endung) der Datenbank.
 Dieser muss eventuell als absoluter Pfad angegeben werden. Zum Beispiel
 muss er für eine CCU-Historian-Installation unter Linux im Verzeichnis
-/opt/ccuhistorian wie folgt lauten: /opt/ccu-historian/data/history
+*/opt/ccuhistorian* wie folgt lauten: */opt/ccu-historian/data/history*
 
 # Web-Schnittstelle
 
@@ -3520,324 +3532,3 @@ Installationsverzeichnis des CCU-Historians erstellt. Die Log-Dateien
 können mit diesen Einstellungen bis zu 50 MByte an Festplattenplatz
 verbrauchen. Für die Fehlersuche sind auch die Log-Meldungen **vor**
 Auftreten des Fehlers notwendig.
-
-# Anhang
-
-## Änderungshistorie
-
-<table>
-<thead>
-<tr class="header">
-<th>Version</th>
-<th>Änderungen / Hinweise</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>V0.1.0</td>
-<td><ul>
-<li><p>Erste öffentliche Version mit der Basisfunktionalität</p></li>
-</ul></td>
-</tr>
-<tr class="even">
-<td>V0.2.0</td>
-<td><ul>
-<li><p>Neue Tabelle <em>DATA_POINTS</em> mit Meta-Informationen zu den Datenpunkten</p></li>
-<li><p>Neue Web-Schnittstelle:</p>
-<ul>
-<li><p>Standardsatz an Web-Seiten zur Erkundung der Datenpunkte und Trend-Darstellung</p></li>
-<li><p>Export von Zeitreihen im CSV-Format</p></li>
-<li><p>Generierung von Trend-Diagrammen</p></li>
-</ul></li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td>V0.2.1</td>
-<td><ul>
-<li><p>Überläufe von Zählern (wie z.B. RAIN_COUNTER oder SUNSHINEDURATION) werden behandelt.</p></li>
-</ul></td>
-</tr>
-<tr class="even">
-<td>V0.3.0</td>
-<td><ul>
-<li><p>Die Systemvariablen der CCU werden zyklisch erkundet und mit Meta-Informationen in der Tabelle <em>DATA_POINTS</em> abgelegt.</p></li>
-<li><p>Die aktuellen Werte der Systemvariablen werden in Historientabellen abgelegt.</p></li>
-<li><p>Zu Gerätedatenpunkten werden die vom Benutzer vergebenen Kanalnamen ermittelt.</p></li>
-<li><p>Neue Konfigurationsoption: <em>historian.sysVarDataCycle</em></p></li>
-<li><p>Bei einem Update einer älteren Installation wird die Tabelle <em>DATA</em>_<em>POINTS</em> gelöscht und neu erstellt.</p></li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td>V0.3.1</td>
-<td><ul>
-<li><p>Neue Konfigurationsoption: <em>ccu.disabled</em> (Betrieb ohne CCU)</p></li>
-<li><p>Etwas überarbeitete Web-Seiten.</p></li>
-<li><p>Auswertung der Konfigurationsoption <em>logSystem.fileLevel</em> korrigiert.</p></li>
-<li><p>Bessere Fehlerbehandlung wenn Systemvariablen gelöscht oder Geräte entfernt worden sind.</p></li>
-<li><p>XML-Zeichenreferenzen in den Einheiten der Datenpunkte werden dekodiert. Dies wird auch in einer schon vorhandenen Datenbank nachträglich durchgeführt.</p></li>
-</ul></td>
-</tr>
-<tr class="even">
-<td>V0.4.0</td>
-<td><ul>
-<li><p>Neue Konfigurationsoptionen: <em>ccu.historianAddress, webServer.historianAddress</em> (Das Setzen dieser Option ist nur sinnvoll, wenn der CCU-Historian-Rechner über mehrere Netzwerkschnittstellen (z.B. auch VPN-Verbindungen) verfügt.)</p></li>
-<li><p>Generierung von Trend-Diagrammen über die Web-Schnittstelle mit mehreren Datenpunkten</p></li>
-<li><p>Web-Seite zur interaktiven Darstellung von Trend-Diagrammen</p></li>
-<li><p>Einfacher Passwortschutz der Web-Seiten</p></li>
-<li><p>Fehlerkorrekturen: Umlaute auf den Web-Seiten, Link zur Datenbank</p></li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td>V0.4.0+HF</td>
-<td><ul>
-<li><p>Fehler bei der Behandlung von abgelaufenen Web-Sitzungen behoben</p></li>
-</ul></td>
-</tr>
-<tr class="even">
-<td>V0.5.0</td>
-<td><ul>
-<li><p>Datenpunkte und Systemvariablen vom Typ Zeichenkette werden archiviert.</p></li>
-<li><p>Zeitstempelbehandlung von Systemvariablen überarbeitet.</p></li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td>V0.5.1</td>
-<td><ul>
-<li><p>Steuerzeichen (z.B. \t, \n, usw.) in Zeichenkettensystemvariablen werden unterstützt.</p></li>
-</ul></td>
-</tr>
-<tr class="even">
-<td>V0.6.0</td>
-<td><ul>
-<li><p>Verschiedene Trend-Darstellungsformen können definiert und je Trend-Generierung ausgewählt werden.</p></li>
-<li><p>Die zu verwendende Konfigurationsdatei kann über einen Startparameter angegeben werden.</p></li>
-<li><p>Der Bereich der Zeitachse wird auf den Abfragezeitraum gesetzt und orientiert sich nicht mehr an den tatsächlich vorhandenen Daten.</p></li>
-<li><p>Trendkurven werden ab dem letzten vorhandenen Datensatz bis zur aktuellen Zeit horizontal verlängert.</p></li>
-<li><p>Die Standardfarben der Kurven sind dunkler.</p></li>
-<li><p>Zusätzlich zu den drei Standard-XMLRPC-Schnittstellen einer CCU können beliebig viele zusätzliche XMLRPC-Schnittstellen abgefragt und archiviert werden.</p></li>
-<li><p>Zeitstempel von Systemvariablen, die mehr als 30 Minuten in der Zukunft liegen, werden verworfen und durch die aktuelle Zeit ersetzt.</p></li>
-<li><p>Filterbare Datenpunktliste nach einer Vorlage des Benutzers <em>impedance</em> aus dem FHZ-Forum.</p></li>
-<li><p>Die Schriften auf den Web-Seiten des CCU-Historians wurde etwas verkleinert.</p></li>
-<li><p>Für die bessere Anbindung von <a href="http://de.wikipedia.org/wiki/Ajax_(Programmierung)">AJAX</a>-Anwendungen wurde der CCU-Historian um eine <a href="http://json-rpc.org/">JSON-RPC</a>-Schnittstelle erweitert.</p></li>
-<li><p>Über den CCU-Historian können nun auch Datenpunkte in Geräten bzw. in der CCU geändert werden.</p></li>
-<li><p>Neue Konfigurationsoption: <em>ccu.writeAccess</em> (Schreibzugriff auf die CCU erlauben)</p></li>
-<li><p>Mehr Informationen auf der Details-Seite zu einem Datenpunkt.</p></li>
-<li><p>Jeder Datenpunkt besitzt nun die zusätzlichen Eigenschaften &quot;Inaktiv&quot; und &quot;Versteckt&quot;. Versteckte Datenpunkte werden in der Datenpunktübersicht nicht angezeigt. Inaktive Datenpunkte werden nicht archiviert. Eine neue Web-Seite zur Konfiguration dieser Eigenschaften wurde erstellt.</p></li>
-<li><p>Datenpunkte, die Fehler generieren, werden auf inaktiv gesetzt.</p></li>
-<li><p>Der Export von Zeitreihen, die Generierung von Trend-Diagrammen und die JSON-RPC Schnittstelle können durch Schlüsselwörter geschützt werden.</p></li>
-<li><p>Auf der neuen Web-Seite <em>Werkzeuge</em> werden Funktionen bereitgestellt, um Historien von Datenpunkten zu leeren oder zu kopieren.</p></li>
-<li><p>Auf der Web-Seite <em>Trend-Darstellung</em> werden zusätzliche Datumsformate akzeptiert.</p></li>
-<li><p>Die Web-Seiten und die Datei ccu-historian.exe besitzen nun ein kleines Icon.</p></li>
-<li><p>Auf der Web-Seite <em>Trend-Darstellung</em> wird nun die Länge des aktuellen Zeitbereichs angezeigt. Die Zeitbereichslänge kann nun durch Addition oder Subtraktion mehrerer Komponenten angegeben werden.</p></li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td>V0.7.0</td>
-<td><ul>
-<li><p>Die vom CCU-Historian verwendeten Netzwerk-Ports können nun alle angepasst werden. Neue Konfigurationsoptionen: <em>database.webPort</em>, <em>database.tcpPort</em>, <em>database.pgPort, ccu.historianRpcPort</em></p></li>
-<li><p>Abschnitt 7.5 zum Handbuch hinzugefügt.</p></li>
-<li><p>Speicher- und Performance-Optimierungen bei der Abfrage und Darstellung von großen Datenmengen.</p></li>
-<li><p>Aktualisierung des <em>Groovy</em>-Compilers auf die Version 2.0 und der <em>H2 Database Engine</em> auf die Version 1.3.170.</p></li>
-<li><p>Neue Abschnitte 4.5 <em>Firewall-Einstellungen</em> zum Handbuch hinzugefügt.</p></li>
-<li><p><strong>Umstellung auf das BIN-RPC-Protokoll für die Geräteschnittstellen.</strong> Ab dieser Version wird z.B. CUxD nativ unterstützt.</p></li>
-<li><p>Multi-CCU-Betrieb für die gleichzeitige Archivierung von bis zu 10 Zentralen.</p></li>
-<li><p>Neue Konfigurationsoption: <em>logSystem.binRpcLevel</em> (zusätzlicher Filter für die BINRPC-Schnittstelle)</p></li>
-<li><p>Der Tabellenname für die Historie eines Datenpunktes wird nun wie folgt gebildet: <strong>D</strong>_<em>Schnittstellenname</em><strong>_</strong><em>Kanalname</em><strong>_</strong><em>Datenpunkt</em> für numerische Zeitreihen, bzw. mit dem Prefix <strong>C</strong>_ , wenn der Wert des Datenpunktes als Zeichenkette gespeichert wird. Die Einbeziehung des Schnittstellennamens ist nötig, damit bei einem Multi-CCU-Betrieb die Tabellennamen eindeutig sind.</p></li>
-<li><p>Neuen Abschnitt 4.2 <em>Konfiguration der angeschlossenen Geräte</em> hinzugefügt.</p></li>
-<li><p>Aktualisierung der eingebetteten JFreeChart-Bibliothek auf die Version 1.0.17.</p></li>
-<li><p>Kleinbuchstaben im Dateinamen werden nun beim CSV-Export (csv.gy) zugelassen.</p></li>
-<li><p>Über die JSON-RPC Schnittstelle werden die Eigenschaften eines Datenpunktes anders strukturiert zurückgegeben (s.a. Abschnitt 7.2).</p></li>
-</ul></td>
-</tr>
-<tr class="even">
-<td>V0.7.1</td>
-<td><ul>
-<li><p>Abschnitt 4.3 Firewall-Einstellungen korrigiert</p></li>
-<li><p>Fehler bei der Behandlung der Minimum- und Maximum-Eigenschaften von Zeichenkettendatenpunkten behoben.</p></li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td>V0.7.2</td>
-<td><ul>
-<li><p>Systemvariablen, die in Skripten mit sysvar.<strong>Variable</strong>(newValue) auf einen neuen Wert gesetzt werden, ändern <strong>nicht</strong> ihren Zeitstempel. Dieser Umstand wird nun vom CCU-Historian erkannt und der falsche Zeitstempel durch die aktuelle Uhrzeit ersetzt. (Hinweis: Systemvariablen sollten immer mit der Methode sysvar.<strong>State</strong>(newValue) auf einen neuen Wert gesetzt werden.)</p></li>
-</ul></td>
-</tr>
-<tr class="even">
-<td>V0.7.3</td>
-<td><ul>
-<li><p>Fehler bei der Behandlung der DefaultValue-Eigenschaft von Zeichenkettendatenpunkten behoben.</p></li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td>V0.7.4</td>
-<td><ul>
-<li><p>Die Trend-Darstellung von Datenpunkten vom Typ ACTION (z.B. Tastendrücke) wurde angepasst. Zum Zeitpunkt der Aktion wird nun ein Symbol gezeichnet, eine Trend-Linie wird nicht mehr gezeichnet. Abschnitt 6.4 des Handbuchs wurde entsprechend aktualisiert.</p></li>
-<li><p>Einige verwendete Bibliotheken/Werkzeuge wurden aktualisiert (z.B. Datenbank, Groovy-Compiler).</p></li>
-<li><p>In einem konfigurierbaren Zeitintervall können nun automatisiert Backups der Datenbank erstellt werden (s.a. Abschnitt 4.3). Die Funktionalität wird mit der neuen Option <em>database.backup</em> konfiguriert.</p></li>
-</ul></td>
-</tr>
-<tr class="even">
-<td>V0.7.5</td>
-<td><ul>
-<li><p>Verbesserte Behandlung von Systemvariablen mit ungültigen Zeitstempeln.</p></li>
-<li><p>Zusätzliche Zeitüberwachung aller BIN-RPC-Anfragen an die CCU.</p></li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td>V0.7.6</td>
-<td><ul>
-<li><p>Umstellung auf <em>Groovy</em> v2.3 und <em>Java</em> 7, Update der <em>H2 Database Engine</em> auf v1.3.176</p></li>
-<li><p>Bei einer Neuinstallation (ohne vorhandene Datenbank) wurde die Tabelle <em>DATA_POINTS</em> nicht angelegt.</p></li>
-</ul></td>
-</tr>
-<tr class="even">
-<td>V1.0.0</td>
-<td><ul>
-<li><p>Neue Konfigurationsoption <em>devices.device1.timeout</em> für Geräte mit BIN-RPC-Schnittstellen.</p></li>
-<li><p>Anzahl der Datenbankschreibzugriffe durch Optimierungen vermindert.</p></li>
-<li><p>Für jeden Datenpunkt kann eine Vorverarbeitung aller Wertaktualisierungen aktiviert werden. Zurzeit stehen folgende Algorithmen zur Auswahl: Nur Wertaktualisierungen, die sich mindestens um einen bestimmten Betrag ändern, sollen in der Datenbank abgelegt werden (Delta Kompression). Nur Wertaktualisierungen, die einen zeitlichen Mindestabstand zur vorhergehenden Aktualisierung besitzen, sollen abgelegt werden (Zeitliche Kompression).</p></li>
-<li><p>Mit der neuen Konfigurationsoption <em>webServer.menuLinks</em> können eigene Web-Verweise (Links) zum Menü der Web-Applikation des CCU-Historians hinzugefügt werden.</p></li>
-<li><p>Dokumentiertes Beispiel für eine eigene Web-Seite hinzugefügt: Vorjahresvergleich</p></li>
-<li><p>Abschnitt 2 <em>Zusätzliche Funktionalität</em> zum Handbuch hinzugefügt.</p></li>
-<li><p>Abschnitt 7.1.6 <em>Datenpunktkonfiguration</em> ergänzt.</p></li>
-<li><p>Abschnitt 2.3 <em>Web-Server</em> und 4.5 <em>Eigene Web-Seiten</em> hinzugefügt.</p></li>
-<li><p>Bei der Generierung von Trend-Diagrammen werden nun Kurvengruppen unterstützt. Jede Kurvengruppe wird in einem eigenen Zeichenbereich dargestellt. Die einzelnen Kurvengruppen werden dann übereinander mit einer gemeinsamen Zeitachse dargestellt. Die Gruppenzuordnung eines Datenpunktes erfolgt mit dem neuen URL-Parameter <em><strong>g</strong></em>, die Höhen der Zeichenbereiche der einzelnen Gruppen können über den URL-Parameter <em><strong>gh</strong></em> gesetzt werden (s.a. Abschnitt 7.4).</p></li>
-<li><p>Zwischenspeicherung von Wertänderungen im Arbeitsspeicher (s.a. Abschnitt 2.2)</p></li>
-<li><p>Die Serien- und Kanalnummern werden nun auf der Web-Seite <em>Verwaltung Datenpunkte</em> angezeigt und können durchsucht werden.</p></li>
-<li><p>In den Log-Meldungen auf der Konsole wird das Datum der Meldung ebenfalls angezeigt.</p></li>
-<li><p>Einfachere Konfiguration der Trend-Designs (s.a. Abschnitt 7.4.1)</p></li>
-<li><p>Der CCU-Historian unterstützt nun verschiedene Kommandozeilenparameter um bereits Einstellungen vor dem Lesen der Konfigurationsdatei zu setzen und verschiedene Wartungsarbeiten durchzuführen (s.a. Abschnitt 5.1).</p></li>
-<li><p>Über Kommandozeilenparameter können verschiedene Wartungsarbeiten durchgeführt werden (s.a. Abschnitt 5.1): Aufräumen der Datenbank, Kompaktieren der Datenbank, Neuberechnen von komprimierten Zeitreihen, Speichern der kompletten Datenbank als SQL-Skript und Ausführen von SQL-Skripten</p></li>
-<li><p>Zeichenkodierung der Web-Seiten korrigiert, damit diese auch auf einem Linux-System richtig ausgeliefert werden.</p></li>
-<li><p>Bei der JSON-RPC-Schnittstelle, dem CSV-Export und der Generierung von Trend-Diagrammen kann nun auch der ISE-Name (z.B. &quot;BidCos-RF.ABC0123456:2.STATE&quot;) anstatt der Historian-ID zur Identifikation eines Datenpunktes verwendet werden.</p></li>
-<li><p>Fehler bei der Erkundung der Datenpunktnamen aus der Logikschicht der CCU behoben.</p></li>
-<li><p>Eine Java-Laufzeitumgebung in der Version 8 wird nun benötigt.</p></li>
-<li><p>Die Paketierungsart des CCU-Historians wurde geändert, wodurch er jetzt schneller startet.</p></li>
-<li><p>Die Fehlererholung wurde angepasst, sodass keine Folgefehler mehr verursacht werden.</p></li>
-<li><p>Im Handbuch wurde der Abschnitt 4.3 &quot;Fehlersuche in der Konfigurationsdatei&quot; hinzugefügt.</p></li>
-<li><p>Räume und Gewerke werden nun aus der CCU ausgelesen und in der Datenbank abgelegt. In der Datenpunktübersicht der Web-Oberfläche werden sie als zusätzliche Spalten angezeigt.</p></li>
-<li><p>Dokumentation um die Einbindung eigener Web-Seiten erweitert. (Abschnitte 2.3, 4.5 und 7.5)</p></li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td>V1.1.0beta1</td>
-<td><ul>
-<li><p><strong>Unterstützung für HM-IP Geräte</strong><br />
-Der CCU-Historian öffnet nun zusätzlich folgende Ports:</p>
-<ul>
-<li><p>2099: BIN-RPC-Server</p></li>
-<li><p>2098: XML-RPC-Server</p></li>
-<li><p>Port 2011 wird nicht mehr verwendet.</p></li>
-<li><p>Die Konfigurationsoption <em>devices.historianRpcPort</em> wurde in <em>devices.historian<strong>Bin</strong>RpcPort</em> umbenannt.</p></li>
-<li><p>Neue Konfigurationsoption <em>devices.historianXmlRpcPort</em></p></li>
-<li><p><strong>Falls eine Firewall auf dem CCU-Historian-Rechner aktiv ist muss sie entsprechend angepasst werden.</strong></p></li>
-</ul></li>
-<li><p>Events von der XMLRPC-Methode ping() werden ignoriert und verursachen nicht mehr das Anlegen eines Datenpunktes.</p></li>
-<li><p>Es werden nun mehrere Räume oder Gewerke je Datenpunkt unterstützt.</p></li>
-<li><p>Der eingebettete Web-Server unterstützt nun Cross-Origin Resource Sharing. Dadurch werden alternative Web-Frontends besser unterstützt.</p></li>
-<li><p>Anpassungen und Erweiterungen bei den Web-Seiten:</p>
-<ul>
-<li><p>Eine neue Web-Seite bietet Diagnose-Informationen an. Als erstes werden die Systemzeiten der CCUs mit der Systemzeit des CCU-Historian-Rechners verglichen.</p></li>
-<li><p>Im Menü werden wieder Verweise zu den Web-UIs der konfigurierten CCUs angeboten.</p></li>
-</ul></li>
-</ul></td>
-</tr>
-<tr class="even">
-<td>V1.1.0</td>
-<td><ul>
-<li><p>Automatisch ermittelte eigene IP-Adresse anzeigen</p></li>
-<li><p>Überwachungsmöglichkeit durch die CCU (s.a. Abschnitte 2.5 und 4.2.1)</p>
-<ul>
-<li><p>Neue Konfigurationsoptionen:</p>
-<ul>
-<li><p><em>devices.device1.watchdogProgram</em></p></li>
-<li><p><em>devices.device1.watchdogCycle</em></p></li>
-</ul></li>
-</ul></li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td>V1.1.1beta1</td>
-<td><ul>
-<li><p>Aktualisierung der eingebetteten Datenbank</p>
-<ul>
-<li><p>Die eingebettete Datenbank hat nun einen großen Versionssprung gemacht. Insbesondere gibt es Performance-Verbesserungen und ein neues Datenbankformat, das für nichtrotierende Speichermedien (SSD, Flash) optimiert ist</p></li>
-<li><p>Bei allen neuen Installationen des CCU-Historians, oder wenn die bestehende Datenbank gelöscht wird, wird das neue Datenbankformat automatisch verwendet.</p></li>
-<li><p>Eine bestehende Datenbank kann im alten Format weiter verwendet werden. Es kann allerdings zu Problemen kommen, wenn sich Fehler in der bestehenden Datenbank eingeschlichen haben (z.B. Nanosekunden von Zeitstempeln sind häufig, warum auch immer, ungültig). Die neue Datenbank-Maschine ist leider gewissenhafter und lässt beispielweise das Backup in diesem Fall fehlschlagen. Daten gehen nicht verloren.</p></li>
-<li><p>In diesem Fall muss die Datenbank mit der V1.1.0 über die Kommandozeilenoption -createscript exportiert werden. Danach die Datenbankdateien im data Verzeichnis löschen. Die Datenbank dann mit der V1.1.1 und der Option -runscript wieder herstellen. Sie wird dann automatisch im neuen Format angelegt.</p></li>
-</ul></li>
-</ul></td>
-</tr>
-<tr class="even">
-<td>V1.2.0beta1</td>
-<td><ul>
-<li><p>Nutzung der Zustände von archivierten Messwerten (s.a. Abschnitt 2.6).</p></li>
-<li><p>Weitere Algorithmen für die Datenvorverarbeitung: Mittelwert, Minimum, Maximum pro Intervall (s.a. Abschnitt 2.1 und 2.1.2). Die Intervalllänge kann beliebig gewählt werden.</p></li>
-<li><p>Stack-Trace von Ausnahmen werden ebenfalls mit Log-Level SEVERE ausgeben.</p></li>
-<li><p>Die CCU-Fehlermeldung &quot;rfd: XmlRpcClient error calling event&quot; während der Erkundung wurde behoben.</p></li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td>V1.2.0beta2</td>
-<td><ul>
-<li><p>Synology-Paket: Falsche generierte Konfiguration für ein HMWLGW</p></li>
-<li><p>Unterstützung für Zentralen ohne HM-IP-Schnittstellenprozess</p></li>
-<li><p>Bei einer Multi-CCU-Konfiguration werden alle CCUs nicht mehr aufgezeichnet, auch wenn nur eine Probleme bereitet.</p></li>
-</ul></td>
-</tr>
-<tr class="even">
-<td>V1.2.0</td>
-<td><ul>
-<li><p>Synology/RaspberryMatic/piVCCU/YAHM-Pakete: Maximalen Arbeitsspeicherverbrauch auf 192 MB erhöht.</p></li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td>V1.2.1</td>
-<td><ul>
-<li><p>Abschnitt 7.4.1 Beispiel 9 hinzu gefügt.</p></li>
-<li><p>Bessere Kompatibilität mit Headless-Java-VMs.</p></li>
-<li><p>Abschnitt 4: Pfadangaben unter Windows</p></li>
-</ul></td>
-</tr>
-<tr class="even">
-<td>V2.0.0</td>
-<td><p><strong>Verbesserungen:</strong></p>
-<ul>
-<li><p><strong>Komplette Überarbeitung der Benutzerschnittstelle (Web-Seiten)</strong></p></li>
-<li><p>Optimierung der Web-Seiten für Mobilgeräte</p></li>
-<li><p>Auswahlmöglichkeit für alle angezeigten Datenpunkte</p></li>
-<li><p>Mehr Schaltflächen für die zeitliche Navigation vor und zurück</p></li>
-<li><p>Schnellwahlschaltflächen für den Zeitbereich in der Trend-Darstellung</p></li>
-<li><p>Mehr Werkzeuge zum Löschen von Zeitreihen</p></li>
-<li><p>Alle Einstellungen einer Trend-Darstellung können als Link im Web-Browser gespeichert werden.</p></li>
-<li><p>Unterstützung für <a href="https://grafana.com/">Grafana</a></p></li>
-<li><p>Kurven von stetigen Sensoren (z.B Temperatur, Helligkeit) werden linear interpoliert dargestellt.</p></li>
-<li><p><strong>URL-Parameter für die Trend-Generierung und dem CSV-Export überarbeitet (s.a. Abschnitte</strong> <strong>7.3 und</strong> <strong>7.4)</strong></p></li>
-<li><p>Firewall-Einstellungen der CCU hinzugefügt (s.a. Abschnitt 4.6).</p></li>
-<li><p>Netzwerk-Ports des CCU-Historian-Rechners aktualisiert (s.a. Abschnitt 4.6).</p></li>
-<li><p>ODBC-PostgreSQL-Treiber-Version hinzugefügt (s.a. Abschnitt 6.6)</p></li>
-<li><p>Systemvoraussetzungen hinzugefügt (s.a. Abschnitt 3.2)</p></li>
-<li><p>Beschreibung der Web-Seiten aktualisiert (s.a. Abschnitt 7.1)</p></li>
-<li><p>Meldungsanalyse (s.a. Abschnitte 2.3, 7.1.4)</p></li>
-<li><p>Pakete für Synology NAS und RaspberryMatic (s.a. Abschnitte 3.1.2, 3.1.3)</p></li>
-<li><p>Icons für Android- /iOS-Homescreens und Synology DSM</p></li>
-</ul>
-<p><strong>Fehlerbehebungen:</strong></p>
-<ul>
-<li><p>RaspberryMatic-Distribution:</p>
-<ul>
-<li><p>Verfügbare Version wird nicht angezeigt.</p></li>
-<li><p>Aufruf der Historian Web-Seite über die CCU Web-UI funktioniert bei einigen nicht.</p></li>
-<li><p>Überprüfung auf Updates</p></li>
-<li><p>Zur Reduzierung der Schreibzugriffe auf die SD-Karte sollte als Standard die Pufferung eingeschaltet sein.</p></li>
-</ul></li>
-<li><p>Synology-Distribution:</p>
-<ul>
-<li><p>Arbeitsspeicher für Java erhöht</p></li>
-</ul></li>
-<li><p>Details-Ansicht: Auflösung der Trends nicht konsistent mit der Bildgröße</p></li>
-<li><p>Verbindungsüberwachung hat HM-IP-Werteänderungen nicht erneut abonniert.</p></li>
-</ul></td>
-</tr>
-</tbody>
-</table>
