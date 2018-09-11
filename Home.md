@@ -751,7 +751,7 @@ Für alle Geräte sind folgende Optionen zu setzen:
 <td>devices.device1.type</td>
 <td>Option muss gesetzt werden</td>
 <td>Zulässige Gerätetypen sind z.B.:<br/>
-CCU1, CCU2, CUSTOM_CCU, BINRPC<br/>
+CCU1, CCU2, CCU3, CUSTOM_CCU, BINRPC<br/>
 Die verschiedenen Gerätetypen sind weiter unten näher beschrieben.</td>
 </tr>
 </tbody>
@@ -775,11 +775,10 @@ setzen:
 | ------------------------------------------ | -------------------------- | ----------------------------------------------- |
 | devices.device1.plugin1.type | Option muss gesetzt werden | Zulässige Plug-In-Typen sind z.B.: CUXD, HMWLGW |
 
-### Optionen für eine CCU1 oder CCU2
+### Optionen für eine CCU1, CCU2 oder CCU3
 
 In diesem Abschnitt sind die zusätzlichen Konfigurationsoptionen für ein
-Gerät vom Typ CCU1 oder CCU2
-beschrieben.
+Gerät vom Typ CCU1, CCU2 oder CCU3 beschrieben.
 
 | Optionsname                            | Standardwert | Beschreibung                                                                                                                                                                                                                       |
 | -------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -791,13 +790,13 @@ beschrieben.
 | devices.device1.watchdogProgram | ''           | Name eines vorhandenen Programms in der CCU-Zentrale, das zyklisch vom CCU-Historian ausgeführt werden soll. Dadurch kann die CCU-Zentrale beispielsweise feststellen, ob der CCU-Historian aktiv ist.                             |
 | devices.device1.watchdogCycle   | 300000       | Zykluszeit für den Watchdog-Prozess \[Millisekunden\]                                                                                                                                                                              |
 
-Für eine CCU2 sind die Plug-Ins `CUXD` und `HMWLGW` zulässig, für eine
+Für eine CCU2 oder CCU3 sind die Plug-Ins `CUXD` und `HMWLGW` zulässig, für eine
 CCU1 nur das Plug-In `CUXD`.
 
 ### Optionen für OCCU-basierte Zentralen
 
 OCCU-basierte Zentralen, die nicht exakt in ihren Schnittstellen einer
-CCU1 oder CCU2 entsprechen, müssen als `CUSTOM_CCU` konfiguriert werden.
+CCU1, CCU2 oder CCU3 entsprechen, müssen als `CUSTOM_CCU` konfiguriert werden.
 Dazu zählt beispielweise *RaspberryMatic*, wenn es ohne
 Funkmodul-Aufsatz betrieben wird. Dann ist der Schnittstellenprozess für
 HM-IP nicht verfügbar.
