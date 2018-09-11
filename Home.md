@@ -1,12 +1,8 @@
-<center>
-
 # CCU-Historian Handbuch
 
 Langzeitarchiv für die Zentrale (CCU) des Hausautomations-Systems HomeMatic
 
 ![](./media/cover.png)
-
-</center>
 
 # Inhalt
 
@@ -162,7 +158,7 @@ Für die Generierung von Trend-Diagrammen wurde die Bibliothek JFreeChart
 
 Eine Übersicht des CCU-Historians ist in der folgenden Abbildung zu finden:
 
-![CCU-Historian Funktionsübersicht](media/functional-overview.svg)
+![CCU-Historian Funktionsübersicht](./media/functional-overview.svg)
 
 Neben der Grundfunktionalität eines Langzeitarchivs, wie sie bereits in 
 der Einleitung beschrieben worden ist,  bietet der CCU-Historian 
