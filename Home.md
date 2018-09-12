@@ -2027,7 +2027,7 @@ Beispielantwort:
 }
 ```
 
-  - > **getTimeSeries**: Eine Zeitreihe von einem Datenpunkte abfragen.
+#### getTimeSeries: Eine Zeitreihe von einem Datenpunkte abfragen.
 
 Als Parameter werden die Historian-ID, die Anfangszeit und die Endzeit
 des abzufragenden Zeitbereichs übergeben. Alternativ kann auch der
@@ -2036,127 +2036,72 @@ anstatt der Historian-ID angegeben werden. Falls keine Einträge zur
 Anfangszeit oder Endzeit existieren, so werden sie zusätzlich generiert.
 
 Beispielanfrage:
-
+```
 {
-
-"id": 123,
-
-"method": "getTimeSeries",
-
-"params": \[
-
-14,
-
-1311414600000,
-
-1311414900000
-
-\]
-
+  "id": 123,
+  "method": "getTimeSeries",
+  "params": [
+    14,
+    1311414600000,
+    1311414900000
+  ]
 }
+```
 
 Beispielantwort:
-
+```
 {
-
-"id": 123,
-
-"result": {
-
-"states": \[
-
-1,
-
-1,
-
-1
-
-\],
-
-"values": \[
-
-100.0,
-
-92.0,
-
-92.0
-
-\],
-
-"dataPoint": {
-
-"interfaceHmSysVar":false,
-
-"managementFlags":0,
-
-"id":{
-
-"interfaceId":"BidCos-RF",
-
-"address":"HEQXXXXXX:1",
-
-"identifier":"LEVEL"
-
-},
-
-"interfaceHmDevice":true,
-
-"historyHidden":false,
-
-"attributes":{
-
-"displayName":"Rollladen Terrasse",
-
-"comment":null,
-
-"paramSet":"VALUES",
-
-"tabOrder":0,
-
-"maximum":1.0,
-
-"unit":"100%",
-
-"minimum":0.0,
-
-"control":"BLIND.LEVEL",
-
-"operations":7,
-
-"flags":1,
-
-"type":"FLOAT",
-
-"defaultValue":0.0
-
-},
-
-"historyTableName":"V\_HEQXXXXXX\_1\_LEVEL",
-
-"idx":39,
-
-"historyDisabled":false,
-
-"interfaceType":0
-
-},
-
-"timestamps": \[
-
-1311414600000,
-
-1311414744343,
-
-1311414900000
-
-\]
-
+  "id": 123,
+  "result": {
+    "states": [
+      1,
+      1,
+      1
+    ],
+    "values": [
+      100.0,
+      92.0,
+      92.0
+    ],
+    "dataPoint": {
+      "interfaceHmSysVar":false,
+      "managementFlags":0,
+      "id":{
+        "interfaceId":"BidCos-RF",
+        "address":"HEQXXXXXX:1",
+        "identifier":"LEVEL"
+      },
+      "interfaceHmDevice":true,
+      "historyHidden":false,
+      "attributes":{
+        "displayName":"Rollladen Terrasse",
+        "comment":null,
+        "paramSet":"VALUES",
+        "tabOrder":0,
+        "maximum":1.0,
+        "unit":"100%",
+        "minimum":0.0,
+        "control":"BLIND.LEVEL",
+        "operations":7,
+        "flags":1,
+        "type":"FLOAT",
+        "defaultValue":0.0
+      },
+      "historyTableName":"V_HEQXXXXXX_1_LEVEL",
+      "idx":39,
+      "historyDisabled":false,
+      "interfaceType":0
+    },
+    "timestamps": [
+      1311414600000,
+      1311414744343,
+      1311414900000
+    ]
+  }
 }
+```
 
-}
-
-  - > **getTimeSeriesRaw**: Die Rohdaten einer Zeitreihe von einem
-    > Datenpunkte abfragen.
+#### getTimeSeriesRaw: Die Rohdaten einer Zeitreihe von einem Datenpunkte abfragen.
 
 Als Parameter werden die Historian-ID, die Anfangszeit und die Endzeit
 des abzufragenden Zeitbereichs übergeben. Alternativ kann auch der
@@ -2166,127 +2111,72 @@ zurückgegeben, die der Bedingung *Anfangszeit\<=Zeitstempel des
 Eintrags\<Endzeit* entsprechen.
 
 Beispielanfrage:
-
+```
 {
-
-"id": 123,
-
-"method": "getTimeSeriesRaw",
-
-"params": \[
-
-14,
-
-1311414600000,
-
-1311415500000
-
-\]
-
+  "id": 123,
+  "method": "getTimeSeriesRaw",
+  "params": [
+    14,
+    1311414600000,
+    1311415500000
+  ]
 }
+```
 
 Beispielantwort:
-
+```
 {
-
-"id": 123,
-
-"result": {
-
-"states": \[
-
-1,
-
-1,
-
-1
-
-\],
-
-"values": \[
-
-92.0,
-
-92.0,
-
-92.0
-
-\],
-
-"dataPoint": {
-
-"interfaceHmSysVar":false,
-
-"managementFlags":0,
-
-"id":{
-
-"interfaceId":"BidCos-RF",
-
-"address":"HEQXXXXXX:1",
-
-"identifier":"LEVEL"
-
-},
-
-"interfaceHmDevice":true,
-
-"historyHidden":false,
-
-"attributes":{
-
-"displayName":"Rollladen Terrasse",
-
-"comment":null,
-
-"paramSet":"VALUES",
-
-"tabOrder":0,
-
-"maximum":1.0,
-
-"unit":"100%",
-
-"minimum":0.0,
-
-"control":"BLIND.LEVEL",
-
-"operations":7,
-
-"flags":1,
-
-"type":"FLOAT",
-
-"defaultValue":0.0
-
-},
-
-"historyTableName":"V\_HEQXXXXXX\_1\_LEVEL",
-
-"idx":39,
-
-"historyDisabled":false,
-
-"interfaceType":0
-
-},
-
-"timestamps": \[
-
-1311414744343,
-
-1311415037609,
-
-1311415302140
-
-\]
-
+  "id": 123,
+  "result": {
+    "states": [
+      1,
+      1,
+      1
+    ],
+    "values": [
+      92.0,
+      92.0,
+      92.0
+    ],
+    "dataPoint": {
+      "interfaceHmSysVar":false,
+      "managementFlags":0,
+      "id":{
+        "interfaceId":"BidCos-RF",
+        "address":"HEQXXXXXX:1",
+        "identifier":"LEVEL"
+      },
+      "interfaceHmDevice":true,
+      "historyHidden":false,
+      "attributes":{
+        "displayName":"Rollladen Terrasse",
+        "comment":null,
+        "paramSet":"VALUES",
+        "tabOrder":0,
+        "maximum":1.0,
+        "unit":"100%",
+        "minimum":0.0,
+        "control":"BLIND.LEVEL",
+        "operations":7,
+        "flags":1,
+        "type":"FLOAT",
+        "defaultValue":0.0
+      },
+      "historyTableName":"V_HEQXXXXX\_1_LEVEL",
+      "idx":39,
+      "historyDisabled":false,
+      "interfaceType":0
+    },
+    "timestamps": [
+      1311414744343,
+      1311415037609,
+      1311415302140
+    ]
+  }
 }
+```
 
-}
-
-  - > **getValue**: Den aktuellen Wert eines oder mehrerer Datenpunkte
-    > abfragen.
+#### getValue: Den aktuellen Wert eines oder mehrerer Datenpunkte abfragen.
 
 Als Parameter wird entweder nur die Historian-ID eines Datenpunktes
 übergeben oder ein JSON-Array mit den Historian-IDs mehrerer
@@ -2294,95 +2184,62 @@ Datenpunkte. Alternativ können anstatt der Historian-IDs auch die
 ISE-Name (z.B. "BidCos-RF.ABC0123456:2.STATE") angegeben werden.
 
 Beispielanfrage 1 (ein Datenpunkt):
-
+```
 {
-
-"id": 123,
-
-"method": "getValue",
-
-"params": \[14\]
-
+  "id": 123,
+  "method": "getValue",
+  "params": [14]
 }
+```
 
 Beispielantwort 1 (ein Datenpunkt):
-
+```
 {
-
-"id": 123,
-
-"result": {
-
-"timestamp": 1331491325804,
-
-"value": 32.0,
-
-"state": 1
-
+  "id": 123,
+  "result": {
+    "timestamp": 1331491325804,
+    "value": 32.0,
+    "state": 1
+  }
 }
-
-}
+```
 
 Beispielanfrage 2 (mehrere Datenpunkte):
-
+```
 {
-
-"id": 123,
-
-"method": "getValue",
-
-"params": \[
-
-\[12, 14, 16\]
-
-\]
-
+  "id": 123,
+  "method": "getValue",
+  "params": [
+    [12, 14, 16]
+  ]
 }
+```
 
 Beispielantwort 2 (mehrere Datenpunkte):
-
+```
 {
-
-"id": 123,
-
-"result": \[
-
-{
-
-"timestamp": 1331491329494,
-
-"value": 33.0,
-
-"state": 1
-
-},
-
-{
-
-"timestamp": 1331491325804,
-
-"value": 32.0,
-
-"state": 1
-
-},
-
-{
-
-"timestamp": 1331488593167,
-
-"value": 0.0,
-
-"state": 1
-
+  "id": 123,
+  "result": [
+    {
+      "timestamp": 1331491329494,
+      "value": 33.0,
+      "state": 1
+    },
+    {
+      "timestamp": 1331491325804,
+      "value": 32.0,
+      "state": 1
+    },
+    {
+      "timestamp": 1331488593167,
+      "value": 0.0,
+      "state": 1
+    }
+  ]
 }
+```
 
-\]
-
-}
-
-  - > **setValue**: Den aktuellen Wert eines Datenpunktes im Gerät oder
-    > der CCU setzen.
+#### setValue: Den aktuellen Wert eines Datenpunktes im Gerät oder der CCU setzen.
 
 Als Parameter werden die Historian-ID des Datenpunktes und der zu
 setzende Wert übergeben. Alternativ kann auch der ISE-Name (z.B.
@@ -2393,36 +2250,27 @@ dem Datentyp des Datenpunktes entsprechen, ansonsten wird eine
 Konvertierung versucht. Für das erfolgreiche Setzen muss die
 Konfigurationsoption `devices.device1.writeAccess=true`
 gesetzt sein und der Datenpunkt muss beschreibbar sein. Dies kann auf
-der Detail-Seite zu einem Datenpunkt eingesehen werden (s.a. Abschnitt
-7.1).
+der Detail-Seite zu einem Datenpunkt eingesehen werden (s.a. [Detail-Seite zu Datenpunkten](#detail-seite-zu-datenpunkten)).
 
 Beispielanfrage:
-
+```
 {
-
-"id": 456,
-
-"method": "setValue",
-
-"params": \[
-
-122,
-
-1
-
-\]
-
+  "id": 456,
+  "method": "setValue",
+  "params": [
+    122,
+    1
+  ]
 }
+```
 
 Beispielantwort:
-
+```
 {
-
-"id": 456,
-
-"result": null
-
+  "id": 456,
+  "result": null
 }
+```
 
 ## Export von Zeitreihen
 
