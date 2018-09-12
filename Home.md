@@ -1,4 +1,4 @@
-# CCU-Historian Handbuch
+# CCU-Historian Handbuch V2
 
 Langzeitarchiv für die Zentrale (CCU) des Hausautomations-Systems HomeMatic
 
@@ -751,7 +751,7 @@ Für alle Geräte sind folgende Optionen zu setzen:
 <td>devices.device1.type</td>
 <td>Option muss gesetzt werden</td>
 <td>Zulässige Gerätetypen sind z.B.:<br/>
-CCU1, CCU2, CCU3, CUSTOM_CCU, BINRPC<br/>
+CCU1, CCU2, CUSTOM_CCU, BINRPC<br/>
 Die verschiedenen Gerätetypen sind weiter unten näher beschrieben.</td>
 </tr>
 </tbody>
@@ -775,10 +775,11 @@ setzen:
 | ------------------------------------------ | -------------------------- | ----------------------------------------------- |
 | devices.device1.plugin1.type | Option muss gesetzt werden | Zulässige Plug-In-Typen sind z.B.: CUXD, HMWLGW |
 
-### Optionen für eine CCU1, CCU2 oder CCU3
+### Optionen für eine CCU1 oder CCU2
 
 In diesem Abschnitt sind die zusätzlichen Konfigurationsoptionen für ein
-Gerät vom Typ CCU1, CCU2 oder CCU3 beschrieben.
+Gerät vom Typ CCU1 oder CCU2
+beschrieben.
 
 | Optionsname                            | Standardwert | Beschreibung                                                                                                                                                                                                                       |
 | -------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -790,13 +791,13 @@ Gerät vom Typ CCU1, CCU2 oder CCU3 beschrieben.
 | devices.device1.watchdogProgram | ''           | Name eines vorhandenen Programms in der CCU-Zentrale, das zyklisch vom CCU-Historian ausgeführt werden soll. Dadurch kann die CCU-Zentrale beispielsweise feststellen, ob der CCU-Historian aktiv ist.                             |
 | devices.device1.watchdogCycle   | 300000       | Zykluszeit für den Watchdog-Prozess \[Millisekunden\]                                                                                                                                                                              |
 
-Für eine CCU2 oder CCU3 sind die Plug-Ins `CUXD` und `HMWLGW` zulässig, für eine
+Für eine CCU2 sind die Plug-Ins `CUXD` und `HMWLGW` zulässig, für eine
 CCU1 nur das Plug-In `CUXD`.
 
 ### Optionen für OCCU-basierte Zentralen
 
 OCCU-basierte Zentralen, die nicht exakt in ihren Schnittstellen einer
-CCU1, CCU2 oder CCU3 entsprechen, müssen als `CUSTOM_CCU` konfiguriert werden.
+CCU1 oder CCU2 entsprechen, müssen als `CUSTOM_CCU` konfiguriert werden.
 Dazu zählt beispielweise *RaspberryMatic*, wenn es ohne
 Funkmodul-Aufsatz betrieben wird. Dann ist der Schnittstellenprozess für
 HM-IP nicht verfügbar.
@@ -1588,25 +1589,30 @@ muss er für eine CCU-Historian-Installation unter Linux im Verzeichnis
 
 # Web-Schnittstelle
 
-Über eine Web-Schnittstelle kann der CCU-Historian Zeitreihen darstellen
-oder exportieren. Dazu ist ein Web-Server im CCU-Historian eingebettet.
-Zusätzlich zu den HTML-Seiten des CCU-Historians kann der Anwender
-eigene HTML-Seiten über den Web-Server anbieten. Dadurch kann der
-Anwender beliebige Übersichtsseiten mit aktuellen Messwerten und/oder
-Trend-Diagrammen erstellen.
+Die Bedienung des CCU-Historians erfolgt hauptsächlich über einen
+Web-Browser. Dazu ist ein Web-Server im CCU-Historian eingebettet.
+
+Neben den [Standard Web-Seiten](#standard-web-seiten) werden folgende
+Funktionen über den Web-Server angeboten:
+* [JSON-RPC Schnittstelle](#json-rpc-schnittstelle)
+* [Export von Zeitreihen](#export-von-zeitreihen)
+* [Generierung von Trend-Diagrammen](#generierung-von-trend-diagrammen)
+* [Eigene Web-Seiten](#eigene-web-seiten)
 
 ## Standard Web-Seiten
 
-Der CCU-Historian bietet einen Standardsatz an Web-Seiten. Auf diese
-kann mit der Adresse <http://localhost> zugegriffen werden. Wenn die
-Konfigurationsoption *webServer.port* nicht den Standardwert 80 besitzt,
-muss an die Adresse noch die konfigurierte Portnummer angehängt werden
-(z.B. <http://localhost:81>).
+Der CCU-Historian bietet einen Standardsatz an Web-Seiten. Zum Anzeigen der Web-Seiten muss im Web-Browser der Name oder die IP-Adresse des Rechners, auf dem der CCU-Historian läuft, in die Adresszeile eingegeben werden. Falls der CCU-Historian-Rechner beispielsweise die IP-Adresse 192.168.0.10 besitzt, so muss Folgendes in die Adresszeile eingegeben werden:
+
+```
+http://192.168.0.10
+```
+
+Falls der CCU-Historian auf dem selben Rechner läuft, auf dem auch der Web-Browser gestartet wird, dann kann immer auch `localhost` als Rechnername verwendet werden. Wenn die Konfigurationsoption `webServer.port` nicht den Standardwert `80` besitzt, muss an die Adresse noch die konfigurierte Portnummer angehängt werden (z.B. `http://192.168.0.10:81`).
 
 Falls für die Web-Seiten ein Passwort gesetzt worden ist, muss beim
 ersten Zugriff das Passwort eingegeben werden:
 
-![](./media/image14.jpg)
+![](./media/image14.png)
 
 Das Passwort wird auf der Web-Seite *Konfiguration* gesetzt oder
 gelöscht.
@@ -1619,19 +1625,20 @@ aller Datenpunkte angezeigt:
 
 ![](./media/image1.png)
 
-Alle sichtbar geschalteten Datenpunkte (s.a. Abschnitt 7.1.6) werden
+Alle sichtbar geschalteten Datenpunkte (s.a. [Datenpunktkonfiguration](#datenpunktkonfiguration)) werden
 mindestens mit Kanal und Parameter aufgelistet. Je nach verfügbarer
 Bildschirmbreite werden automatisch zusätzliche Spalten eingeblendet:
 Raum, Gewerk, Schnittstelle und Adresse. Durch Klicken auf eine Zeile
 wird der zugehörige Datenpunkt aus- bzw. abgewählt. Es können mehrere
 Datenpunkte ausgewählt werden.
 
-Die Datenpunktliste kann gefiltert werden. Mit dem Textfilter
-![C:\\Users\\Mathias\\Desktop\\capture\_001\_28062018\_110546.jpg](./media/image15.jpeg)
+Die Datenpunktliste kann gefiltert werden. Mit dem Textfilter ![](./media/image15.png)
 können beliebige Datenpunkteigenschaften durchsucht werden. Es wird nach
 allen Teilen des Filterausdrucks in allen Eigenschaften des Datenpunktes
-gesucht. Die Groß- und Kleinschreibung wird ignoriert. Über die
-Schaltfläche ![](./media/image1.png) werden nur die bereits
+gesucht. Die Groß- und Kleinschreibung wird ignoriert. 
+
+Über die
+Schaltfläche ![](./media/show-selected.png) werden nur die bereits
 selektierten Datenpunkte sichtbar geschaltet. Hilfstexte zu den weiteren
 Filtermöglichkeiten werden automatisch eingeblendet, sobald sich der
 Mauszeiger über diesen befindet.
@@ -1646,12 +1653,12 @@ Beispiele:
     gerade nicht sichtbar ist.
 
 Mit den selektierten Datenpunkten können verschiedene Aktionen über die
-Schaltflächen ![](./media/image1.png) durchgeführt werden. Diese werden
+Schaltflächen ![](./media/dp-actions.png) durchgeführt werden. Diese werden
 im Folgenden beschrieben.
 
 ### Mehrere Datenpunkte als Trend darstellen
 
-Über die Schaltfläche ![](./media/image1.png) werden die Datenpunkte in
+Über die Schaltfläche ![](./media/dp-action-trend.png) werden die Datenpunkte in
 einem gemeinsamen Trend-Diagramm dargestellt.
 
 Auf der Web-Seite zur Trend-Darstellung kann im oberen Bereich der
@@ -1659,23 +1666,18 @@ Zeitbereich für das Trend-Diagramm verändert werden. Im unteren Bereich
 erfolgt die Trend-Darstellung der
 Datenpunkte:
 
-![C:\\Users\\Mathias\\Desktop\\capture\_004\_29062018\_091501.png](./media/image16.png)
+![](./media/image16.png)
 
 Verschiedene vorgegebene Zeitbereiche können über ein Menü ausgewählt
 werden, oder es kann ein Zeitbereich textlich angegeben werden. Das
-Format für diesen Fall ist im Abschnitt 7.3 (siehe Parameter **b**,
-**e**) dokumentiert. Für die einfache Navigation existieren weitere
+Format für diesen Fall ist im Abschnitt [Export von Zeitreihen](#export-von-zeitreihen) dokumentiert. Für die einfache Navigation existieren weitere
 Schaltflächen.
 
-![C:\\Users\\Mathias\\Desktop\\capture\_004\_29062018\_091501.png](./media/image16.png)
-werden die Trends getrennt übereinander
-angeordnet:
+Mit der Schaltfläche ![](./media/single-groups.png) werden die Trends getrennt übereinander angeordnet:
 
-![C:\\Users\\Mathias\\Desktop\\capture\_002\_29062018\_092040.png](./media/image17.png)
+![](./media/image17.png)
 
-Mit der Schaltfläche
-![C:\\Users\\Mathias\\Desktop\\capture\_002\_29062018\_092040.png](./media/image17.png)
-werden zusätzliche Optionen unterhalb eingeblendet. Dort können die
+Mit der Schaltfläche ![](./media/show-trend-options.png) werden zusätzliche Optionen unterhalb eingeblendet. Dort können die
 Trends auf Gruppen aufgeteilt werden. Alle Trends einer Gruppe werden im
 selben Diagrammbereich gezeichnet. Des Weiteren kann auch die Größe der
 generierten Grafik angepasst werden.
@@ -1685,10 +1687,7 @@ Adresszeile des Web-Browsers aufgenommen. So kann die aktuelle Ansicht
 inkl. der ausgewählten Datenpunkte einfach als Lesezeichen abgespeichert
 werden. Die Adresse kann auch mit anderen Geräten geteilt werden.
 
-Die Schaltfläche
-![C:\\Users\\Mathias\\Desktop\\capture\_004\_29062018\_091501.png](./media/image16.png)
-führt zurück zur Datenpunktauswahl. Alle bisher ausgewählten Datenpunkte
-werden automatisch vorselektiert.
+Die Schaltfläche ![](./media/back-to-datapoints.png) führt zurück zur Datenpunktauswahl. Alle bisher ausgewählten Datenpunkte werden automatisch vorselektiert.
 
 ### Detail-Seite zu Datenpunkten
 
@@ -1702,17 +1701,13 @@ Die Werteliste für Zeichenkettendatenpunkte enthält die gespeicherten
 Werte der letzten Woche (max. 50 Einträge).
 
 Unterhalb jeder Trend-Darstellung und der Werteliste wird eine
-Schaltfläche
-![C:\\Users\\Mathias\\Desktop\\capture\_001\_28062018\_123217.jpg](./media/image18.jpeg)
-angezeigt. Mit dieser Schaltfläche kann die im Trend oder in der
-Werteliste dargestellte Zeitreihe im CSV-Format auf dem lokalen Rechner
-abgespeichert werden.
+Schaltfläche ![](./media/image18.png) angezeigt. Mit dieser Schaltfläche kann die im Trend oder in der Werteliste dargestellte Zeitreihe im CSV-Format auf dem lokalen Rechner abgespeichert werden.
 
 Die Detail-Seite zu einem numerischen Datenpunkt sieht zum Beispiel wie
 folgt
 aus:
 
-![C:\\Users\\Mathias\\Desktop\\capture\_002\_28062018\_123338.jpg](./media/image19.jpeg)
+![](./media/image19.png)
 
 Für Datenpunkte vom Typ Zeichenkette wird eine tabellarische Darstellung
 der Zeitreihe verwendet. Es werden die Einträge der letzten 7 Tage
@@ -1739,7 +1734,7 @@ zum Beispiel die Historien von Datenpunkten zu leeren oder bei einem
 Gerätewechsel zu
 kopieren:
 
-![C:\\Users\\Mathias\\Desktop\\capture\_001\_29062018\_093717.png](./media/image22.png)
+![](./media/image22.png)
 
 **Hinweis: Mit diesen Funktionen können Daten unwiderruflich gelöscht
 werden\! Es sollte immer vorab eine Sicherungskopie der Datenbank
@@ -1759,7 +1754,7 @@ archiviert.
 
 Eine Datenvorverarbeitung kann in den Spalten **Vorverarb.** und
 **Parameter** konfiguriert werden. Die Einstellmöglichkeiten und
-Funktionalitäten sind im Abschnitt 2.1 beschrieben.
+Funktionalitäten sind im Abschnitt [Vorverarbeitung aller Wertaktualisierungen](#vorverarbeitung-aller-wertaktualisierungen) beschrieben.
 
 ### Historian Konfiguration
 
@@ -1798,234 +1793,184 @@ Als Identifikation kann ein beliebiger JSON-Datentyp übergeben werden.
 Sie ist optional und kann daher auch komplett entfallen.
 
 Alle Zeitstempel werden generell als Zahl, die die Millisekunden seit
-dem 1.1.1970 (Zeitzone UTC) repräsentiert, übertragen. In JavaScript
+dem 1.1.1970 00:00:00 in der Zeitzone UTC repräsentiert, übertragen. In JavaScript
 kann mit **new Date(***Millisekunden***)** ein zugehöriges Date-Objekt
 einfach erzeugt werden. Von einem vorhandenen Date-Objekt kann der Wert
 durch Aufrufen von *date*.**getTime()** ermittelt werden.
 
 Ein Aufruf sieht z.B. wie folgt aus. Es werden die Eigenschaften des
 Datenpunktes mit der Historian-ID 39 über ein HTTP GET angefragt:
-
-**http://localhost/query/jsonrpc.gy?m=getDataPoint\&p1=39\&i=123**
+```
+http://localhost/query/jsonrpc.gy?m=getDataPoint&p1=39&i=123
+```
 
 Die vom CCU-Historian generierte Antwort ist dann z.B.:
-
+```
 {
-
-"id":"123",
-
-"result":{
-
-"interfaceHmSysVar":false,
-
-"managementFlags":0,
-
-"id":{
-
-"interfaceId":"BidCos-RF",
-
-"address":"HEQXXXXXX:1",
-
-"identifier":"LEVEL"
-
-},
-
-"interfaceHmDevice":true,
-
-"historyHidden":false,
-
-"attributes":{
-
-"displayName":"Rollladen Terrasse",
-
-"comment":null,
-
-"paramSet":"VALUES",
-
-"tabOrder":0,
-
-"maximum":1.0,
-
-"unit":"100%",
-
-"minimum":0.0,
-
-"control":"BLIND.LEVEL",
-
-"operations":7,
-
-"flags":1,
-
-"type":"FLOAT",
-
-"defaultValue":0.0
-
-},
-
-"historyTableName":"V\_HEQXXXXXX\_1\_LEVEL",
-
-"idx":39,
-
-"historyDisabled":false,
-
-"interfaceType":0
-
+  "id":"123",
+  "result":{
+    "interfaceHmSysVar":false,
+    "managementFlags":0,
+    "id":{
+      "interfaceId":"BidCos-RF",
+      "address":"HEQXXXXXX:1",
+      "identifier":"LEVEL"
+    },
+    "interfaceHmDevice":true,
+    "historyHidden":false,
+    "attributes":{
+      "displayName":"Rollladen Terrasse",
+      "comment":null,
+      "paramSet":"VALUES",
+      "tabOrder":0,
+      "maximum":1.0,
+      "unit":"100%",
+      "minimum":0.0,
+      "control":"BLIND.LEVEL",
+      "operations":7,
+      "flags":1,
+      "type":"FLOAT",
+      "defaultValue":0.0
+    },
+    "historyTableName":"V_HEQXXXXXX_1_LEVEL",
+    "idx":39,
+    "historyDisabled":false,
+    "interfaceType":0
+  }
 }
-
-}
+```
 
 ### Anfragearten
 
 Insgesamt werden drei Anfragearten unterstützt. Die Beispiele zu den
-Anfragearten rufen immer dieselbe Methode **echo** mit dem Parametern
-**"Hallo Welt\!"** und **0.5** und der Identifikation **123** auf. Falls
-die Konfigurationsoption *webServer.apiKeys* gesetzt ist, muss eins von
-den dort angegebenen Schlüsselwörtern mit dem Parameter **k** in der
+Anfragearten rufen immer dieselbe Methode `echo` mit dem Parametern
+`"Hallo Welt!"` und `0.5` und der Identifikation `123` auf. Falls
+die Konfigurationsoption `webServer.apiKeys` gesetzt ist, muss eins von
+den dort angegebenen Schlüsselwörtern mit dem Parameter `k` in der
 aufzurufenden Adresse übergeben werden.
 
-  - **HTTP POST mit einem JSON-Dokument (Content-Type:
-    application/json)**
+#### HTTP POST mit einem JSON-Dokument (Content-Type: application/json)
 
-Aufzurufende Adresse:
-**http://localhost/query/jsonrpc.gy**\[**?k=***Schlüsselwort*\]
+Aufzurufende Adresse, hier mit dem Schlüssel `abc`:
+```
+http://localhost/query/jsonrpc.gy?k=abc
+```
 
 Es wird ein JSON-Dokument mit einem JSON-Objekt übertragen. Das
-JSON-Objekt besitzt die drei Komponenten **method** für den
-Methodenname, **params** ein JSON-Array für die Parameterliste und
-**id** für die Identifikation.
+JSON-Objekt besitzt die drei Komponenten `method` für den
+Methodenname, `params` ein JSON-Array für die Parameterliste und
+`id` für die Identifikation.
 
 Beispiel:
-
+```
 {
-
-"id": 123,
-
-"method": "echo",
-
-"params": \["Hallo Welt\!", 0.5\]
-
+  "id": 123,
+  "method": "echo",
+  "params": ["Hallo Welt!", 0.5]
 }
+```
 
 Nach der [JSON-RPC](http://json-rpc.org/)-Spezifikation ist dies die
 einzig zulässige Aufrufart. Einige Methodenaufrufe mit komplexen
 Parametern können nur oder am besten in dieser Aufrufform realisiert
 werden.
 
-  - **HTTP GET oder (Formular-)POST mit den Parametern *m*, *p1*, *p2*,
-    usw. und *i***
+#### HTTP GET oder (Formular-)POST mit den Parametern m, p1, p2, usw. und i
 
 Die Aufrufparameter können gänzlich ohne JSON-Darstellung in der URL
-einer HTTP GET-Anfrage kodiert werden. Es muss der Parameter **m** für
-den Methodenname, die Parameter **p1**, **p2**, usw. für die
-Parameterliste, und optional **i** für die Identifikation gesetzt
-werden. Ob und wie viele Parameter **p1**, **p2**, usw. angegeben werden
+einer HTTP GET-Anfrage kodiert werden. Es muss der Parameter `m` für
+den Methodenname, die Parameter `p1`, `p2`, usw. für die
+Parameterliste, und optional `i` für die Identifikation gesetzt
+werden. Ob und wie viele Parameter `p1`, `p2`, usw. angegeben werden
 müssen, hängt von der aufzurufenden Methode
 ab.
 
 Beispiel:
-
-**http://localhost/query/jsonrpc.gy?m=echo\&p1=Hallo+Welt\!\&p2=0.5\&i=123**\[**\&k=***Schlüsselwort*\]
+```
+http://localhost/query/jsonrpc.gy?m=echo&p1=Hallo+Welt!&p2=0.5&i=123
+```
 
 Analog können die Parameter auch über ein HTTP POST als
 Formular-Parameter kodiert (Content-Type:
 application/x-www-form-urlencoded) übermittelt werden.
 
-  - **HTTP GET oder (Formular-)POST mit den Parameter *j***
+#### HTTP GET oder (Formular-)POST mit den Parameter j
 
 Ein JSON-Dokument mit einer Anfrage kann auch direkt in der URL einer
-HTTP GET-Anfrage kodiert werden. Der Parameter **j** muss dann mit dem
-Inhalt versehen
-werden.
+HTTP GET-Anfrage kodiert werden. Der Parameter `j` muss dann mit dem
+Inhalt versehen werden.
 
 Beispiel:
-
-**http://localhost/query/jsonrpc.gy?j={"id":123,"method":"echo","params":\["Hallo+Welt\!",0.5\]}**
-\[**\&k=***Schlüsselwort*\]
+```
+http://localhost/query/jsonrpc.gy?j={"id":123,"method":"echo","params":["Hallo+Welt!",0.5]}
+```
 
 Analog kann der Parameter auch über ein HTTP POST als Formular-Parameter
-kodiert (Content-Type application/x-www-form-urlencoded) übermittelt
+kodiert (Content-Type: application/x-www-form-urlencoded) übermittelt
 werden.
 
 ### Rückgaben
 
 Die Rückgabe ist immer ein JSON-Dokument (Content-Type:
 application/json). Das zurückgegebene JSON-Objekt enthält entweder die
-Komponenten **id** und **result**, oder im Fehlerfall die Komponenten
-**id** und **error**. **result** enthält das Ergebnis des
-Methodenaufrufs, **error** besteht aus den Komponenten **code**
-(numerische Fehlerkennung) und **message** (Klartextfehlermeldung).
+Komponenten `id` und `result`, oder im Fehlerfall die Komponenten
+`id` und `error`. `result` enthält das Ergebnis des
+Methodenaufrufs, `error` besteht aus den Komponenten `code`
+(numerische Fehlerkennung) und `message` (Klartextfehlermeldung).
 Falls keine Identifikation im Aufruf angegeben wurde, hat die Komponente
-**id** den Wert **null**.
+`id` den Wert `null`.
 
 Beispiel für eine erfolgreiche Ausführung einer Methode (siehe
 Aufrufbeispiele oben):
-
+```
 {
-
-"id":123,
-
-"result":\["Hallo Welt\!",0.5\]
-
+  "id":123,
+  "result":["Hallo Welt!",0.5]
 }
+```
 
 Beispiel für eine fehlgeschlagene Ausführung einer Methode:
-
+```
 {
-
-"id":123,
-
-"error":{
-
-"code":-32601,
-
-"message":"Method not found"
-
+  "id":123,
+  "error":{
+    "code":-32601,
+    "message":"Method not found"
+  }
 }
-
-}
+```
 
 ### Methoden
 
-  - > **echo**: Mit der Anfrage antworten.
+#### echo: Mit der Anfrage antworten.
 
 Diese Methode dient zum Testen von JSON-RPC-Clients. Die Parameterliste
 wird unverändert zurückgegeben.
 
 Beispielanfrage:
-
+```
 {
-
-"id": 456,
-
-"method": "echo",
-
-"params": \[
-
-"String",
-
-123
-
-\]
-
+  "id": 456,
+  "method": "echo",
+  "params": [
+    "String",
+    123
+  ]
 }
+```
 
 Beispielantwort:
-
+```
 {
-
-"id": 456,
-
-"result": \[
-
-"String",
-
-123
-
-\]
-
+  "id": 456,
+  "result": [
+    "String",
+    123
+  ]
 }
+```
 
-  - > **getDataPoint**: Die Eigenschaften von Datenpunkten ermitteln.
+#### getDataPoint: Die Eigenschaften von Datenpunkten ermitteln.
 
 Diese Methode gibt die Eigenschaften eines Datenpunktes zurück, wenn ihr
 die Historian-ID eines Datenpunktes als Parameter übergeben wird.
@@ -2037,86 +1982,51 @@ Datenpunkte zurückgegeben, wenn die Methode ohne Parameter aufgerufen
 wird.
 
 Beispielanfrage:
-
+```
 {
-
-"method": "getDataPoint",
-
-"params": \[
-
-"1"
-
-\],
-
-"id": "123"
-
+  "method": "getDataPoint",
+  "params": [
+    "1"
+  ],
+  "id": "123"
 }
+```
 
 Beispielantwort:
-
+```
 {
-
-"id":"123",
-
-"result":{
-
-"interfaceHmSysVar":false,
-
-"managementFlags":0,
-
-"id":{
-
-"interfaceId":"BidCos-RF",
-
-"address":"HEQXXXXXX:1",
-
-"identifier":"LEVEL"
-
-},
-
-"interfaceHmDevice":true,
-
-"historyHidden":false,
-
-"attributes":{
-
-"displayName":"Rollladen Terrasse",
-
-"comment":null,
-
-"paramSet":"VALUES",
-
-"tabOrder":0,
-
-"maximum":1.0,
-
-"unit":"100%",
-
-"minimum":0.0,
-
-"control":"BLIND.LEVEL",
-
-"operations":7,
-
-"flags":1,
-
-"type":"FLOAT",
-
-"defaultValue":0.0
-
-},
-
-"historyTableName":"V\_HEQXXXXXX\_1\_LEVEL",
-
-"idx":39,
-
-"historyDisabled":false,
-
-"interfaceType":0
-
+  "id":"123",
+  "result":{
+    "interfaceHmSysVar":false,
+    "managementFlags":0,
+    "id":{
+      "interfaceId":"BidCos-RF",
+      "address":"HEQXXXXXX:1",
+      "identifier":"LEVEL"
+    },
+    "interfaceHmDevice":true,
+    "historyHidden":false,
+    "attributes":{
+      "displayName":"Rollladen Terrasse",
+      "comment":null,
+      "paramSet":"VALUES",
+      "tabOrder":0,
+      "maximum":1.0,
+      "unit":"100%",
+      "minimum":0.0,
+      "control":"BLIND.LEVEL",
+      "operations":7,
+      "flags":1,
+      "type":"FLOAT",
+      "defaultValue":0.0
+    },
+    "historyTableName":"V_HEQXXXXXX_1_LEVEL",
+    "idx":39,
+    "historyDisabled":false,
+    "interfaceType":0
+  }
 }
-
-}
+```
 
   - > **getTimeSeries**: Eine Zeitreihe von einem Datenpunkte abfragen.
 
