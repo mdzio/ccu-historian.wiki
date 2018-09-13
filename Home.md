@@ -1848,7 +1848,7 @@ die Konfigurationsoption `webServer.apiKeys` gesetzt ist, muss eins von
 den dort angegebenen Schlüsselwörtern mit dem Parameter `k` in der
 aufzurufenden Adresse übergeben werden.
 
-#### HTTP POST mit einem JSON-Dokument (Content-Type: application/json)
+#### 1. HTTP POST mit einem JSON-Dokument (Content-Type: application/json)
 
 Aufzurufende Adresse, hier mit dem Schlüssel `abc`:
 ```
@@ -1874,7 +1874,7 @@ einzig zulässige Aufrufart. Einige Methodenaufrufe mit komplexen
 Parametern können nur oder am besten in dieser Aufrufform realisiert
 werden.
 
-#### HTTP GET oder (Formular-)POST mit den Parametern m, p1, p2, usw. und i
+#### 2. HTTP GET oder (Formular-)POST mit den Parametern m, p1, p2, usw. und i
 
 Die Aufrufparameter können gänzlich ohne JSON-Darstellung in der URL
 einer HTTP GET-Anfrage kodiert werden. Es muss der Parameter `m` für
@@ -1893,7 +1893,7 @@ Analog können die Parameter auch über ein HTTP POST als
 Formular-Parameter kodiert (Content-Type:
 application/x-www-form-urlencoded) übermittelt werden.
 
-#### HTTP GET oder (Formular-)POST mit den Parameter j
+#### 3. HTTP GET oder (Formular-)POST mit den Parameter j
 
 Ein JSON-Dokument mit einer Anfrage kann auch direkt in der URL einer
 HTTP GET-Anfrage kodiert werden. Der Parameter `j` muss dann mit dem
@@ -2287,13 +2287,9 @@ Excel mit der Ländereinstellung Deutsch geöffnet werden kann:
 | Textbegrenzer    | " (doppelte Anführungszeichen) |
 
 Die Web-Adresse für den Abruf muss dazu folgenden Aufbau haben.
-Optionale Komponenten sind in eckigen Klammern \[\] dargestellt. Die
-Zeilenumbrüche wurden nur der Übersichtlichkeit halber hinzugefügt:
+Optionale Komponenten sind in eckigen Klammern \[ \] dargestellt:
 
-**http://localhost**\[:*Portnummer*\]**/query/csv.gy?  
-dp1=***Historian-ID1*\[&**dp2=***Historian-ID2*\]…  
-\[**\&b=***Beginn*\]\[**\&e=***Ende*\]  
-\[**\&k=***Schlüsselwort*\]
+`http://`*Rechnername*[*:Portnummer*]`/query/csv.gy?dp1=`*Historian-ID1*[`&dp2=`*Historian-ID2*]...[`&b=`*Beginn*][`&e=`*Ende*][`&k=`*Schlüsselwort*]
 
 Die einzelnen Komponenten haben folgende Bedeutung:
 
@@ -2309,14 +2305,22 @@ Die einzelnen Komponenten haben folgende Bedeutung:
 <tr class="odd">
 <td></td>
 <td>Portnummer</td>
-<td>Die Portnummer muss angegeben werden, wenn die Konfigurationsoption <em>webServer.port</em> nicht den Standardwert 80 besitzt.</td>
+<td>
+
+Die Portnummer muss angegeben werden, wenn die Konfigurationsoption `webServer.port` nicht den Standardwert 80 besitzt.
+
+</td>
 </tr>
 <tr class="even">
 <td>dp1, dp2, …</td>
 <td>Historian-ID oder ISE-Name</td>
-<td><p>Die Historian-ID des Datenpunktes (s.a. Abschnitt 7.1); Dieser Parameter kann mehrfach angegeben werden, um mehrere Datenpunkte in einer CSV-Datei zu exportieren (z.B. dp1=10&amp;dp2=12).</p>
-<p>Alternativ kann auch der ISE-Name (z.B. &quot;BidCos-RF.ABC0123456:2.STATE&quot;) eines Datenpunktes anstatt der Historian-ID angegeben werden.</p></td>
-</tr>
+<td>
+
+Die Historian-ID des Datenpunktes (s.a. [Detail-Seite zu Datenpunkten](#detail-seite-zu-datenpunkten)). Dieser Parameter kann mehrfach angegeben werden, um mehrere Datenpunkte in einer CSV-Datei zu exportieren (z.B. `dp1=10&dp2=12`).
+
+Alternativ kann auch der ISE-Name (z.B. `BidCos-RF.ABC0123456:2.STATE`) eines Datenpunktes anstatt der Historian-ID angegeben werden.
+
+</td></tr>
 <tr class="odd">
 <td>b</td>
 <td>Zeitbereichsanfang</td>
@@ -2330,12 +2334,15 @@ Die einzelnen Komponenten haben folgende Bedeutung:
 <tr class="odd">
 <td>k</td>
 <td>Schlüsselwort</td>
-<td>Falls die Konfigurationsoption <em>webServer.apiKeys</em> gesetzt ist, muss eins von den dort angegebenen Schlüsselwörtern mit übertragen werden.</td>
-</tr>
+<td>
+
+Falls die Konfigurationsoption `webServer.apiKeys` gesetzt ist, muss eins von den dort angegebenen Schlüsselwörtern mit übertragen werden.
+
+</td></tr>
 </tbody>
 </table>
 
-Die Parameter **b** und **e** sind optional. Folgende Kombinationen
+Die Parameter `b` und `e` sind optional. Folgende Kombinationen
 können angegeben werden:
 
 | Parameter | Zeitbereich                                   |
@@ -2345,11 +2352,11 @@ können angegeben werden:
 | b         | vom angegebenen Beginn bis jetzt              |
 
 Ein Zeitpunkt kann entweder absolut oder relativ angegeben werden. Bei
-einer absoluten Angabe ist das Format *YYYYMMDDhhmmss* zu verwenden.
-**YYYY** ist der Platzhalter für das Jahr, **MM** für den Monat, **DD**
-für den Tag, **hh** für die Stunde, **mm** für die Minute und **ss** für
+einer absoluten Angabe ist das Format `YYYYMMDDhhmmss` zu verwenden.
+`YYYY` ist der Platzhalter für das Jahr, `MM` für den Monat, `DD`
+für den Tag, `hh` für die Stunde, `mm` für die Minute und `ss` für
 die Sekunde. Platzhalter am Ende können weggelassen werden, z.B. reicht
-auch die Angabe *YYYYMMDD*. Es folgen ein paar Beispiele:
+auch die Angabe `YYYYMMDD`. Dann wird die Uhrzeit mit 00:00:00 angenommen. Es folgen ein paar Beispiele:
 
 | Zeitpunkt           | Kodierung      |
 | ------------------- | -------------- |
@@ -2359,8 +2366,8 @@ auch die Angabe *YYYYMMDD*. Es folgen ein paar Beispiele:
 | 01.01.2011 00:00:00 | 2011           |
 
 Zeitpunkte können auch relativ angegeben werden. Eine relative Angabe
-des Parameters **b** (Zeitbereichsanfang) bezieht sich auf die aktuelle
-Zeit, eine relative Angabe des Parameters **e** (Zeitbereichsende)
+des Parameters `b` (Zeitbereichsanfang) bezieht sich auf die aktuelle
+Zeit, eine relative Angabe des Parameters `e` (Zeitbereichsende)
 bezieht sich auf den Zeitbereichsanfang.
 
 Eine relative Angabe besteht aus mindestens einer Komponente in der Form
@@ -2410,10 +2417,10 @@ Beispiele:
 
 | Web-Adresse                                        | Bedeutung                                                                              |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| http://localhost/query/csv.gy?dp1=1                | Die letzten 24 Stunden vom Datenpunkt mit der Historian-ID 1 exportieren.              |
-| http://localhost/query/csv.gy?dp1=3\&b=-1W         | Die letzte Woche vom Datenpunkt mit der Historian-ID 3 exportieren.                    |
-| http://localhost/query/csv.gy?dp1=64\&b=20110227   | Alle Daten vom 27.2.2011 bis jetzt vom Datenpunkt mit der Historian-ID 64 exportieren. |
-| http://localhost/query/csv.gy?dp1=16\&b=2011\&e=1W | Die erste Woche vom Jahr 2011 vom Datenpunkt mit der Historian-ID 16 exportieren.      |
+| `http://localhost/query/csv.gy?dp1=1`                | Die letzten 24 Stunden vom Datenpunkt mit der Historian-ID 1 exportieren.              |
+| `http://localhost/query/csv.gy?dp1=3&b=-1W`         | Die letzte Woche vom Datenpunkt mit der Historian-ID 3 exportieren.                    |
+| `http://localhost/query/csv.gy?dp1=64&b=20110227`   | Alle Daten vom 27.2.2011 bis jetzt vom Datenpunkt mit der Historian-ID 64 exportieren. |
+| `http://localhost/query/csv.gy?dp1=16&b=2011&e=1W` | Die erste Woche vom Jahr 2011 vom Datenpunkt mit der Historian-ID 16 exportieren.      |
 
 Bei Eingabe der so gebildeten Web-Adresse in einen Web-Browser, wird die
 CSV-Datei mit den gewünschten Daten generiert und an den Web-Browser
@@ -2439,16 +2446,10 @@ zum Herunterladen von Dateien (z.B. cURL oder wget) können die
 Trend-Grafiken auch als Dateien abgespeichert werden.
 
 Die Web-Adresse muss dazu folgenden Aufbau haben. Optionale Komponenten
-sind in eckigen Klammern \[\] dargestellt. Die Zeilenumbrüche wurden nur
+sind in eckigen Klammern [ ] dargestellt. Die Zeilenumbrüche wurden nur
 der Übersichtlichkeit halber hinzugefügt:
 
-**http://localhost**\[:*Portnummer*\]**/query/trend.gy?  
-dp1=***Historian-ID1*\[&**dp2=***Historian-ID2*\]…  
-\[**\&g1=***Gruppe1*\]\[**\&g2=***Gruppe2*\]…  
-\[**\&gh1=***Gruppenhöhe2*\] \[**\&gh2=***Gruppenhöhe2*\]…  
-\[**\&b=***Beginn*\]\[**\&e=***Ende*\]  
-\[**\&w=***Breite*\]\[**\&h=***Höhe*\]  
-\[**\&t=***Aussehen*\]\[**\&k=***Schlüsselwort*\]
+`http://`*Rechnername*[*:Portnummer*]`/query/trend.gy?dp1=`*Historian-ID1*[`&dp2=`*Historian-ID2*]...[`&g1=`*Gruppe1*][`&g2=`*Gruppe2*]...[`&gh1=`*Gruppenhöhe1*][`&gh2=`*Gruppenhöhe2*]...[`&b=`*Beginn*][`&e=`*Ende*][`&w=`*Breite*][`&h=`*Höhe*][`&t=`*Aussehen*][`&k=`*Schlüsselwort*]
 
 Die einzelnen Komponenten haben folgende Bedeutung:
 
