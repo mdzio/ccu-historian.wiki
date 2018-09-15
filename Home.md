@@ -4,6 +4,11 @@ Langzeitarchiv für die Zentrale (CCU) des Hausautomations-Systems HomeMatic
 
 ![](./media/cover.png)
 
+## Autor und Lizenz
+
+Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgender Lizenz: \
+[![](https://i.creativecommons.org/l/by-nd/4.0/88x31.png)](http://creativecommons.org/licenses/by-nd/4.0/) [Creative Commons Namensnennung - Keine Bearbeitungen 4.0 International Lizenz](http://creativecommons.org/licenses/by-nd/4.0/)
+
 # Inhalt
 
 * [Einleitung](#einleitung)
@@ -2413,7 +2418,7 @@ Beispiele:
 | \-6M        | (nicht angegeben) | Letzten 6 Monate                        |
 
 Hier sind noch einige komplette
-Beispiele:
+Beispiele (mit lokalem Zugriff über `localhost` und ohne Schlüssel):
 
 | Web-Adresse                                        | Bedeutung                                                                              |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------- |
@@ -2465,25 +2470,44 @@ Die einzelnen Komponenten haben folgende Bedeutung:
 <tr class="odd">
 <td></td>
 <td>Portnummer</td>
-<td>Die Portnummer muss angegeben werden, wenn die Konfigurationsoption <em>webServer.port</em> nicht den Standardwert 80 besitzt.</td>
+<td>
+
+Die Portnummer muss angegeben werden, wenn die Konfigurationsoption `webServer.port` nicht den Standardwert 80 besitzt.
+
+</td>
 </tr>
 <tr class="even">
 <td>dp1, dp2, …</td>
 <td>Historian-ID oder ISE-Name</td>
-<td><p>Die Historian-ID des Datenpunktes (s.a. Abschnitt 7.1); Dieser Parameter kann mehrfach angegeben werden, um mehrere Datenpunkte in einem Trend darzustellen (z.B. dp1=10&amp;dp2=12).</p>
-<p>Alternativ kann auch der ISE-Name (z.B. &quot;BidCos-RF.ABC0123456:2.STATE&quot;) eines Datenpunktes anstatt der Historian-ID angegeben werden.</p></td>
+<td>
+
+Die Historian-ID des Datenpunktes (s.a. [Detail-Seite zu Datenpunkten](#detail-seite-zu-datenpunkten)). Dieser Parameter kann mehrfach angegeben werden, um mehrere Datenpunkte in einer CSV-Datei zu exportieren (z.B. `dp1=10&dp2=12`).
+
+Alternativ kann auch der ISE-Name (z.B. `BidCos-RF.ABC0123456:2.STATE`) eines Datenpunktes anstatt der Historian-ID angegeben werden.
+
+</td>
 </tr>
 <tr class="odd">
 <td>g1, g2, …</td>
 <td>Gruppe</td>
-<td><p>Zu jedem Parameter <strong>dp</strong> kann eine Gruppe angegeben werden. Die Gruppennummern können frei gewählt werden. Beispiel: Die Datenpunkte 1, 2 sollen in einer Gruppe dargestellt werden und die Datenpunkte 3, 4, 5 in einer weiteren. Zusammen mit den <strong>dp-</strong>Parametern ergibt sich folgende Web-Adresse: …&amp;dp1=1&amp;dp2=2&amp;dp3=3&amp;dp4=4&amp;dp5=5<strong>&amp;g1=1&amp;g2=1&amp;g3=2&amp;g4=2&amp;g5=2</strong>…</p>
-<p>(optional)</p></td>
+<td>
+
+Zu jedem Parameter `dp` kann eine Gruppe angegeben werden. Die Gruppennummern können frei gewählt werden. Beispiel: Die Datenpunkte 1, 2 sollen in einer Gruppe dargestellt werden und die Datenpunkte 3, 4, 5 in einer weiteren. Zusammen mit den `dp`-Parametern ergibt sich folgende Parameter für die Web-Adresse: `&dp1=1&dp2=2&dp3=3&dp4=4&dp5=5&g1=1&g2=1&g3=2&g4=2&g5=2`
+
+(optional)
+
+</td>
 </tr>
 <tr class="even">
 <td>gh1, gh2, …</td>
 <td>Gruppenhöhe</td>
-<td><p>Zu jeder Gruppe kann eine Höhe angegeben werden. Die Gruppenhöhe bestimmt wieviel Zeichenfläche einer Gruppe zugewiesen wird. Beispiel: Wenn die Gruppenhöhen auf 1, 2 und 4 gesetzt werden, dann betragen die relativen Anteile an der Zeichenfläche 1/7, 2/7 und 4/7 (7 ist die Summe der individuellen Höhen). Die Anzahl der <strong>gh</strong>-Parameter richtig sich nach der Anzahl der <strong>eindeutigen</strong> Gruppennummern der <strong>g</strong>-Parameter.</p>
-<p>(optional)</p></td>
+<td>
+
+Zu jeder Gruppe kann eine Höhe angegeben werden. Die Gruppenhöhe bestimmt wieviel Zeichenfläche einer Gruppe zugewiesen wird. Beispiel: Wenn die Gruppenhöhen auf 1, 2 und 4 gesetzt werden, dann betragen die relativen Anteile an der Zeichenfläche 1/7, 2/7 und 4/7 (7 ist die Summe der individuellen Höhen). Die Anzahl der `gh`-Parameter richtig sich nach der Anzahl der **eindeutigen** Gruppennummern der `g`-Parameter.
+
+(optional)
+
+</td>
 </tr>
 <tr class="odd">
 <td>b</td>
@@ -2498,55 +2522,67 @@ Die einzelnen Komponenten haben folgende Bedeutung:
 <tr class="odd">
 <td>w</td>
 <td>Breite</td>
-<td><p>Breite der generierten Grafik in Pixeln</p>
-<p>(optional, Standardwert: 1000)</p></td>
+<td>
+
+Breite der generierten Grafik in Pixeln (optional, Standardwert: 1000)
+
+</td>
 </tr>
 <tr class="even">
 <td>h</td>
 <td>Höhe</td>
-<td><p>Höhe der generierten Grafik in Pixeln</p>
-<p>(optional, Standardwert: 600)</p></td>
+<td>
+
+Höhe der generierten Grafik in Pixeln (optional, Standardwert: 600)
+
+</td>
 </tr>
 <tr class="odd">
 <td>t</td>
 <td>Aussehen</td>
-<td>Bezeichner zur Auswahl des Satzes an Einstellungen für das Aussehen der generierten Grafik (optional, Standardwert: <em>default</em>). Der angegebene Bezeichner muss vorher in der Konfigurationsdatei definiert worden sein (s.a. Abschnitt 4.1 und Abschnitt 7.4.1).</td>
+<td>
+
+Bezeichner zur Auswahl des Satzes an Einstellungen für das Aussehen der generierten Grafik (optional, Standardwert: *default*). Der angegebene Bezeichner muss vorher in der Konfigurationsdatei definiert worden sein (s.a. [Liste aller Optionen](#liste-aller-optionen) und [Anpassung der Trend-Darstellung](#anpassung-der-trend-darstellung)).
+
+</td>
 </tr>
 <tr class="even">
 <td>k</td>
 <td>Schlüsselwort</td>
-<td>Falls die Konfigurationsoption <em>webServer.apiKeys</em> gesetzt ist, muss eins von den dort angegebenen Schlüsselwörtern mit übertragen werden.</td>
+<td>
+
+Falls die Konfigurationsoption `webServer.apiKeys` gesetzt ist, muss eins von den dort angegebenen Schlüsselwörtern mit übertragen werden.
+
+</td>
 </tr>
 </tbody>
 </table>
 
-Durch Mehrfachangabe des Parameters **dp** können mehrere Datenpunkte in
+Durch Mehrfachangabe des Parameters `dp` können mehrere Datenpunkte in
 einem Trend-Diagramm dargestellt werden. Wenn sich die Wertebereiche
 oder die Einheiten der Datenpunkte unterscheiden, werden automatisch
 zusätzliche Y-Skalen angelegt.
 
-Mit dem Parameter **g** können Kurvengruppen gebildet werden. Jede
+Mit dem Parameter `g` können Kurvengruppen gebildet werden. Jede
 Kurvengruppe wird in einem eigenen Zeichenbereich dargestellt. Die
 einzelnen Kurvengruppen werden dann übereinander mit einer gemeinsamen
-Zeitachse dargestellt. Wenn der Parameter **g** nicht verwendet wird,
+Zeitachse dargestellt. Wenn der Parameter `g` nicht verwendet wird,
 werden alle angegebenen Datenpunkte in einer Gruppe - also in einem
 Zeichenbereich – dargestellt.
 
-Für das Format der Parameter **b** und **e** wird auf Abschnitt 7.3
-"Export von Zeitreihen" verwiesen.
+Für das Format der Parameter `b` und `e` wird auf den Abschnitt [Export von Zeitreihen](#export-von-zeitreihen) verwiesen.
 
-Hier sind noch einige
-Beispiele:
+Hier sind noch einige Beispiele (mit lokalem Zugriff über `localhost` und ohne Schlüssel):
 
 | Web-Adresse                                                                            | Bedeutung                                                                                                                               |
 | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| http://localhost/query/trend.gy?dp1=1                                                  | Die letzten 24 Stunden vom Datenpunkt mit der Historian-ID 1 als Grafik darstellen.                                                     |
-| http://localhost/query/trend.gy?dp1=3\&b=-1W                                           | Die letzte Woche vom Datenpunkt mit der Historian-ID 3 als Grafik darstellen.                                                           |
-| http://localhost/query/trend.gy?dp1=64\&b=20110227                                     | Alle Daten vom 27.2.2011 bis jetzt vom Datenpunkt mit der Historian-ID 64 als Grafik darstellen.                                        |
-| http://localhost/query/trend.gy?dp1=16\&b=2011\&e=1W                                   | Die erste Woche vom Jahr 2011 vom Datenpunkt mit der Historian-ID 16 als Grafik darstellen.                                             |
-| http://localhost/query/trend.gy?dp1=10\&dp2=12\&dp3=14\&dp4=33                         | Die letzten 24 Stunden der Datenpunkte mit den Historian-IDs 10, 12, 14 und 33 werden in einem Diagramm dargestellt.                    |
-| http://localhost/query/trend.gy?dp1=10\&dp2=20\&g1=1\&g2=2                             | Die Datenpunkte mit den IDs 10 und 20 werden übereinander in zwei getrennten Zeichenbereichen dargestellt.                              |
-| http://localhost/query/trend.gy?dp1=10\&dp2=20\&dp3=30\&g1=1\&g2=1\&g3=2\&gh1=2\&gh2=1 | Die Datenpunkte mit den IDs 10 und 20 werden in einer Gruppe der Höhe 2/3 und der Datenpunkt mit der ID 30 mit der Höhe 1/3 gezeichnet. |
+| `http://localhost/query/trend.gy?dp1=1`                                                  | Die letzten 24 Stunden vom Datenpunkt mit der Historian-ID 1 als Grafik darstellen.                                                     |
+| `http://localhost/query/trend.gy?dp1=3&b=-1W`                                           | Die letzte Woche vom Datenpunkt mit der Historian-ID 3 als Grafik darstellen.                                                           |
+| `http://localhost/query/trend.gy?dp1=64&b=20110227`                                     | Alle Daten vom 27.2.2011 bis jetzt vom Datenpunkt mit der Historian-ID 64 als Grafik darstellen.                                        |
+| `http://localhost/query/trend.gy?dp1=16&b=2011&e=1W`                                   | Die erste Woche vom Jahr 2011 vom Datenpunkt mit der Historian-ID 16 als Grafik darstellen.                                             |
+| `http://localhost/query/trend.gy?dp1=10&dp2=12&dp3=14&dp4=33`                         | Die letzten 24 Stunden der Datenpunkte mit den Historian-IDs 10, 12, 14 und 33 werden in einem Diagramm dargestellt.                    |
+| `http://localhost/query/trend.gy?dp1=10&dp2=20&g1=1&g2=2`                             | Die Datenpunkte mit den IDs 10 und 20 werden übereinander in zwei getrennten Zeichenbereichen dargestellt.                              |
+| `http://localhost/query/trend.gy?dp1=10&dp2=20&dp3=30&g1=1&g2=1&g3=2&gh1=2&gh2=1` | Die Datenpunkte mit den IDs 10 und 20 werden in einer Gruppe der Höhe 2/3 und der Datenpunkt mit der ID 30 mit der Höhe 1/3 gezeichnet. |
 
 Ein generiertes Trend-Diagramm für fünf Datenpunkte sieht zum Beispiel
 wie folgt aus:
@@ -2563,13 +2599,13 @@ sind die Datenpunkte ohne Einheit) identisch sind. Falls ein Datenpunkt
 eine Einheit besitzt, wird diese an der Y-Skala mit angegeben (siehe
 auch Skala 3).
 
-Aktionen (z.B. Tastendrücke) von Datenpunkten vom Typ *ACTION* werden
+Aktionen (z.B. Tastendrücke) von Datenpunkten vom Typ `ACTION` werden
 als Symbole dargestellt. Zum Zeitpunkt jeder Aktion wird ein Symbol
 gezeichnet:
 
 ![](./media/image28.png)
 
-Durch Verwendung der URL-Parameter **g** und **gh** sind z.B. folgende
+Durch Verwendung der URL-Parameter `g` und `gh` sind z.B. folgende
 Trend-Darstellungen möglich:
 
 ![](./media/image29.png)
@@ -2579,125 +2615,83 @@ Trend-Darstellungen möglich:
 Die Trend-Darstellung kann vielfältig angepasst werden. Es können alle
 Farben, die Strichstärken, die Texte für die Beschriftungen und vieles
 mehr geändert werden. Ein Satz an Einstellungen wird unter einem frei
-gewählten Bezeichner in der Konfigurationsdatei definiert (s.a.
-Abschnitt 4).
+gewählten Bezeichner in der Konfigurationsdatei definiert (s.a.[Konfiguration](#konfiguration)).
 
 Bei der Trend-Generierung kann dann in der Web-Adresse mit dem Parameter
-**t** (Aussehen) der vorher definierte Satz an Einstellungen aktiviert
+`t` (Aussehen) der vorher definierte Satz an Einstellungen aktiviert
 werden.
 
 Es können mehrere Einstellungssätze definiert werden, und bei jeder
 Trend-Generierung ein anderer Satz ausgewählt werden. Die
 Standarddarstellung (z.B. auf den CCU-Historian Web-Seiten) kann durch
-Definition eines Einstellungssatzes mit dem Bezeichner *default*
+Definition eines Einstellungssatzes mit dem Bezeichner `default`
 geändert werden.
 
 Die Grundstruktur von einem Satz an Einstellungen sieht in der
-Konfigurationsdatei wie folgt aus. Die Bereiche ***Bezeichner***,
-***Einstellungen zur Diagrammfläche***, usw. werden dann je nach
+Konfigurationsdatei wie folgt aus. Die Platzhalter BEZEICHNER,
+EINSTELLUNGEN ZUR DIAGRAMMFLÄCHE, usw. werden dann je nach
 Anforderung gefüllt:
 
-webServer.trendDesigns.***Bezeichner***.displayName=**'Anzeigename
-dieses Designs**'
-
-webServer.trendDesigns.***Bezeichner***.chart={
-
-***Einstellungen zur Diagrammfläche***
-
+```
+webServer.trendDesigns.BEZEICHNER.displayName='ANZEIGENAME DES DESIGNS'
+webServer.trendDesigns.BEZEICHNER.chart={
+  EINSTELLUNGEN ZUR DIAGRAMMFLÄCHE
 }
-
-webServer.trendDesigns.***Bezeichner***.plot={
-
-***Einstellungen zur Kurvenfläche***
-
+webServer.trendDesigns.BEZEICHNER.plot={
+  EINSTELLUNGEN ZUR KURVENFLÄCHE
 }
-
-webServer.trendDesigns.***Bezeichner***.timeAxis={
-
-***Einstellungen zur Zeitachse***
-
+webServer.trendDesigns.BEZEICHNER.timeAxis={
+  EINSTELLUNGEN ZUR ZEITACHSE
 }
-
-webServer.trendDesigns.***Bezeichner***.rangeAxes=\[
-
-{
-
-***Einstellungen zur ersten Y-Skala***
-
-},
-
-{
-
-***Einstellungen zur zweiten Y-Skala***
-
-},
-
-{
-
-***usw.***
-
-}
-
-\]
-
-webServer.trendDesigns.***Bezeichner***.series=\[
-
-{
-
-***Einstellungen zur ersten Datenserie***
-
-},
-
-{
-
-***Einstellungen zur zweiten Datenserie***
-
-},
-
-{
-
-**usw.**
-
-}
-
-\]
-
-webServer.trendDesigns.***Bezeichner***.renderers=\[
-
-{
-
-***Einstellungen zur ersten Kurve***
-
-},
-
-{
-
-***Einstellungen zur zweiten Kurve***
-
-},
-
-{
-
-**usw.**
-
-}
-
-\]
+webServer.trendDesigns.BEZEICHNER.rangeAxes=[
+  {
+    EINSTELLUNGEN ZUR ERSTEN Y-SKALA
+  },
+  {
+    EINSTELLUNGEN ZUR ZWEITEN Y-SKALA
+  },
+  {
+    USW.
+  }
+]
+webServer.trendDesigns.BEZEICHNER.series=[
+  {
+    EINSTELLUNGEN ZUR ERSTEN DATENSERIE
+  },
+  {
+    EINSTELLUNGEN ZUR ZWEITEN DATENSERIE
+  },
+  {
+    USW.
+  }
+]
+webServer.trendDesigns.BEZEICHNER.renderers=[
+  {
+    EINSTELLUNGEN ZUR ERSTEN KURVE
+  },
+  {
+    EINSTELLUNGEN ZUR ZWEITEN KURVE
+  },
+  {
+    USW.
+  }
+]
+```
 
 Der Bezeichner eines Einstellungssatzes kann aus Buchstaben und Ziffern
-bestehen, er muss aber mit einem Buchstaben beginnen (z.B. default,
-design3).
+bestehen, er muss aber mit einem Buchstaben beginnen (z.B. `default`,
+`design3`).
 
 Es können beliebig viele Einstellungssätze definiert werden. Der
 Bezeichner muss allerdings eindeutig sein.
 
-Alle Bereiche sind optional. Es kann auch nur ein Bereich (**chart**,
-**plot**, **timeAxis**, **rangeAxes, series** oder **renderers**)
+Alle Bereiche sind optional. Es kann auch nur ein Bereich (`chart`,
+`plot`, `timeAxis`, `rangeAxes`, `series` oder `renderers`)
 angegeben werden. Für die nicht angegeben Bereiche werden die
 Standardeinstellungen verwendet.
 
 Wenn im generierten Trend-Diagramm mehr Y-Skalen/Kurven vorkommen, als
-im Bereich **rangeAxes/series/renderers** angegeben worden sind, so
+im Bereich `rangeAxes`/`series`/`renderers` angegeben worden sind, so
 werden die Einstellungen zyklisch durchlaufen. Wenn z.B. drei Y-Skalen
 konfiguriert worden sind, so bekommt eine eventuelle vierte Y-Skala die
 Einstellungen von der ersten Y-Skala. Oder wenn z.B. nur die
@@ -2705,9 +2699,9 @@ Einstellungen für eine Kurve konfiguriert worden ist, werden die
 Einstellungen für alle Kurven verwendet.
 
 Beliebige Farben werden wie folgt angegeben:
-
-**new ChartColor(**Rotanteil**,** Grünanteil**,** Blauanteil**)**
-
+```
+new ChartColor(ROTANTEIL, GRÜNANTEIL, BLAUANTEIL)
+```
 Die Farbanteile werden im Bereich von 0 bis 255 angegeben. Es kann auch
 eine Farbkonstante der folgenden Liste verwendet werden:
 
@@ -2741,471 +2735,262 @@ enthalten Kommentare, um die jeweiligen Einstellungen zu beschreiben.
 Nach jedem Beispiel ist eine mit diesen Einstellungen generierte Grafik
 abgebildet.
 
-**Beispiel 1: Strichstärken der Kurven anpassen**
-
+#### Beispiel 1: Strichstärken der Kurven anpassen
+```
 // Mit dem Bezeichner default werden die Standardeinstellungen für
-
 // die Darstellung geändert.
-
-webServer.trendDesigns.default=new TrendDesign(
-
-renderers: \[
-
-// Es wird nur eine Kurve definiert. Die Einstellungen werden
-
-// also für alle Kurven übernommen.
-
-{
-
-// Die Strichstärke wird auf 5 Pixel gesetzt.
-
-stroke=new BasicStroke(5)
-
-}
-
-\]
-
-)
+webServer.trendDesigns.default.renderes=[
+  // Es wird nur eine Kurve definiert. Die Einstellungen werden
+  // also für alle Kurven übernommen.
+  {
+    // Die Strichstärke wird auf 5 Pixel gesetzt.
+    stroke=new BasicStroke(5)
+  }
+]
+```
 
 ![](./media/image30.png)
 
-**Beispiel 2: Kurvenfarben anpassen**
-
-webServer.trendDesigns.default=new TrendDesign(
-
-renderers: \[
-
-// Die Kurvenfarben von vier Kurven werden gesetzt.
-
-{
-
-// dunkles Rot
-
-paint=new ChartColor(190, 0, 0)
-
-},
-
-{
-
-// dunkles Blau
-
-paint=new ChartColor(0, 190, 0)
-
-},
-
-{
-
-// dunkles Grün
-
-paint=new ChartColor(0, 0, 190)
-
-},
-
-{
-
-// Schwarz
-
-paint=ChartColor.BLACK
-
-}
-
-\]
-
-)
+#### Beispiel 2: Kurvenfarben anpassen
+```
+webServer.trendDesigns.default.renderes=[
+  // Die Kurvenfarben von vier Kurven werden gesetzt.
+  {
+    // dunkles Rot
+    paint=new ChartColor(190, 0, 0)
+  },
+  {
+    // dunkles Blau
+    paint=new ChartColor(0, 190, 0)
+  },
+  {
+    // dunkles Grün
+    paint=new ChartColor(0, 0, 190)
+  },
+  {
+    // Schwarz
+    paint=ChartColor.BLACK
+  }
+]
+```
 
 ![](./media/image31.png)
 
-**Beispiel 3: Hintergrund- und Skalenfarben, Skalenbeschriftungen
-ändern, Legende entfernen**
-
-webServer.trendDesigns.default=new TrendDesign(
-
-chart: {
-
-// Farbe der Diagrammfläche
-
-backgroundPaint=ChartColor.GRAY
-
-// Diagramm ohne Legende
-
-removeLegend()
-
-},
-
-plot: {
-
-// Farbe der Kurvenfläche
-
-backgroundPaint=ChartColor.BLACK
-
-},
-
-timeAxis: {
-
-// Zeitachse mit Beschriftung
-
-label='Zeitachse'
-
-// Farbe der Beschriftung
-
-labelPaint=ChartColor.RED
-
-// Farbe der Skalen-Werte
-
-tickLabelPaint=ChartColor.GREEN
-
-// Farbe der Markierungen
-
-tickMarkPaint=ChartColor.BLUE
-
-},
-
-rangeAxes: \[
-
-{
-
-label='Helligkeit (0 - 255)'
-
-labelPaint=ChartColor.GREEN
-
-tickLabelPaint=ChartColor.RED
-
-tickMarkPaint=ChartColor.BLUE
-
-},
-
-{
-
-label='Rollladenbehanghöhe (0 - 1)'
-
-labelPaint=ChartColor.BLUE
-
-tickLabelPaint=ChartColor.RED
-
-tickMarkPaint=ChartColor.GREEN
-
+#### Beispiel 3: Hintergrund- und Skalenfarben, Skalenbeschriftungen ändern, Legende entfernen
+```
+webServer.trendDesigns.default.chart={
+  // Farbe der Diagrammfläche
+  backgroundPaint=ChartColor.GRAY
+  // Diagramm ohne Legende
+  removeLegend()
 }
-
-\]
-
-)
+webServer.trendDesigns.default.plot={
+  // Farbe der Kurvenfläche
+  backgroundPaint=ChartColor.BLACK
+}
+webServer.trendDesigns.default.timeAxis={
+  // Zeitachse mit Beschriftung
+  label='Zeitachse'
+  // Farbe der Beschriftung
+  labelPaint=ChartColor.RED
+  // Farbe der Skalen-Werte
+  tickLabelPaint=ChartColor.GREEN
+  // Farbe der Markierungen
+  tickMarkPaint=ChartColor.BLUE
+}
+webServer.trendDesigns.default.rangeAxes=[
+  {
+    label='Helligkeit (0 - 255)'
+    labelPaint=ChartColor.GREEN
+    tickLabelPaint=ChartColor.RED
+    tickMarkPaint=ChartColor.BLUE
+  },
+  {
+    label='Rollladenbehanghöhe (0 - 1)'
+    labelPaint=ChartColor.BLUE
+    tickLabelPaint=ChartColor.RED
+    tickMarkPaint=ChartColor.GREEN
+  }
+]
+```
 
 ![](./media/image32.png)
 
-**Beispiel 4: Gestrichelte Kurven**
-
-webServer.trendDesigns.default=new TrendDesign(
-
-chart: {
-
-removeLegend()
-
-},
-
-renderers: \[
-
-{
-
-// 3 Pixel Strichstärke
-
-stroke=new BasicStroke(3)
-
-// Farbe Rot
-
-paint=ChartColor.RED
-
-},
-
-{
-
-stroke=new BasicStroke(3)
-
-// Farbe Grün
-
-paint=ChartColor.GREEN
-
-},
-
-{
-
-// 3 Pixel Strichstärke
-
-// gestrichelt (15 Pixel gezeichnet, 10 Pixel Leerraum,
-
-// 3 Pixel gezeichnet, 10 Pixel Leerraum)
-
-stroke=new BasicStroke(3, BasicStroke.CAP\_ROUND,
-
-BasicStroke.JOIN\_ROUND, 0, \[15, 10, 3, 10\] as float\[\], 0)
-
-// Farbe Rot
-
-paint=ChartColor.RED
-
-},
-
-{
-
-stroke=new BasicStroke(3, BasicStroke.CAP\_ROUND,
-
-BasicStroke.JOIN\_ROUND, 0, \[15, 10, 3, 10\] as float\[\], 0)
-
-paint=ChartColor.GREEN
-
+#### Beispiel 4: Gestrichelte Kurven
+```
+webServer.trendDesigns.default.chart={
+  removeLegend()
 }
-
-\]
-
-)
+webServer.trendDesigns.default.renderers=[
+  {
+    // 3 Pixel Strichstärke
+    stroke=new BasicStroke(3)
+    // Farbe Rot
+    paint=ChartColor.RED
+  },
+  {
+    stroke=new BasicStroke(3)
+    // Farbe Grün
+    paint=ChartColor.GREEN
+  },
+  {
+    // 3 Pixel Strichstärke
+    // gestrichelt (15 Pixel gezeichnet, 10 Pixel Leerraum,
+    // 3 Pixel gezeichnet, 10 Pixel Leerraum)
+    stroke=new BasicStroke(
+      3, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 0, [15, 10, 3, 10] as float[], 0
+    )
+    // Farbe Rot
+    paint=ChartColor.RED
+  },
+  {
+    stroke=new BasicStroke(
+      3, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 0, [15, 10, 3, 10\ as float[], 0
+    )
+    paint=ChartColor.GREEN
+  }
+]
+```
 
 ![](./media/image33.png)
 
-**Beispiel 5: Farbverläufe, Titel und Diagrammrahmen**
-
-webServer.trendDesigns.default=new TrendDesign(
-
-chart: {
-
-// Titel des Diagramms
-
-title=new TextTitle('Titel des Diagramms')
-
-// Legende entfernen
-
-removeLegend()
-
-// Diagonaler Farbverlauf in der Diagrammfläche
-
-// 0, 0: Startpunkt
-
-// ChartColor.LIGHT\_GRAY: Startfarbe
-
-// 100, 100: Endpunkt
-
-// ChartColor.WHITE: Endfarbe
-
-// true: Farbverlauf wiederholen
-
-backgroundPaint=new GradientPaint(
-
-0, 0, ChartColor.LIGHT\_GRAY,
-
-100, 100, ChartColor.WHITE, true
-
-)
-
-// Rand um das Diagramm zeichnen
-
-borderVisible=true
-
-// in Schwarz
-
-borderPaint=ChartColor.BLACK
-
-// 3 Pixel breit
-
-borderStroke=new BasicStroke(5)
-
-},
-
-plot: {
-
-// Farbverlauf in der Diagrammfläche
-
-// new ChartColor(128, 128, 255): Farbe unten
-
-// new ChartColor(255, 128, 128): Farbe oben
-
-// (Diagonale Verläufe sind nicht möglich.)
-
-backgroundPaint=new GradientPaint(
-
-0, 0, new ChartColor(128, 128, 255),
-
-0, 0, new ChartColor(255, 128, 128)
-
-)
-
+#### Beispiel 5: Farbverläufe, Titel und Diagrammrahmen
+```
+webServer.trendDesigns.default.chart={
+  // Titel des Diagramms
+  title=new TextTitle('Titel des Diagramms')
+  // Legende entfernen
+  removeLegend()
+  // Diagonaler Farbverlauf in der Diagrammfläche
+  // 0, 0: Startpunkt
+  // ChartColor.LIGHT_GRAY: Startfarbe
+  // 100, 100: Endpunkt
+  // ChartColor.WHITE: Endfarbe
+  // true: Farbverlauf wiederholen
+  backgroundPaint=new GradientPaint(
+    0, 0, ChartColor.LIGHT_GRAY,
+    100, 100, ChartColor.WHITE, true
+  )
+  // Rand um das Diagramm zeichnen
+  borderVisible=true
+  // in Schwarz
+  borderPaint=ChartColor.BLACK
+  // 3 Pixel breit
+  borderStroke=new BasicStroke(5)
 }
-
-)
+webServer.trendDesigns.default.plot={
+  // Farbverlauf in der Diagrammfläche
+  // new ChartColor(128, 128, 255): Farbe unten
+  // new ChartColor(255, 128, 128): Farbe oben
+  // (Diagonale Verläufe sind nicht möglich.)
+  backgroundPaint=new GradientPaint(
+    0, 0, new ChartColor(128, 128, 255),
+    0, 0, new ChartColor(255, 128, 128)
+  )
+}
+```
 
 ![](./media/image34.png)
 
-**Beispiel 6: Farben und Kurvennamen in der Legende anpassen**
-
-webServer.trendDesigns.default=new TrendDesign(
-
-chart: {
-
-// Hintergrundfarbe der Legende
-
-legend.backgroundPaint=ChartColor.LIGHT\_GRAY
-
-// Textfarbe der Legende
-
-legend.itemPaint=ChartColor.DARK\_RED
-
-// Rahmen der Legende
-
-legend.frame.paint=ChartColor.DARK\_GREEN
-
-},
-
-series: \[
-
-{
-
-// Name der Datenserie (auch in der Legende)
-
-key='A'
-
-}, {
-
-key='B'
-
-}, {
-
-key='C'
-
-}, {
-
-key='D'
-
+#### Beispiel 6: Farben und Kurvennamen in der Legende anpassen
+```
+webServer.trendDesigns.default.chart={
+  // Hintergrundfarbe der Legende
+  legend.backgroundPaint=ChartColor.LIGHT_GRAY
+  // Textfarbe der Legende
+  legend.itemPaint=ChartColor.DARK_RED
+  // Rahmen der Legende
+  legend.frame.paint=ChartColor.DARK_GREEN
 }
-
-\]
-
-)
+webServer.trendDesigns.default.series=[
+  {
+    // Name der Datenserie (auch in der Legende)
+    key='A'
+  }, {
+    key='B'
+  }, {
+    key='C'
+  }, {
+    key='D'
+  }
+]
+```
 
 ![](./media/image35.png)
 
-**Beispiel 7: Gitterlinien in der Diagrammfläche anpassen**
-
-webServer.trendDesigns.default=new TrendDesign(
-
-plot: {
-
-// Linien für die Zeitachse
-
-domainGridlinePaint=ChartColor.PINK
-
-domainGridlineStroke=new BasicStroke(5)
-
-// Linien für die Messwertachse
-
-// (Das Raster orientiert sich immer an der ersten Y-Skala.)
-
-rangeGridlinePaint=ChartColor.CYAN
-
-rangeGridlineStroke=new BasicStroke(5)
-
+#### Beispiel 7: Gitterlinien in der Diagrammfläche anpassen
+```
+webServer.trendDesigns.default.plot={
+  // Linien für die Zeitachse
+  domainGridlinePaint=ChartColor.PINK
+  domainGridlineStroke=new BasicStroke(5)
+  // Linien für die Messwertachse
+  // (Das Raster orientiert sich immer an der ersten Y-Skala.)
+  rangeGridlinePaint=ChartColor.CYAN
+  rangeGridlineStroke=new BasicStroke(5)
 }
-
-)
+```
 
 ![](./media/image36.png)
 
-**Beispiel 8: Anfang und Ende der Y-Skalen festsetzen**
-
-webServer.trendDesigns.default=new TrendDesign(
-
-rangeAxes: \[
-
-{
-
-// 1. Y-Skala (links) von -250 bis 260
-
-setRange(-250, 260)
-
-},
-
-{
-
-// 2. Y-Skala (rechts) von -0,1 bis 3
-
-setRange(-0.1, 3)
-
-}
-
-\]
-
-)
+#### Beispiel 8: Anfang und Ende der Y-Skalen festsetzen
+```
+webServer.trendDesigns.default.rangeAxes=[
+  {
+    // 1. Y-Skala (links) von -250 bis 260
+    setRange(-250, 260)
+  },
+  {
+    // 2. Y-Skala (rechts) von -0,1 bis 3
+    setRange(-0.1, 3)
+  }
+]
+```
 
 ![](./media/image37.png)
 
-**Beispiel 9: Form für Aktionen setzen**
-
+#### Beispiel 9: Form für Aktionen setzen
+```
 import java.awt.geom.Ellipse2D
-
 import java.awt.geom.Rectangle2D
-
 import java.awt.geom.GeneralPath
+webServer.trendDesigns.default.renderers=[
+  {
+    // X, Y, Breite, Höhe
+    shape=new Ellipse2D.Double(-6.0, -3.0, 12.0, 6.0)
+  },
+  {
+    // X, Y, Breite, Höhe
+    shape=new Rectangle2D.Double(-6.0, -3.0, 12.0, 6.0)
+  },
+  {
+    // frei definierte Symbol
+    def p = new GeneralPath()
+    // nach X, Y ohne Linie
+    p.moveTo(-1.0, -3.0)
+    // nach X, Y mit Linie
+    p.lineTo(1.0, -3.0)
+    p.lineTo(1.0, -1.0)
+    p.lineTo(3.0, -1.0)
+    p.lineTo(3.0, 1.0)
+    p.lineTo(1.0, 1.0)
+    p.lineTo(1.0, 3.0)
+    p.lineTo(-1.0, 3.0)
+    p.lineTo(-1.0, 1.0)
+    p.lineTo(-3.0, 1.0)
+    p.lineTo(-3.0, -1.0)
+    p.lineTo(-1.0, -1.0)
+    p.closePath()
+    shape=p
+  }
+]
+```
 
-webServer.trendDesigns.default.renderers=\[
-
-{
-
-// X, Y, Breite, Höhe
-
-shape=new Ellipse2D.Double(-6.0, -3.0, 12.0, 6.0)
-
-},
-
-{
-
-// X, Y, Breite, Höhe
-
-shape=new Rectangle2D.Double(-6.0, -3.0, 12.0, 6.0)
-
-},
-
-{
-
-def p = new GeneralPath()
-
-// nach X, Y ohne Linie
-
-p.moveTo(-1.0, -3.0)
-
-// nach X, Y mit Linie
-
-p.lineTo(1.0, -3.0)
-
-p.lineTo(1.0, -1.0)
-
-p.lineTo(3.0, -1.0)
-
-p.lineTo(3.0, 1.0)
-
-p.lineTo(1.0, 1.0)
-
-p.lineTo(1.0, 3.0)
-
-p.lineTo(-1.0, 3.0)
-
-p.lineTo(-1.0, 1.0)
-
-p.lineTo(-3.0, 1.0)
-
-p.lineTo(-3.0, -1.0)
-
-p.lineTo(-1.0,
--1.0)
-
-p.closePath()
-
-shape=p
-
-},
-
-\]
-
-![http://localhost/query/trend.gy?w=640\&h=200\&i=1\&i=19\&i=10\&b=20180217205857\&e=20180217210057\&g=1\&g=2\&g=3](./media/image38.png)
+![](./media/image38.png)
 
 ## Eigene Web-Seiten
 
-Eigene Web-Seiten können im Verzeichnis *webapp/custom* abgelegt werden.
+Eigene Web-Seiten können im Verzeichnis `webapp/custom`  abgelegt werden.
 Dort liegende Dateien werden über den eingebauten Web-Server des
 CCU-Historians zum Herunterladen in einem Web-Browser angeboten.
 
@@ -3219,8 +3004,7 @@ können:
 | .gy, .groovy      | Groovy-Dateien (Groovy-Skripte die beliebigen Inhalt generieren können) |
 
 Unzählige Beispiele für diese Dateien sind im CCU-Historian selbst zu
-finden. Diese befinden sich alle im
-*webapp*-Unterverzeichnis.
+finden. Diese befinden sich alle im `webapp`-Unterverzeichnis.
 
 ### Weiterführende Dokumentation
 
@@ -3245,8 +3029,7 @@ folgende hinzu:
 
 Bei Fragen oder Problemen gibt es vielfältige Möglichkeiten der
 Unterstützung. Als erste Informationsquelle ist dieses Handbuch zu
-nennen. Hier ist insbesondere ein genaues Studium des Abschnitts 4
-*Konfiguration* zu empfehlen.
+nennen. Hier ist insbesondere ein genaues Studium des Abschnitts [Konfiguration](#konfiguration) zu empfehlen.
 
 Des Weiteren wird ein Besuch der Internet-Seiten zum CCU-Historian
 empfohlen (<http://www.ccu-historian.de/>). Auf diesen Seiten sind auch
@@ -3262,7 +3045,7 @@ CCU-Historian). Viele Fragen und Probleme wurden in diversen Themen
 bereits behandelt. Bevor eine neue Frage gestellt wird, sollte kurz mit
 Hilfe der Foren-Suche festgestellt werden, ob bereits ein entsprechendes
 Thema mit einer Antwort existiert. Bei vielen Problemen ist die
-Veröffentlichung des Fehlerprotokolls hilfreich (s.a. Abschnitt 8.1).
+Veröffentlichung des Fehlerprotokolls hilfreich (s.a. [Erstellung eines Fehlerprotokolls](#erstellung-eines-fehlerprotokolls)).
 
 Zu guter Letzt kann der Entwickler unter der E-Mail-Adresse
 <info@ccu-historian.de> auch direkt erreicht werden. Allerdings ist dort
@@ -3274,13 +3057,14 @@ CCU-Historian ein reines Freizeitprojekt ist.
 Je nach Problem ist ein Fehlerprotokoll zur Analyse sehr hilfreich.
 Damit kann in den meisten Fällen die Fehlerursache schnell eingegrenzt
 werden. Um ein Fehlerprotokoll zu erstellen ist folgende Einstellungen
-in der Konfigurationsdatei vorzunehmen (s.a. Abschnitt 4.1):
-
-*logSystem.fileLevel=Level.FINEST  
+in der Konfigurationsdatei vorzunehmen (s.a. [Liste aller Optionen](#liste-aller-optionen)):
+```
+logSystem.fileLevel=Level.FINEST  
 logSystem.binRpcLevel=Level.FINER  
-logSystem.fileLimit=10000000*
+logSystem.fileLimit=10000000
+```
 
-Dadurch werden Log-Dateien (z.B. *ccu-historian-0.log*) im
+Dadurch werden Log-Dateien (z.B. `ccu-historian-0.log`) im
 Installationsverzeichnis des CCU-Historians erstellt. Die Log-Dateien
 können mit diesen Einstellungen bis zu 50 MByte an Festplattenplatz
 verbrauchen. Für die Fehlersuche sind auch die Log-Meldungen **vor**
