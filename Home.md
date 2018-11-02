@@ -42,6 +42,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
   * [Automatisierte Erstellung von Backups der Datenbank](#automatisierte-erstellung-von-backups-der-datenbank)
   * [Eigene Verweise auf Web-Seiten](#eigene-verweise-auf-web-seiten)
   * [Firewall-Einstellungen](#firewall-einstellungen)
+  * [Sicherheitseinstellungen der CCU](#sicherheitseinstellungen-der-ccu)
 * [Start](#start)
   * [Startparameter](#startparameter)
 * [Datenbank](#datenbank)
@@ -1047,7 +1048,7 @@ CCU-Historian auch die CCU erreichen kann. In der folgenden Beispielkonfiguratio
   - Falls der CCU-Historian auf *RaspberryMatic* selbst installiert
     wurde, müssen keine Einstellungen an der Firewall vorgenommen werden
 
-## Sicherheitseinstellung der CCU
+## Sicherheitseinstellungen der CCU
 
 Ab der CCU3 Firmware Version **3.41.7** ist noch eine Sicherheitseinstellung vorzunehmen: Das Häkchen bei *Einstellungen* → *Systemsteuerung* → *Sicherheit* → *Authentifizierung* ist zu entfernen.
 
