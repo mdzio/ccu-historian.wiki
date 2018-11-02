@@ -1047,6 +1047,10 @@ CCU-Historian auch die CCU erreichen kann. In der folgenden Beispielkonfiguratio
   - Falls der CCU-Historian auf *RaspberryMatic* selbst installiert
     wurde, müssen keine Einstellungen an der Firewall vorgenommen werden
 
+## Sicherheitseinstellung der CCU
+
+Ab der CCU3 Firmware Version **3.41.7** ist noch eine Sicherheitseinstellung vorzunehmen: Das Häkchen bei *Einstellungen* → *Systemsteuerung* → *Sicherheit* → *Authentifizierung* ist zu entfernen.
+
 # Start
 
 Der Start des CCU-Historians erfolgt unter MS Windows durch Ausführen
