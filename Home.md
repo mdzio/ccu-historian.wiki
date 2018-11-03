@@ -1050,7 +1050,9 @@ CCU-Historian auch die CCU erreichen kann. In der folgenden Beispielkonfiguratio
 
 ## Sicherheitseinstellungen der CCU
 
-Ab der CCU3 Firmware Version **3.41.7** ist noch eine Sicherheitseinstellung vorzunehmen: Das Häkchen bei *Einstellungen* → *Systemsteuerung* → *Sicherheit* → *Authentifizierung* ist zu entfernen.
+Ab der CCU3 Firmware Version **3.41.7** sind zusätzlich folgende Sicherheitseinstellungen vorzunehmen:
+- Das Häkchen bei *Einstellungen* → *Systemsteuerung* → *Sicherheit* → *Authentifizierung* ist zu entfernen.
+- *CCU - Firewall* → *Firewall-Richtlinie* ist auf *Ports offen* zu setzen.
 
 # Start
 
