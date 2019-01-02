@@ -73,6 +73,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
     * [Vordefinierte Variablen für die Skripte](#vordefinierte-variablen-für-die-skripte)
 * [Unterstützung](#unterstützung)
   * [Erstellung eines Fehlerprotokolls](#erstellung-eines-fehlerprotokolls)
+* [Tipps & Tricks](https://github.com/mdzio/ccu-historian/wiki/Tipps-&-Tricks)
 
 # Einleitung
 
