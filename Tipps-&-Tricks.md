@@ -12,7 +12,7 @@ renderer.head={
 }
 ```
 
-Der geänderte Abschnitt sieht dann wie folgt aussehen:
+Der geänderte Abschnitt sieht dann wie folgt aus:
 
 ```
 renderer.head={
