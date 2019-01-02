@@ -36,7 +36,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
   * [Konfiguration der angeschlossenen Geräte](#konfiguration-der-angeschlossenen-geräte)
     * [Optionen für eine CCU1 oder CCU2](#optionen-für-eine-ccu1-oder-ccu2)
     * [Optionen für OCCU-basierte Zentralen](#optionen-für-occu-basierte-zentralen)
-    * [Optionen für eine HM BINRPC-Schnittstelle](#optionen-für-eine-hm-binrpc-schnittstelle)
+    * [Optionen für eine XMLRPC- bzw. BINRPC-Schnittstelle](#optionen-für-eine-xmlrpc-bzw-binrpc-schnittstelle)
     * [Beispiele](#beispiele)
   * [Fehlersuche in der Konfigurationsdatei](#fehlersuche-in-der-konfigurationsdatei)
   * [Automatisierte Erstellung von Backups der Datenbank](#automatisierte-erstellung-von-backups-der-datenbank)
@@ -832,16 +832,14 @@ devices.device1.plugin2.type=HMWLGW
 devices.device1.plugin3.type=CUXD
 ```
 
-### Optionen für eine HM BINRPC-Schnittstelle
+### Optionen für eine XMLRPC bzw. BINRPC-Schnittstelle
 
 Der CCU-Historian kann so konfiguriert werden, dass er ein beliebiges
-Gerät, das eine *HomeMatic BINRPC-Schnittstelle* besitzt, abfragt und
+Gerät, das eine *HomeMatic XMLRPC- bzw. BINRPC-Schnittstelle* besitzt, abfragt und
 archiviert.
 
-Es wird zurzeit nur die binäre Version (BINRPC) der *HomeMatic
-XML-RPC-Schnittstelle v1.502* (zu finden auf
-<http://www.eq-3.de/software.html>)
-unterstützt.
+Im Dokument *HomeMatic XML-RPC-Schnittstelle v1.502* (zu finden auf
+<http://www.eq-3.de/software.html>) ist die XMLRPC-Schnittstelle beschrieben.
 
 | Optionsname                          | Standardwert               | Beschreibung                                                                                                                                                                                                                       |
 | ------------------------------------ | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
