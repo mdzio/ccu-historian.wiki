@@ -36,7 +36,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
   * [Konfiguration der angeschlossenen Geräte](#konfiguration-der-angeschlossenen-geräte)
     * [Optionen für eine CCU1 oder CCU2](#optionen-für-eine-ccu1-oder-ccu2)
     * [Optionen für OCCU-basierte Zentralen](#optionen-für-occu-basierte-zentralen)
-    * [Optionen für eine XMLRPC- bzw. BINRPC-Schnittstelle](#optionen-für-eine-xmlrpc-bzw-binrpc-schnittstelle)
+    * [Optionen für eine XMLRPC- bzw. BINRPC-Schnittstelle](#optionen-für-eine-xmlrpc--bzw-binrpc-schnittstelle)
     * [Beispiele](#beispiele)
   * [Fehlersuche in der Konfigurationsdatei](#fehlersuche-in-der-konfigurationsdatei)
   * [Automatisierte Erstellung von Backups der Datenbank](#automatisierte-erstellung-von-backups-der-datenbank)
@@ -832,7 +832,7 @@ devices.device1.plugin2.type=HMWLGW
 devices.device1.plugin3.type=CUXD
 ```
 
-### Optionen für eine XMLRPC bzw. BINRPC-Schnittstelle
+### Optionen für eine XMLRPC- bzw. BINRPC-Schnittstelle
 
 Der CCU-Historian kann so konfiguriert werden, dass er ein beliebiges
 Gerät, das eine *HomeMatic XMLRPC- bzw. BINRPC-Schnittstelle* besitzt, abfragt und
@@ -849,7 +849,7 @@ Im Dokument *HomeMatic XML-RPC-Schnittstelle v1.502* (zu finden auf
 | devices.device1.reinitTimeout | 300000                     | Falls längere Zeit keine Nachrichten von dem Gerät empfangen worden sind, wird die BIN-RPC API neu initialisiert. Die Zeit wird in Millisekunden angegeben.                                                                        |
 | devices.device1.writeAccess   | false                      | Schreibzugriff auf das Gerät erlauben. Dadurch kann z.B. der aktuelle Zustand eines Datenpunktes geändert werden.                                                                                                                  |
 
-Ein BINRPC-Gerät besitzt niemals Plug-Ins.
+Ein XMLRPC- bzw. BINRPC-Gerät besitzt niemals Plug-Ins.
 
 ### Beispiele
 
