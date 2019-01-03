@@ -54,7 +54,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
   * [ODBC-Schnittstelle](#odbc-schnittstelle)
 * [Web-Schnittstelle](#web-schnittstelle)
   * [Standard Web-Seiten](#standard-web-seiten)
-    * [Hauptseite - Übersicht Datenpunkte](#hauptseite---übersicht-datenpunkte)
+    * [Hauptseite - Übersicht Datenpunkte](#hauptseite---Übersicht-datenpunkte)
     * [Mehrere Datenpunkte als Trend darstellen](#mehrere-datenpunkte-als-trend-darstellen)
     * [Detail-Seite zu Datenpunkten](#detail-seite-zu-datenpunkten)
     * [Meldungsanalyse](#meldungsanalyse-1)
