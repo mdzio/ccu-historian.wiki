@@ -54,7 +54,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
   * [ODBC-Schnittstelle](#odbc-schnittstelle)
 * [Web-Schnittstelle](#web-schnittstelle)
   * [Standard Web-Seiten](#standard-web-seiten)
-    * [Hauptseite / Übersicht Datenpunkte](#hauptseite--Übersicht-datenpunkte)
+    * [Hauptseite - Übersicht Datenpunkte](#hauptseite---übersicht-datenpunkte)
     * [Mehrere Datenpunkte als Trend darstellen](#mehrere-datenpunkte-als-trend-darstellen)
     * [Detail-Seite zu Datenpunkten](#detail-seite-zu-datenpunkten)
     * [Meldungsanalyse](#meldungsanalyse-1)
@@ -1627,7 +1627,7 @@ ersten Zugriff das Passwort eingegeben werden:
 Das Passwort wird auf der Web-Seite *Konfiguration* gesetzt oder
 gelöscht.
 
-### Hauptseite / Übersicht Datenpunkte
+### Hauptseite - Übersicht Datenpunkte
 
 Auf der Hauptseite des CCU-Historians werden eine Liste weiterer
 Web-Seiten und Anwendungen (z.B. Werkzeuge, Zentralen) und eine Liste
