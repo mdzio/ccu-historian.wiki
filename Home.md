@@ -54,7 +54,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
   * [ODBC-Schnittstelle](#odbc-schnittstelle)
 * [Web-Schnittstelle](#web-schnittstelle)
   * [Standard Web-Seiten](#standard-web-seiten)
-    * [Hauptseite / Übersicht Datenpunkte](#hauptseite-übersicht-datenpunkte)
+    * [Hauptseite / Übersicht Datenpunkte](#hauptseite--Übersicht-datenpunkte)
     * [Mehrere Datenpunkte als Trend darstellen](#mehrere-datenpunkte-als-trend-darstellen)
     * [Detail-Seite zu Datenpunkten](#detail-seite-zu-datenpunkten)
     * [Meldungsanalyse](#meldungsanalyse-1)
@@ -1646,6 +1646,8 @@ Die Datenpunktliste kann gefiltert werden. Mit dem Textfilter ![](./media/image1
 können beliebige Datenpunkteigenschaften durchsucht werden. Es wird nach
 allen Teilen des Filterausdrucks in allen Eigenschaften des Datenpunktes
 gesucht. Die Groß- und Kleinschreibung wird ignoriert. 
+
+Wird ein Suchbegriff in | (Verkettungszeichen) eingeschlossen, so wird nach exakt übereinstimmenden Eigenschaften gesucht. Die gesuchte Eigenschaft darf dann keine Leerzeichen enthalten. Wird nur ein | voran gestellt, so wird nach dem Wortbeginn gesucht. Wird hinter dem Suchbegriff ein | angefügt, so wird nach dem Wortende gesucht. Beispiel: `state` findet `STATE` und `ARMSTATE`. `|state|` findet aber nur `STATE`. `10` findet z.B. `10`, `100`, `101`, `210`. Allerdings findet `|10|` nur `10`. 
 
 Über die
 Schaltfläche ![](./media/show-selected.png) werden nur die bereits
