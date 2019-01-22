@@ -27,7 +27,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
   * [Installationspakete](#installationspakete)
     * [Allgemeines Paket](#allgemeines-paket)
     * [Paket für Synology NAS](#paket-für-synology-nas)
-    * [Paket für RaspberryMatic](#paket-für-raspberrymatic)
+    * [Paket für CCU3 und RaspberryMatic](#paket-für-ccu3-und-raspberrymatic)
   * [Systemvoraussetzungen](#systemvoraussetzungen)
   * [Update einer vorhandenen Installation](#update-einer-vorhandenen-installation)
   * [Sicherungskopie der Datenbank erstellen](#sicherungskopie-der-datenbank-erstellen)
@@ -388,11 +388,11 @@ Das Paket besitzt einen Dateinamen in der Form
 `ccu-historian-X.Y.Z.spk`. Es wird über die Synology DSM Oberfläche
 installiert.
 
-### Paket für RaspberryMatic
+### Paket für CCU3 und RaspberryMatic
 
 Das Paket besitzt einen Dateinamen in der Form
 `ccu-historian-addon-X.Y.Z.tar.gz`. Es wird über die CCU Web-UI
-installiert.
+installiert. **Für den Betrieb muss ein USB-Stick an der Zentrale angeschlossen sein.**
 
 ## Systemvoraussetzungen
 
