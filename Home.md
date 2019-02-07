@@ -1012,14 +1012,15 @@ freigeschaltet werden.
 Auf dem CCU-Historian-Rechner müssen folgende Netzwerk-Ports erreichbar
 sein:
 
-| Port-Nr. | Funktion                                                                | Zugehörige Konfigurationsoption |
-| -------- | ----------------------------------------------------------------------- | ------------------------------- |
-| 80       | Port für den eingebetteten Web-Server                                   | webServer.port                  |
-| 2098     | Netzwerk-Port für den XMLRPC-Server des CCU-Historians                  | devices.historianXmlRpcPort     |
-| 2099     | Netzwerk-Port für den BINRPC-Server des CCU-Historians                  | devices.historianBinRpcPort     |
-| 8082     | Netzwerk-Port für die Web-Bedienschnittstelle der Datenbank             | database.webPort                |
-| 9092     | (Optional) Netzwerk-Port für die TCP-Schnittstelle der Datenbank        | database.tcpPort                |
-| 5435     | (Optional) Netzwerk-Port für die PostgreSQL-Schnittstelle der Datenbank | database.pgPort                 |
+| Port-Nr.   | Funktion                                                                | Zugehörige Konfigurationsoption |
+| ---------- | ----------------------------------------------------------------------- | ------------------------------- |
+| 80 / 8082* | Port für den eingebetteten Web-Server                                   | webServer.port                  |
+| 2098       | Netzwerk-Port für den XMLRPC-Server des CCU-Historians                  | devices.historianXmlRpcPort     |
+| 2099       | Netzwerk-Port für den BINRPC-Server des CCU-Historians                  | devices.historianBinRpcPort     |
+| 8082       | Netzwerk-Port für die Web-Bedienschnittstelle der Datenbank             | database.webPort                |
+| 9092       | (Optional) Netzwerk-Port für die TCP-Schnittstelle der Datenbank        | database.tcpPort                |
+| 5435       | (Optional) Netzwerk-Port für die PostgreSQL-Schnittstelle der Datenbank | database.pgPort                 |
+(* Bei Verwendung als Add-On auf einer CCU3 oder RM.)
 
 Auf der CCU müssen folgende Netzwerk-Ports erreichbar
 sein:
@@ -1051,7 +1052,7 @@ CCU-Historian auch die CCU erreichen kann. In der folgenden Beispielkonfiguratio
 
 Ab der CCU3 Firmware Version **3.41.7** und RaspberryMatic Verion **3.41.11.20181124** sind zusätzlich folgende Sicherheitseinstellungen vorzunehmen:
 - Das Häkchen bei *Einstellungen* → *Systemsteuerung* → *Sicherheit* → *Authentifizierung* ist zu entfernen.
-- *CCU - Firewall* → *Firewall-Richtlinie* ist auf *Ports offen* zu setzen.
+- *CCU - Firewall* → *Firewall-Richtlinie* ist auf *Ports offen* zu setzen. Alternativ kann der Port 8082 in der Firewall freigegeben werden.
 
 # Start
 
