@@ -1020,6 +1020,7 @@ sein:
 | 8082       | Netzwerk-Port für die Web-Bedienschnittstelle der Datenbank             | database.webPort                |
 | 9092       | (Optional) Netzwerk-Port für die TCP-Schnittstelle der Datenbank        | database.tcpPort                |
 | 5435       | (Optional) Netzwerk-Port für die PostgreSQL-Schnittstelle der Datenbank | database.pgPort                 |
+
 (* Bei Verwendung als Add-On auf einer CCU3 oder RM.)
 
 Auf der CCU müssen folgende Netzwerk-Ports erreichbar
