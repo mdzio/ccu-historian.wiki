@@ -42,7 +42,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
   * [Automatisierte Erstellung von Backups der Datenbank](#automatisierte-erstellung-von-backups-der-datenbank)
   * [Eigene Verweise auf Web-Seiten](#eigene-verweise-auf-web-seiten)
   * [Firewall-Einstellungen](#firewall-einstellungen)
-  * [Sicherheitseinstellungen der CCU](#sicherheitseinstellungen-der-ccu)
+    * [Firewall-Einstellungen bei AddOn-Installation](#firewall-einstellungen-bei-addon-installation)
 * [Start](#start)
   * [Startparameter](#startparameter)
 * [Datenbank](#datenbank)
@@ -1050,7 +1050,7 @@ CCU-Historian auch die CCU erreichen kann. In der folgenden Beispielkonfiguratio
     ist zusätzlich folgende Sicherheitseinstellung vorzunehmen: Das Häkchen bei *Einstellungen*
     → *Systemsteuerung* → *Sicherheit* → *Authentifizierung* ist zu entfernen.
 
-##  Firewall-Einstellungen bei AddOn-Installation
+###  Firewall-Einstellungen bei AddOn-Installation
 
 Falls der CCU-Historian auf einer *CCU3* oder *RaspberryMatic* als AddOn installiert
 wurde, muss die Firewall wie folgt eingestellt werden:
