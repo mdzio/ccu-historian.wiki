@@ -1046,14 +1046,18 @@ CCU-Historian auch die CCU erreichen kann. In der folgenden Beispielkonfiguratio
     einem Neustart der CCU aktiv!
   - Zur Fehlersuche sollte die CCU-Firewall auf *Vollzugriff*
     eingestellt werden!
-  - Falls der CCU-Historian auf *RaspberryMatic* selbst installiert
-    wurde, müssen keine Einstellungen an der Firewall vorgenommen werden
+  - Ab der CCU3 Firmware Version **3.41.7** und RaspberryMatic Verion **3.41.11.20181124**
+    ist zusätzlich folgende Sicherheitseinstellung vorzunehmen: Das Häkchen bei *Einstellungen*
+    → *Systemsteuerung* → *Sicherheit* → *Authentifizierung* ist zu entfernen.
 
-## Sicherheitseinstellungen der CCU
+##  Firewall-Einstellungen bei AddOn-Installation
 
-Ab der CCU3 Firmware Version **3.41.7** und RaspberryMatic Verion **3.41.11.20181124** sind zusätzlich folgende Sicherheitseinstellungen vorzunehmen:
-- Das Häkchen bei *Einstellungen* → *Systemsteuerung* → *Sicherheit* → *Authentifizierung* ist zu entfernen.
-- *CCU - Firewall* → *Firewall-Richtlinie* ist auf *Ports offen* zu setzen. Alternativ kann der Port 8082 in der Firewall freigegeben werden.
+Falls der CCU-Historian auf einer *CCU3* oder *RaspberryMatic* als AddOn installiert
+wurde, muss die Firewall wie folgt eingestellt werden:
+
+![](./media/ccu3-firewall.png)
+
+Insbesondere muss der Port 8082 für die Web-Oberfläche des CCU-Historians freigegeben werden.
 
 # Start
 
