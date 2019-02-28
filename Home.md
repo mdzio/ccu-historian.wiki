@@ -74,6 +74,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
 * [Unterstützung](#unterstützung)
   * [Erstellung eines Fehlerprotokolls](#erstellung-eines-fehlerprotokolls)
 * [Tipps & Tricks](https://github.com/mdzio/ccu-historian/wiki/Tipps-&-Tricks)
+  * [Skripte](https://github.com/mdzio/ccu-historian/wiki/Skripte)
 
 # Einleitung
 
@@ -3015,7 +3016,7 @@ können:
 | Dateiendungen     | Beschreibung                                                            |
 | ----------------- | ----------------------------------------------------------------------- |
 | .html, .htm, .gsp | Template-Dateien (HTML-Dateien mit eingebetteten Groovy-Skripten)       |
-| .gy, .groovy      | Groovy-Dateien (Groovy-Skripte die beliebigen Inhalt generieren können) |
+| .gy, .groovy      | Groovy-Dateien (Groovy-Skripte, die beliebigen Inhalt generieren können)|
 
 Unzählige Beispiele für diese Dateien sind im CCU-Historian selbst zu
 finden. Diese befinden sich alle im `webapp`-Unterverzeichnis.

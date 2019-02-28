@@ -1,3 +1,10 @@
+# Tipps & Tricks
+
+## Inhaltsverzeichnis
+
+* [Allgemeine Tipps & Tricks](#allgemeine-tipps-&-tricks)
+* [Skripte](skripte)
+
 # Allgemeine Tipps & Tricks
 
 ## Automatische Aktualisierung des angezeigten Trends
