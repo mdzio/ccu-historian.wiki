@@ -92,3 +92,85 @@ def getPreprocParam(dp) {
   (dp.attributes.preprocParam as Double)?:0.0
 }
 ```
+
+## Massenkonfiguration der zu versteckenen Datenpunkte
+
+```Groovy
+/*
+Autokonfiguration Versteckt V1.0.0
+Wichtig: Vor Anwendung des Skripts ein Backup der Datenbank erstellen!
+*/
+
+// *** Konfiguration ***
+
+// Testlauf durchführen? Bei einem Testlauf wird die Datenbank nicht verändert.
+// (Ja: true, Nein: false)
+def testRun=true
+
+// Sollen bereits verstecke Datenpunkte sichtbar gemacht werden?
+// (Ja: true, Nein: false)
+def unhide=false
+
+// Folgende Datenpunkte sollen versteckt werden:
+def toHide=[
+  "WORKING",
+  "STICKY_UNREACH",
+  "UNREACH",
+  "ERROR",
+  "INSTALL_TEST",
+  "CONFIG_PENDING",
+  "LOWBAT",
+  "BOOT",
+  "ERROR_SABOTAGE",
+  "STICKY_SABOTAGE",
+  "DIRECTION",
+  "ERROR_CODE",
+  "LOW_BAT",
+  "OPERATING_VOLTAGE",
+  "OPERATING_VOLTAGE_STATUS",
+  "RSSI_DEVICE",
+  "UPDATE_PENDING",
+  "ACTIVITY_STATE",
+  "LEVEL_STATUS",
+  "PROCESS",
+  "SECTION",
+  "WEEK_PROGRAM_CHANNEL_LOCKS",
+  "ACTUAL_TEMPERATURE_STATUS",
+  "ERROR_OVERHEAT",
+  "RSSI_PEER",
+  "ERROR_NON_FLAT_POSITIONING",
+  "HUMIDITY_STATUS",
+  "ILLUMINATION_STATUS",
+  "RAIN_COUNTER_OVERFLOW",
+  "RAIN_COUNTER_STATUS",
+  "SUNSHINEDURATION_OVERFLOW",
+  "SUNSHINE_THRESHOLD_OVERRUN",
+  "WIND_SPEED_STATUS",
+  "WIND_THRESHOLD_OVERRUN",
+  "ERROR_WIND_COMMUNICATION",
+  "ERROR_WIND_NORTH",
+  "TEMPERATURE_OUT_OF_RANGE",
+  "DUTY_CYCLE",  
+] as Set
+
+// *** Skript ***
+println "*** Autokonfiguration Versteckt V1.0.0 ***"
+println "Testlauf: ${testRun?"Ja":"Nein"}"
+println "Versteckte bei Bedarf wieder sichtbar machen: ${unhide?"Ja":"Nein"}"
+
+database.dataPoints.each { dp ->
+  def currentlyHidden=dp.historyHidden
+  if (currentlyHidden && !unhide) {
+    return
+  }
+  def wantedHidden=(dp.id.identifier in toHide)
+  if (currentlyHidden!=wantedHidden) {
+    println "\n$dp.displayName"
+    println "  Änderung auf: ${wantedHidden?"Versteckt":"Sichtbar"}"
+    if (!testRun) {
+      dp.historyHidden=wantedHidden
+      database.updateDataPoint(dp)
+    }
+  }
+}
+```
