@@ -61,6 +61,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
     * [Werkzeuge](#werkzeuge)
     * [Datenpunktkonfiguration](#datenpunktkonfiguration)
     * [Historian Konfiguration](#historian-konfiguration)
+    * [Skriptumgebung](#skriptumgebung)
   * [JSON-RPC Schnittstelle](#json-rpc-schnittstelle)
     * [Anfragearten](#anfragearten)
     * [Rückgaben](#rückgaben)
@@ -73,8 +74,8 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
     * [Vordefinierte Variablen für die Skripte](#vordefinierte-variablen-für-die-skripte)
 * [Unterstützung](#unterstützung)
   * [Erstellung eines Fehlerprotokolls](#erstellung-eines-fehlerprotokolls)
-* [Tipps & Tricks](https://github.com/mdzio/ccu-historian/wiki/Tipps-&-Tricks)
-  * [Skripte](https://github.com/mdzio/ccu-historian/wiki/Skripte)
+* [Tipps & Tricks](Tipps-&-Tricks)
+  * [Skripte](Skripte)
 
 # Einleitung
 
@@ -1783,6 +1784,14 @@ Optionen zum Passwortschutz vorhanden:
 
 ![](./media/image24.png)
 
+### Skriptumgebung
+
+Der CCU-Historian besitzt eine Skriptumgebung, die direkten Zugriff auf die Datenbank besitzt. Dadurch eröffnen sich vielfältige Anwendungen: Automatisierte Massenkonfiguration, Erstellung von Statistiken und Analysen, Manipulation von Zeitreihen, usw.. Skripte können über *Werkzeuge* → *Skriptumgebung* eingegeben und ausgeführt werden.
+
+**TODO**
+
+Beispielskripte sind bei den [Tipps & Tricks](Skripte) zu finden.
+
 ## JSON-RPC Schnittstelle
 
 Für die bessere Anbindung von
@@ -2291,6 +2300,10 @@ Beispielantwort:
   "result": null
 }
 ```
+
+#### executeScript: Script ausführen.
+
+**TODO**
 
 ## Export von Zeitreihen
 
