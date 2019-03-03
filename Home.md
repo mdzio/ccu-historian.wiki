@@ -1786,11 +1786,34 @@ Optionen zum Passwortschutz vorhanden:
 
 ### Skriptumgebung
 
-Der CCU-Historian besitzt eine Skriptumgebung, die direkten Zugriff auf die Datenbank besitzt. Dadurch eröffnen sich vielfältige Anwendungen: Automatisierte Massenkonfiguration, Erstellung von Statistiken und Analysen, Manipulation von Zeitreihen, usw.. Skripte können über *Werkzeuge* → *Skriptumgebung* eingegeben und ausgeführt werden.
+Der CCU-Historian besitzt eine Skriptumgebung, die direkten Zugriff auf die Datenbank besitzt. Dadurch eröffnen sich vielfältige Anwendungen: Automatisierte Massenkonfiguration, Erstellung von Statistiken und Analysen, Manipulation von Zeitreihen, usw.. Skripte können über *Werkzeuge* → *Skriptumgebung* eingegeben und ausgeführt werden. Beispielskripte sind bei den [Tipps & Tricks](Skripte) zu finden.
+
+Die Skriptumgebung verwendet die [Programmiersprache Groovy](http://groovy-lang.org/) für die Ausführung der Skripte. Der gesamte Sprachumfang kann genutzt werden, allerdings kann absichtlich nur auf bestimmte Klassen bzw. Objekte zugegriffen werden.
+
+Die Skriptsprache soll anhand einiger Beispiele erläutert werden:
+
+#### Skriptausgabe
+
+Mit den Befehlen `print` und `println` (mit Zeilenvorschub) können Skriptausgaben erzeugt werden.
+
+Skript:
+```
+print "Hallo "
+println "Welt!"
+println "Dies erscheint in der nächsten Zeile."
+```
+
+Ausgabe:
+```
+Hallo Welt!
+Dies erscheint in der nächsten Zeile.
+```
+
+#### database-Objekt
+
+In der Variable `database` ist ein Datenbankobjekt zu finden, das den lesenden und schreibenden Zugriff auf die Zeitreihen-Datenbank ermöglicht. Der schreibende Zugriff muss in der Skriptumgebung explizit freigeschaltet werden.
 
 **TODO**
-
-Beispielskripte sind bei den [Tipps & Tricks](Skripte) zu finden.
 
 ## JSON-RPC Schnittstelle
 
