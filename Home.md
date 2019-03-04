@@ -1797,7 +1797,7 @@ Die Skriptsprache soll anhand einiger Beispiele erläutert werden:
 Mit den Befehlen `print` und `println` (mit Zeilenvorschub) können Skriptausgaben erzeugt werden.
 
 Skript:
-```
+```Groovy
 print "Hallo "
 println "Welt!"
 println "Dies erscheint in der nächsten Zeile."
@@ -1811,9 +1811,89 @@ Dies erscheint in der nächsten Zeile.
 
 #### database-Objekt
 
-In der Variable `database` ist ein Datenbankobjekt zu finden, das den lesenden und schreibenden Zugriff auf die Zeitreihen-Datenbank ermöglicht. Der schreibende Zugriff muss in der Skriptumgebung explizit freigeschaltet werden.
+In der Variable `database` ist ein Datenbankobjekt zu finden, das den lesenden und schreibenden Zugriff auf die Zeitreihen-Datenbank ermöglicht. Der schreibende Zugriff muss in der Skriptumgebung explizit freigeschaltet werden. Zeitbereiche werden immer als halboffenes Intervall angegeben (begin <= Zeitstempel < end).
 
-**TODO**
+Methoden und Eigenschaften des Datenbankobjektes:
+```Groovy
+// Liste aller Datenpunkte
+List<DataPoint> dataPoints
+
+// Datenpunkt mit der angegebenen Historian-ID
+// Rückgabe: null, wenn nicht gefunden
+DataPoint getDataPoint(int idx) 
+
+// Datenpunkt mit dem angegebenen DataPointIdentifier
+// Rückgabe: null, wenn nicht gefunden
+DataPoint getDataPoint(DataPointIdentifier id)
+
+// Datenpunkt anlegen
+void createDataPoint(DataPoint dp)
+
+// Geänderte Eigenschaften eines Datenpunktes speichern
+void updateDataPoint(DataPoint dp)
+
+// Datenpunkt löschen
+void deleteDataPoint(DataPoint dp) 
+
+// Zeitstempel des ersten Eintrags
+// Rückgabe: null, wenn nicht vorhanden
+Date getFirstTimestamp(DataPoint dp)
+
+// Prozesswert des letzten Eintrags
+// Rückgabe: null, wenn nicht vorhanden
+ProcessValue getLast(DataPoint dp)
+
+// Tatsächliche Zeitreiheneinträge eines Datenpunktes
+TimeSeries getTimeSeriesRaw(DataPoint dp, Date begin, Date end)
+
+// Zeitreihe eines Datenpunktes mit interpolierten Einträgen am Beginn und Ende
+// des Zeitbereichs
+TimeSeries getTimeSeries(DataPoint dp, Date begin, Date end)
+
+// Anzahl der Einträge in einem Zeitbereich
+int getCount(DataPoint dp, Date startTime, Date endTime)
+
+// Zeitbereich löschen
+int deleteTimeSeries(DataPoint dp, Date startTime, Date endTime)
+
+// Zeitreihe kopieren
+int copyTimeSeries(DataPoint dstDp, DataPoint srcDp, Date startTime, Date endTime, Date newStartTime)
+
+// Zeitreihe ersetzen
+int replaceTimeSeries(DataPoint dstDp, Iterable<ProcessValue> srcSeries, Date startTime, Date endTime)
+
+// Zeitreiheneintrag zur Datenbank hinzufügen
+void consume(Event t) 
+
+// Mehrere Aufrufe transaktional ausführen
+Object transactional(Closure cl)
+
+// Persistente Variable lesen
+String getConfig(String name)
+
+// Persistente Variable schreiben
+void setConfig(String name, String value)
+```
+
+#### Klasse DataPoint
+
+TODO
+
+#### Klasse DataPointIdentifier
+
+TODO
+
+#### Klasse TimeSeries
+
+TODO
+
+#### Klasse ProcessValue
+
+TODO
+
+#### Klasse Event
+
+TODO
 
 ## JSON-RPC Schnittstelle
 
