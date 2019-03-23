@@ -3119,6 +3119,25 @@ webServer.trendDesigns.default.renderers=[
 
 ![](./media/image38.png)
 
+#### Beispiel 10: Transparenz
+
+Das generierte PNG-Bild ist transparent, wodurch ein eventueller Hintergrund durchscheint.
+ 
+```
+webServer.trendDesigns.default.chart={
+  // Transparente Diagrammfläche
+  backgroundPaint=new Color(255,255,255,0)
+  // Transparente Legende
+  legend.backgroundPaint=new Color(255,255,255,0)
+}
+webServer.trendDesigns.default.plot={
+  // Transparente Kurvenfläche
+  backgroundPaint=new Color(255,255,255,0)
+}
+```
+
+![](./media/transparent-background.png)
+
 ## Eigene Web-Seiten
 
 Eigene Web-Seiten können im Verzeichnis `webapp/custom`  abgelegt werden.
