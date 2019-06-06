@@ -193,4 +193,4 @@ database.dataPoints.each { dp ->
 println "Gesamtanzahl der gelöschten Einträge: $totalCnt"
 ```
 
-Damit auch die Datenbankdatei verkleinert wird, muss die Datenbank kompaktiert werden. Dies erfolgt mit der Kommandozeilenoption `-compact` ([s.a. Handbuch Abschnitt Startparameter]((./#startparameter))).
+Damit auch die Datenbankdatei verkleinert wird, muss die Datenbank kompaktiert werden. Dies erfolgt mit der Kommandozeilenoption `-compact` ([s.a. Handbuch Abschnitt Startparameter](./#startparameter)).
