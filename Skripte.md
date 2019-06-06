@@ -174,3 +174,23 @@ database.dataPoints.each { dp ->
   }
 }
 ```
+
+## Alle Historien leeren
+
+```Groovy
+/*
+Alle Historien leeren V1.0.0
+Wichtig: Vor Anwendung des Skripts ein Backup der Datenbank erstellen!
+*/
+
+println "Historien werden geleert:"
+def totalCnt=0
+database.dataPoints.each { dp ->
+    def cnt=database.deleteTimeSeries(dp, null, null)
+    totalCnt+=cnt
+    println "$dp.displayName: $cnt Einträge"
+}
+println "Gesamtanzahl der gelöschten Einträge: $totalCnt"
+```
+
+Damit auch die Datenbankdatei verkleinert wird, muss die Datenbank kompaktiert werden. Dies erfolgt mit der Kommandozeilenoption `-compact` ([s.a. Handbuch Abschnitt Startparameter]((./#startparameter))).
