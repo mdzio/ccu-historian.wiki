@@ -44,3 +44,20 @@ Linux:
 ./tool -e "java.util.prefs.Preferences.userRoot().node('mdz/ccuhistorian/webpages').put('password_admin', '')"
 ```
 
+## Gemeinsame Skalen für Datenpunkte
+
+Die Trend-Anzeige benutzt eine gemeinsame Skala für mehrere Datenpunkte genau dann, wenn Datenpunkt-Minimum, -Maximum und -Einheit gleich sind. Die Informationen werden in der Detail-Ansicht zum Datenpunkt angezeigt. Sie werden aus der CCU ausgelesen.
+
+Die Informationen können aber nachträglich für Geräte-Datenpunkte angepasst werden:
+1. Backup der Datenbank erstellen: Den CCU-Historian stoppen, `data` Verzeichnis sichern, den CCU-Historian wieder starten.
+2. Historian-ID des Datenpunktes ermitteln. Sie wird auch in der Detail-Ansicht angezeigt.
+3. Die Web-Bedienschnittstelle der Datenbank öffnen ([s.a. Handbuch](https://github.com/mdzio/ccu-historian/wiki#web-bedienschnittstelle)).
+4. Folgenden SQL-Ausdruck ausführen: `UPDATE DATA_POINTS SET MAXIMUM=Zahl1, MINIMUM=Zahl2, UNIT='Einheit' WHERE DP_ID=Historian-ID` \
+   (*Zahl1* und *Zahl2* durch das gewünschte Minimum und Maximum ersetzen. Die *Einheit* muss mit einfachen Hochkommas ' umschlossen werden.)
+
+
+Bei Systemvariablen können diese Informationen über die CCU Web-GUI unter *Einstellungen* → *Systemvariablen* geändert werden.
+
+## Weitere Tipps & Tricks
+
+Weitere [Tipps & Tricks sind auf der Web-Seite zum CCU-Historian](https://ccu-historian.de/index.php?n=CCU-Historian.TippsAmpTricks) zu finden. Diese werden sukzessive hier eingepflegt.
