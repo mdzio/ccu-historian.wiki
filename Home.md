@@ -3138,6 +3138,26 @@ webServer.trendDesigns.default.plot={
 
 ![](./media/transparent-background.png)
 
+#### Beispiel 11: Skalen und Legende ausblenden
+```
+webServer.trendDesigns.default.chart={
+  // Diagramm ohne Legende
+  removeLegend()
+}
+webServer.trendDesigns.test.rangeAxes=[
+  {
+    // alle Werteachsen unsichtbar
+    visible=false
+  },
+]
+webServer.trendDesigns.test.timeAxis={
+  // Zeitachse unsichtbar
+  visible=false
+}
+```
+
+![](./media/no-scales-legend.png)
+
 ## Eigene Web-Seiten
 
 Eigene Web-Seiten können im Verzeichnis `webapp/custom`  abgelegt werden.
