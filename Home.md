@@ -1050,7 +1050,9 @@ CCU-Historian auch die CCU erreichen kann. In der folgenden Beispielkonfiguratio
     eingestellt werden!
   - Ab der CCU3 Firmware Version **3.41.7** und RaspberryMatic Verion **3.41.11.20181124**
     ist zusätzlich folgende Sicherheitseinstellung vorzunehmen: Das Häkchen bei *Einstellungen*
-    → *Systemsteuerung* → *Sicherheit* → *Authentifizierung* ist zu entfernen.
+    → *Systemsteuerung* → *Sicherheit* → *Authentifizierung aktiv* ist zu entfernen.
+
+![](media/ccu-authentication.png)
 
 ###  Firewall-Einstellungen bei AddOn-Installation
 
