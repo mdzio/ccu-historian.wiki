@@ -2872,7 +2872,7 @@ abgebildet.
 ```
 // Mit dem Bezeichner default werden die Standardeinstellungen für
 // die Darstellung geändert.
-webServer.trendDesigns.default.renderes=[
+webServer.trendDesigns.default.renderers=[
   // Es wird nur eine Kurve definiert. Die Einstellungen werden
   // also für alle Kurven übernommen.
   {
@@ -2886,7 +2886,7 @@ webServer.trendDesigns.default.renderes=[
 
 #### Beispiel 2: Kurvenfarben anpassen
 ```
-webServer.trendDesigns.default.renderes=[
+webServer.trendDesigns.default.renderers=[
   // Die Kurvenfarben von vier Kurven werden gesetzt.
   {
     // dunkles Rot
