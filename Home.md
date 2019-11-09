@@ -525,6 +525,12 @@ Konsolenfenster angezeigt.
 </thead>
 <tbody>
 <tr class="odd">
+<td>base.scriptDir</td>
+<td>'.'</td>
+<td>Suchverzeichnis für Skripte<br/>
+Bei einigen Ereignissen im CCU-Historian können benutzerdefinierte Skripte ausgeführt werden (z.B. `trenddesigns.groovy`).</td>
+</tr>
+<tr class="odd">
 <td>logSystem.consoleLevel</td>
 <td>Level.INFO</td>
 <td>Meldungsfilter für die Konsole<br/>
@@ -679,7 +685,7 @@ Dateipfad mit Platzhaltern zur Ablage von Backups der Datenbank. Mit dem Standar
 <td>[:]</td>
 <td>
 
-Definition verschiedener Trend-Darstellungsformen. Ein Satz an Einstellungen (Farben, Strichstärken, usw.) wird unter einem frei gewählten Bezeichner abgespeichert. Die Einstellungen können nachher bei der Trend-Generierung abgerufen werden. Eine detaillierte Beschreibung ist im Abschnitt [Anpassung der Trend-Darstellung](#anpassung-der-trend-darstellung) zu finden.
+Definition verschiedener Trend-Darstellungsformen. Ein Satz an Einstellungen (Farben, Strichstärken, usw.) wird unter einem frei gewählten Bezeichner abgespeichert. Die Einstellungen können nachher bei der Trend-Generierung abgerufen werden. Eine detaillierte Beschreibung ist im Abschnitt [Anpassung der Trend-Darstellung](#anpassung-der-trend-darstellung) zu finden. Zusätzlich können die Trend-Darstellungsformen in der separaten Datei `trenddesigns.groovy` abgelegt werden. Dies hat den Vorteil, dass nicht die gesamte Konfigurationsdatei neu geladen werden muss.
 
 </td>
 </tr>
@@ -2749,6 +2755,15 @@ Die Trend-Darstellung kann vielfältig angepasst werden. Es können alle
 Farben, die Strichstärken, die Texte für die Beschriftungen und vieles
 mehr geändert werden. Ein Satz an Einstellungen wird unter einem frei
 gewählten Bezeichner in der Konfigurationsdatei definiert (s.a.[Konfiguration](#konfiguration)).
+
+Zusätzlich können die Trend-Darstellungsformen in der separaten Datei
+`trenddesigns.groovy` abgelegt werden. Dies hat den Vorteil, dass nicht die
+gesamte Konfigurationsdatei des CCU-Historians neu geladen werden muss. Das
+Verzeichnis für Skripte kann mit der Konfigurationsoption `base.scriptDir`
+geändert werden. Mit der Standardeinstellung (`'.'`) werden die Skripte im
+Arbeits-/Startverzeichnis des CCU-Historians gesucht. Wenn
+Trend-Darstellungsformen in dieser Datei konfiguriert werden, muss das Präfix
+`webServer.` bei den Optionen entfernt werden.
 
 Bei der Trend-Generierung kann dann in der Web-Adresse mit dem Parameter
 `t` (Aussehen) der vorher definierte Satz an Einstellungen aktiviert
