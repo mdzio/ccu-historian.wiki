@@ -4,7 +4,7 @@
 
 * [Allgemeine Tipps & Tricks](#allgemeine-tipps-&-tricks)
   * [Automatische Aktualisierung des angezeigten Trends](#automatische-aktualisierung-des-angezeigten-trends)
-  * [Passwort der Web-UI löschen](#passwort-des-web-ui-löschen)
+  * [Passwort der Web-UI löschen](#passwort-der-web-ui-l%C3%B6schen)
   * [Gemeinsame Skalen für Datenpunkte](#gemeinsame-skalen-für-datenpunkte)
   * [Wiederherstellung einer defekten Datenbank](#wiederherstellung-einer-defekten-datenbank)
 * [Skripte](skripte)
