@@ -7,6 +7,7 @@
   * [Passwort der Web-UI löschen](#passwort-der-web-ui-l%C3%B6schen)
   * [Gemeinsame Skalen für Datenpunkte](#gemeinsame-skalen-für-datenpunkte)
   * [Wiederherstellung einer defekten Datenbank](#wiederherstellung-einer-defekten-datenbank)
+* [Trend-Grafiken in der Android App MQTT-Dash](MQTT-Dash.md)
 * [Skripte](skripte)
 
 Weitere [Tipps & Tricks sind auf der Web-Seite zum CCU-Historian](https://ccu-historian.de/index.php?n=CCU-Historian.TippsAmpTricks) zu finden. Diese werden sukzessive hier eingepflegt.
