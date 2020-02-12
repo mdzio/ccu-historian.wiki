@@ -474,7 +474,7 @@ Option `database.backup` muss wie folgt gesetzt werden:
 database.backup='C:\\CCU-Historian\\Backup\\%Y-w%W.zip'
 ```
 Relative Pfade beginnen mit Punkt und Schrägstrich `./` und werden vom
-Verzeichnis der Datei ccu-Historian.exe aus ausgewertet.
+Verzeichnis der Datei `ccu-Historian.jar` aus ausgewertet.
 
 Im einfachsten Fall reicht das Setzen der Konfigurationsoptionen
 `devices.device1.type` und `devices.device1.address` für den Betrieb des
@@ -900,11 +900,6 @@ Weitere Informationen zu Fehlern können auch über die Kommandozeile
 aktiviert werden. (Normalerweise geschieht dies in der
 Konfigurationsdatei, diese ist aber defekt.)
 ```
-ccu-historian.exe -loglevel finest
-```
-
-bzw.
-```
 java -jar ccu-historian.jar -loglevel finest
 ```
 
@@ -1072,7 +1067,7 @@ Insbesondere muss der Port 8082 für die Web-Oberfläche des CCU-Historians frei
 # Start
 
 Der Start des CCU-Historians erfolgt unter MS Windows durch Ausführen
-der Datei `ccu-historian.exe` (z.B. mit einem Doppelklick). Unter
+der Datei `ccu-historian.jar` (z.B. mit einem Doppelklick). Unter
 anderen Betriebssystemen muss folgender Befehl auf der Konsole
 eingegeben werden:
 ```
@@ -1094,7 +1089,7 @@ werden.
 Je nach Konfiguration werden auch Log-Dateien erstellt, die bei
 Verwendung der Standardwerte für die Optionen `logSystem.fileName`,
 `logSystem.fileLimit` und `logSystem.fileCount` im Verzeichnis der Datei
-`ccu-historian.exe` liegen und folgende Namen erhalten:
+`ccu-historian.jar` liegen und folgende Namen erhalten:
 `ccu-historian-0.log`, `ccu-historian-1.log`, usw.
 
 Für den Betrieb des CCU-Historians muss das Konsolenfenster geöffnet
@@ -1526,7 +1521,7 @@ SELECT * FROM V_GEQ0126000_1_BRIGHTNESS WHERE TS=(SELECT MAX(TS) FROM V_GEQ01260
 ```
 
 Den Helligkeitsverlauf vom 22.1.2011 als CSV-Datei exportieren. Die
-Datei wird im Verzeichnis von der Datei `ccu-historian.exe` erstellt.
+Datei wird im Verzeichnis von der Datei `ccu-historian.jar` erstellt.
 Verwendete Hochkommas im SQL-Ausdruck müssen verdoppelt werden:
 
 ```
