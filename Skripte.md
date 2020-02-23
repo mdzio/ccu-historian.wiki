@@ -194,3 +194,45 @@ println "Gesamtanzahl der gelöschten Einträge: $totalCnt"
 ```
 
 Damit auch die Datenbankdatei verkleinert wird, muss die Datenbank kompaktiert werden. Dies erfolgt mit der Kommandozeilenoption `-compact` ([s.a. Handbuch Abschnitt Startparameter](./#startparameter)).
+
+## Histrorien von inaktiven Datenpunkten löschen
+
+Falls Datenpunkte nachträglich auf _Inaktiv_ in der _Datenpunktkonfiguration_ gesetzt werden, haben sich unter Umständen schon etliche Einträge in den zugehörigen Tabellen angesammelt. Diese können mit dem folgenden Skript gelöscht werden:
+
+```Groovy
+/*
+Historien inaktiver Datenpuntke leeren V1.0.0
+Wichtig: Vor Anwendung des Skripts ein Backup der Datenbank erstellen!
+*/
+
+// *** Konfiguration ***
+
+// Testlauf durchführen? Bei einem Testlauf wird die Datenbank nicht verändert.
+// (Ja: true, Nein: false)
+def testRun = true
+
+// *** Skript ***
+
+def totalCnt=0
+println "Historien inaktiver Datenpunkte werden gelöscht:"
+println "Testlauf: ${testRun?"Ja":"Nein"}"
+
+database.dataPoints.each { dp ->
+  if (!dp.historyDisabled) {
+    return
+  }
+  def cnt
+  if (testRun) {
+     cnt = database.getCount(dp, null, null)
+  } else {
+     cnt = database.deleteTimeSeries(dp, null, null)
+  }
+  totalCnt += cnt
+  println "$dp.displayName: $cnt Einträge gelöscht"
+}
+println "Gesamtanzahl der gelöschten Einträge: $totalCnt"
+```
+
+Damit auch die Datenbankdatei verkleinert wird, muss die Datenbank kompaktiert werden. Dies erfolgt mit der Kommandozeilenoption `-compact` ([s.a. Handbuch Abschnitt Startparameter](./#startparameter)).
+
+
