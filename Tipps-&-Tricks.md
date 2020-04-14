@@ -7,6 +7,7 @@
   * [Passwort der Web-UI löschen](#passwort-der-web-ui-l%C3%B6schen)
   * [Gemeinsame Skalen für Datenpunkte](#gemeinsame-skalen-für-datenpunkte)
   * [Wiederherstellung einer defekten Datenbank](#wiederherstellung-einer-defekten-datenbank)
+  * [Import von CUxD-Devlog-Dateien](#import-von-cuxd-devlog-dateien)
 * [Trend-Grafiken in der Android App MQTT-Dash](MQTT-Dash)
 * [Skripte](skripte)
 
@@ -155,3 +156,7 @@ d:\ccu-historian-test>ccu-historian
 2018-03-06 21:15:55|INFO   |Web server port: 80
 ...
 ```
+
+## Import von CUxD-Devlog-Dateien
+
+PeterAC aus dem Homematic-Forum hat das [CSV-Import-Skript für CUxD-Devlog-Dateien](https://homematic-forum.de/forum/viewtopic.php?p=575266#p575266) angepasst.
