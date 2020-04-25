@@ -1057,7 +1057,9 @@ CCU-Historian auch die CCU erreichen kann. In der folgenden Beispielkonfiguratio
   - Zur Fehlersuche sollte die CCU-Firewall auf *Vollzugriff*
     eingestellt werden!
   - Ab der CCU3 Firmware Version **3.41.7** und RaspberryMatic Verion **3.41.11.20181124**
-    ist zusätzlich folgende Sicherheitseinstellung vorzunehmen: Das Häkchen bei *Einstellungen*
+    muss ein CCU-Benutzer inkl. Passwort in der Konfigurationsdatei des CCU-Historians angegeben
+    werden (s.a. [Optionen für eine CCU1/2/3](#optionen-für-eine-ccu123)). Alternativ kann
+    die Authentifizierung in der CCU abgeschaltet werden: Das Häkchen bei *Einstellungen*
     → *Systemsteuerung* → *Sicherheit* → *Authentifizierung aktiv* ist zu entfernen.
 
 ![](media/ccu-authentication.png)
