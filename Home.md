@@ -34,7 +34,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
 * [Konfiguration](#konfiguration)
   * [Liste aller Optionen](#liste-aller-optionen)
   * [Konfiguration der angeschlossenen Geräte](#konfiguration-der-angeschlossenen-geräte)
-    * [Optionen für eine CCU1 oder CCU2](#optionen-für-eine-ccu1-oder-ccu2)
+    * [Optionen für eine CCU1/2/3](#optionen-für-eine-ccu123)
     * [Optionen für OCCU-basierte Zentralen](#optionen-für-occu-basierte-zentralen)
     * [Optionen für eine XMLRPC- bzw. BINRPC-Schnittstelle](#optionen-für-eine-xmlrpc--bzw-binrpc-schnittstelle)
     * [Beispiele](#beispiele)
@@ -804,9 +804,14 @@ Gerät vom Typ CCU1/2/3 beschrieben.
 | devices.device1.prefix          | ''           | Falls mehrere Geräte vom gleichen Typ verwendet werden (auch CCU1 mit CCU2), müssen die Geräte durch ein Prefix unterschieden werden. Dieses Prefix wird z.B. in den Tabellennamen eingefügt. Es sind keine Sonderzeichen erlaubt. |
 | devices.device1.watchdogProgram | ''           | Name eines vorhandenen Programms in der CCU-Zentrale, das zyklisch vom CCU-Historian ausgeführt werden soll. Dadurch kann die CCU-Zentrale beispielsweise feststellen, ob der CCU-Historian aktiv ist.                             |
 | devices.device1.watchdogCycle   | 300000       | Zykluszeit für den Watchdog-Prozess \[Millisekunden\]                                                                                                                                                                              |
+| device.device1.username | '' | Benutzername für den authentifizierten Zugriff auf die _XML-RPC API_ und die _Homematic-Script API_ |
+| device.device1.password | '' | Passwort für den obigen Benutzer |
 
 Für eine CCU2/3 sind die Plug-Ins `CUXD` und `HMWLGW` zulässig, für eine
 CCU1 nur das Plug-In `CUXD`.
+
+Der authentifizierte Zugriff auf die CCU-Schnittstellen kann in der _Systemsteuerung_ der CCU → _Sicherheit_ aktiviert werden:
+![Authentifizierung](media/authentication.png)
 
 ### Optionen für OCCU-basierte Zentralen
 
@@ -857,6 +862,8 @@ Im Dokument *HomeMatic XML-RPC-Schnittstelle v1.502* (zu finden auf
 | devices.device1.timeout       | 10000                      | Auf BIN-RPC-Anfragen muss das Gerät innerhalb der angegeben Zeitspanne antworten, ansonsten wird ein Fehler ausgelöst. \[Millisekunden\]                                                                                           |
 | devices.device1.reinitTimeout | 300000                     | Falls längere Zeit keine Nachrichten von dem Gerät empfangen worden sind, wird die BIN-RPC API neu initialisiert. Die Zeit wird in Millisekunden angegeben.                                                                        |
 | devices.device1.writeAccess   | false                      | Schreibzugriff auf das Gerät erlauben. Dadurch kann z.B. der aktuelle Zustand eines Datenpunktes geändert werden.                                                                                                                  |
+| device.device1.username | '' | Benutzername für den authentifizierten Zugriff auf die _XML-RPC API_ und die _Homematic-Script API_ (nur XML-RPC) |
+| device.device1.password | '' | Passwort für den obigen Benutzer (nur XML-RPC)|
 
 Ein XMLRPC- bzw. BINRPC-Gerät besitzt niemals Plug-Ins.
 
