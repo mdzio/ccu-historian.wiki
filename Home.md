@@ -661,26 +661,31 @@ Dateipfad mit Platzhaltern zur Ablage von Backups der Datenbank. Mit dem Standar
 <td>Max. Zeitspanne, in der Wertänderungen im Arbeitsspeicher gepuffert werden sollen. [Millisekunden]; 0=Pufferung ist deaktiviert</td>
 </tr>
 <tr class="even">
+<td>historian.defaultActive</td>
+<td>true</td>
+<td><em>true:</em> Neu gefundene Datenpunkte sind nicht versteckt und werden aufgezeichnet; <em>false:</em> Sie werden versteckt und nicht aufgezeichnet.</td>
+</tr>
+<tr class="odd">
 <td>webServer.port</td>
 <td>80</td>
 <td>Port für den eingebetteten Web-Server</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>webServer.dir</td>
 <td>'./webapp'</td>
 <td>Wurzelverzeichnis für die Dateien und Skripte, die über den Web-Server abrufbar sein sollen.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>webServer.logLevel</td>
 <td>Level.WARNING</td>
 <td>Zusätzlicher Meldungsfilter für Log-Meldungen des eingebetteten Web-Servers. Jede Meldung wird wie immer auch durch logSystem.consoleLevel und logSystem.fileLevel gefiltert.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>webServer.historianAddress</td>
 <td>''</td>
 <td>Unter der angegebenen Adresse ist der Web-Server von außerhalb erreichbar. Das Setzen dieser Option ist nur sinnvoll, wenn der CCU-Historian-Rechner über mehrere Netzwerkschnittstellen (z.B. auch VPN-Verbindungen) verfügt <strong>oder die automatische Erkennung nicht funktioniert</strong>. Diese Option sollte immer zusammen mit <strong>devices.historianAddress</strong> gesetzt werden. Leer: Die Adresse wird automatisch ermittelt.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>webserver.trendDesigns</td>
 <td>[:]</td>
 <td>
