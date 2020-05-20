@@ -386,9 +386,9 @@ gestartet werden.
 
 ### Paket für Synology NAS
 
-Das Paket besitzt einen Dateinamen in der Form
-`ccu-historian-X.Y.Z.spk`. Es wird über die Synology DSM Oberfläche
-installiert.
+Das Paket besitzt einen Dateinamen in der Form `ccu-historian-X.Y.Z.spk`. Es wird über die Synology DSM Oberfläche installiert.
+
+Falls die Trend-Grafiken nicht angezeigt werden, so muss das Java 8-Paket manuell auf der Synology aktualisiert werden.
 
 ### Paket für CCU3 und RaspberryMatic
 
