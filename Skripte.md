@@ -273,3 +273,12 @@ def avg=integr/duration
 println "Einträge: $ts.size, Einträge pro Stunde: ${ts.size/duration*60*60*1000}"
 println "Minimum: $min, Maximum: $max, Integral: $integr, Durchschnitt: $avg"
 ```
+
+Beispielausgabe:
+```
+Datenpunkt: Wetterdaten.ACTUAL_TEMPERATURE
+Beginn: Wed May 20 17:56:11 CEST 2020, Ende: Thu May 21 17:56:11 CEST 2020
+Einträge: 380, Einträge pro Stunde: 15.8331600000
+Minimum: 9.8, Maximum: 29.9, Integral: 1.6324556046000009E9, Durchschnitt: 18.89416209027779
+```
+
