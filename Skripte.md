@@ -235,4 +235,41 @@ println "Gesamtanzahl der gelöschten Einträge: $totalCnt"
 
 Damit auch die Datenbankdatei verkleinert wird, muss die Datenbank kompaktiert werden. Dies erfolgt mit der Kommandozeilenoption `-compact` ([s.a. Handbuch Abschnitt Startparameter](./#startparameter)).
 
+## Statistiken von einem Datenpunkt über einen Zeitbereich berechnen
 
+Mit diesem Skript wird der korrekte Mittelwert berechnet, auch wenn die Delta-Kompression für einen Datenpunkt aktiviert wurde. Durch die Delta-Kompression ist der Abstand zwischen den
+Messwerten nicht mehr konstant!
+
+```Groovy
+// Datenpunkt mit der ID 736 holen (s.a. Datenpunktliste letzte Spalte oder Datenpunktdetails)
+def dp=database.getDataPoint(736)
+println "Datenpunkt: $dp.displayName"
+
+def end=new Date() // aktueller Zeitpunkt
+def duration=24*60*60*1000 // ein Tag zurück in Millisekunden
+def begin=new Date(end.time-duration) 
+println "Beginn: $begin, Ende: $end"
+
+// Zeitreihe holen
+def ts=database.getTimeSeries(dp, begin, end)
+
+// Statistik berechnen
+def min=Double.POSITIVE_INFINITY
+def max=Double.NEGATIVE_INFINITY
+def integr=0
+def previous
+ts.each { pv ->
+  if (pv.value<min) min=pv.value
+  if (pv.value>max) max=pv.value
+  if (previous!=null) {
+    // Teilintegral berechnen: Messwert*Millisekunden
+    integr+=previous.value*(pv.timestamp.time-previous.timestamp.time)
+  }
+  previous=pv
+}
+// Durchnitt ist Integral/Zeitbereichslänge in Millisekunden.
+def avg=integr/duration
+
+println "Einträge: $ts.size, Einträge pro Stunde: ${ts.size/duration*60*60*1000}"
+println "Minimum: $min, Maximum: $max, Integral: $integr, Durchschnitt: $avg"
+```
