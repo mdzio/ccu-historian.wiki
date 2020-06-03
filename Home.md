@@ -67,6 +67,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
     * [Rückgaben](#rückgaben)
     * [Methoden](#methoden)
   * [Export von Zeitreihen](#export-von-zeitreihen)
+  * [Text-Schnittstelle](#text-schnittstelle)
   * [Generierung von Trend-Diagrammen](#generierung-von-trend-diagrammen)
     * [Anpassung der Trend-Darstellung](#anpassung-der-trend-darstellung)
   * [Eigene Web-Seiten](#eigene-web-seiten)
@@ -661,31 +662,36 @@ Dateipfad mit Platzhaltern zur Ablage von Backups der Datenbank. Mit dem Standar
 <td>Max. Zeitspanne, in der Wertänderungen im Arbeitsspeicher gepuffert werden sollen. [Millisekunden]; 0=Pufferung ist deaktiviert</td>
 </tr>
 <tr class="even">
-<td>historian.defaultActive</td>
-<td>true</td>
-<td><em>true:</em> Neu gefundene Datenpunkte sind nicht versteckt und werden aufgezeichnet; <em>false:</em> Sie werden versteckt und nicht aufgezeichnet.</td>
+<td>historian.defaultDisabled</td>
+<td>false</td>
+<td><em>true:</em> Neu gefundene Datenpunkte werden nicht aufgezeichnet; <em>false:</em> Sie werden aufgezeichnet.</td>
 </tr>
 <tr class="odd">
+<td>historian.defaultHidden</td>
+<td>false</td>
+<td><em>true:</em> Neu gefundene Datenpunkte werden versteckt; <em>false:</em> Sie sind sichtbar in der Datenpunktliste.</td>
+</tr>
+<tr class="even">
 <td>webServer.port</td>
 <td>80</td>
 <td>Port für den eingebetteten Web-Server</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>webServer.dir</td>
 <td>'./webapp'</td>
 <td>Wurzelverzeichnis für die Dateien und Skripte, die über den Web-Server abrufbar sein sollen.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>webServer.logLevel</td>
 <td>Level.WARNING</td>
 <td>Zusätzlicher Meldungsfilter für Log-Meldungen des eingebetteten Web-Servers. Jede Meldung wird wie immer auch durch logSystem.consoleLevel und logSystem.fileLevel gefiltert.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>webServer.historianAddress</td>
 <td>''</td>
 <td>Unter der angegebenen Adresse ist der Web-Server von außerhalb erreichbar. Das Setzen dieser Option ist nur sinnvoll, wenn der CCU-Historian-Rechner über mehrere Netzwerkschnittstellen (z.B. auch VPN-Verbindungen) verfügt <strong>oder die automatische Erkennung nicht funktioniert</strong>. Diese Option sollte immer zusammen mit <strong>devices.historianAddress</strong> gesetzt werden. Leer: Die Adresse wird automatisch ermittelt.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>webserver.trendDesigns</td>
 <td>[:]</td>
 <td>
@@ -2588,6 +2594,16 @@ Damit die Zeitstempel in der vollen Auflösung angezeigt werden, sind die
 Zellen mit den Zeitstempeln wie folgt zu formatieren:
 
 ![](./media/image26.png)
+
+## Text-Schnittstelle
+
+Über eine speziell formatierte Web-Adresse kann der Web-Server des CCU-Historians auch direkt Aggregate zu einer Zeitreihe berechnen und als Text zurück liefern. Die Web-Adresse muss dazu folgenden Aufbau haben. Optionale Komponenten sind in eckigen Klammern [ ] dargestellt:
+
+`http://`*Rechnername*[*:Portnummer*]`/query/text.gy?dp=`*Historian-ID*[`&b=`*Beginn*][`&e=`*Ende*][`&ag=`*Aggregat 1*][`&ag=`*Aggregat 2*]...[`&k=`*Schlüsselwort*]
+
+Die Parameter `dp`, `b`, `e` und `k` sind bereits im Abschnitt [Export von Zeitreihen](#export-von-zeitreihen) beschrieben.
+
+TODO
 
 ## Generierung von Trend-Diagrammen
 
