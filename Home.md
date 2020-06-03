@@ -1,8 +1,10 @@
-# CCU-Historian Handbuch V2
+# CCU-Historian Handbuch
 
 Langzeitarchiv für die Zentrale (CCU) des Hausautomations-Systems HomeMatic
 
 ![](./media/cover.png)
+
+In diesem Handbuch können bereits Funktionalitäten beschrieben sein, die noch nicht in der stabilen Version des CCU-Historians enthalten sind.
 
 ## Autor und Lizenz
 
