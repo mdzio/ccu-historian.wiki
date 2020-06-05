@@ -2603,9 +2603,47 @@ Zellen mit den Zeitstempeln wie folgt zu formatieren:
 
 `http://`*Rechnername*[*:Portnummer*]`/query/text.gy?dp=`*Historian-ID*[`&b=`*Beginn*][`&e=`*Ende*][`&ag=`*Aggregat 1*][`&ag=`*Aggregat 2*]...[`&k=`*Schlüsselwort*]
 
-Die Parameter `dp`, `b`, `e` und `k` sind bereits im Abschnitt [Export von Zeitreihen](#export-von-zeitreihen) beschrieben.
+Der Parameter `dp` bestimmt den Datenpunkt, `b` und `e` geben den Auswertezeitraum an und `k` ist der API-Schlüssel. Diese Parameter sind bereits im Abschnitt [Export von Zeitreihen](#export-von-zeitreihen) beschrieben.
 
-TODO
+Der Parameter `ag` kann einfach oder mehrfach angegeben werden und bestimmt die zu berechnenden Aggregate. Falls er nicht angegeben wird, wird der Mittelwert berechnet. Wenn mehrere Aggregate angegeben werden, sind die einzelnen Ergebnisse durch Tabulatoren (`"\t"`) im Antworttext getrennt.
+
+Zurzeit unterstützte Aggregate:
+| Kürzel  | Bedeutung           |
+|---------|---------------------|
+| min     | Minimum             |
+| max     | Maximum             |
+| avg     | Durchschnittswert   |
+| diff    | Differenz zwischen letzten und ersten Wert   |
+| counter | Summe der positiven Differenzen (ignoriert also Zählwerksrücksetzungen)   |
+| first   | Erster Wert        |
+| last    | Letzter Wert       |
+
+Im Folgenden sind Beispiele in HM-Skript für eine CCU3 (bzw. RaspberryMatic) aufgelistet. `192.168.0.4:8080` ist IP-Adresse und Portnummer des CCU-Historians. 
+
+Durchschnittswert der letzten 24 Stunden des Datenpunkts mit der ID 736:
+```
+string out;
+system.Exec("curl 'http://192.168.0.4:8080/query/text.gy?dp=736'", &out);
+WriteLine(out.ToFloat());
+```
+
+Minimum der letzten 7 Tage des Datenpunkts HmIP-RF.00181709ADB1AD:1.ACTUAL_TEMPERATURE:
+```
+string out;
+system.Exec("curl 'http://192.168.0.4:8080/query/text.gy?dp=HmIP-RF.00181709AD0000:1.ACTUAL_TEMPERATURE&b=-7D&ag=min'", &out);
+WriteLine(out.ToFloat());
+```
+
+Minimum, Maximum und Durchschnittswert des Vormonats:
+```
+string out;
+system.Exec("curl 'http://192.168.0.4:8080/query/text.gy?dp=736&b=-1M1=Dz&e=1M&ag=min&ag=max&ag=avg'", &out);
+WriteLine("Min: " + out.StrValueByIndex("\t", 0));
+WriteLine("Max: " + out.StrValueByIndex("\t", 1));
+WriteLine("Avg: " + out.StrValueByIndex("\t", 2));
+```
+
+Tipp: In der Trend-Ansicht des CCU-Historians sind etliche Zeitbereiche vordefiniert. Die Werte der Parameter `b` und `e` können von dort (ohne Leerzeichen) übernommen werden.
 
 ## Generierung von Trend-Diagrammen
 
