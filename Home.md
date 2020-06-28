@@ -1,8 +1,10 @@
-# CCU-Historian Handbuch V2
+# CCU-Historian Handbuch
 
 Langzeitarchiv für die Zentrale (CCU) des Hausautomations-Systems HomeMatic
 
 ![](./media/cover.png)
+
+In diesem Handbuch können bereits Funktionalitäten beschrieben sein, die noch nicht in der stabilen Version des CCU-Historians enthalten sind.
 
 ## Autor und Lizenz
 
@@ -34,7 +36,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
 * [Konfiguration](#konfiguration)
   * [Liste aller Optionen](#liste-aller-optionen)
   * [Konfiguration der angeschlossenen Geräte](#konfiguration-der-angeschlossenen-geräte)
-    * [Optionen für eine CCU1 oder CCU2](#optionen-für-eine-ccu1-oder-ccu2)
+    * [Optionen für eine CCU1/2/3](#optionen-für-eine-ccu123)
     * [Optionen für OCCU-basierte Zentralen](#optionen-für-occu-basierte-zentralen)
     * [Optionen für eine XMLRPC- bzw. BINRPC-Schnittstelle](#optionen-für-eine-xmlrpc--bzw-binrpc-schnittstelle)
     * [Beispiele](#beispiele)
@@ -67,6 +69,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
     * [Rückgaben](#rückgaben)
     * [Methoden](#methoden)
   * [Export von Zeitreihen](#export-von-zeitreihen)
+  * [Text-Schnittstelle](#text-schnittstelle)
   * [Generierung von Trend-Diagrammen](#generierung-von-trend-diagrammen)
     * [Anpassung der Trend-Darstellung](#anpassung-der-trend-darstellung)
   * [Eigene Web-Seiten](#eigene-web-seiten)
@@ -386,9 +389,9 @@ gestartet werden.
 
 ### Paket für Synology NAS
 
-Das Paket besitzt einen Dateinamen in der Form
-`ccu-historian-X.Y.Z.spk`. Es wird über die Synology DSM Oberfläche
-installiert.
+Das Paket besitzt einen Dateinamen in der Form `ccu-historian-X.Y.Z.spk`. Es wird über die Synology DSM Oberfläche installiert.
+
+Falls die Trend-Grafiken nicht angezeigt werden, so muss das Java 8-Paket manuell auf der Synology aktualisiert werden.
 
 ### Paket für CCU3 und RaspberryMatic
 
@@ -474,7 +477,7 @@ Option `database.backup` muss wie folgt gesetzt werden:
 database.backup='C:\\CCU-Historian\\Backup\\%Y-w%W.zip'
 ```
 Relative Pfade beginnen mit Punkt und Schrägstrich `./` und werden vom
-Verzeichnis der Datei ccu-Historian.exe aus ausgewertet.
+Verzeichnis der Datei `ccu-Historian.jar` aus ausgewertet.
 
 Im einfachsten Fall reicht das Setzen der Konfigurationsoptionen
 `devices.device1.type` und `devices.device1.address` für den Betrieb des
@@ -661,6 +664,16 @@ Dateipfad mit Platzhaltern zur Ablage von Backups der Datenbank. Mit dem Standar
 <td>Max. Zeitspanne, in der Wertänderungen im Arbeitsspeicher gepuffert werden sollen. [Millisekunden]; 0=Pufferung ist deaktiviert</td>
 </tr>
 <tr class="even">
+<td>historian.defaultDisabled</td>
+<td>false</td>
+<td><em>true:</em> Neu gefundene Datenpunkte werden nicht aufgezeichnet; <em>false:</em> Sie werden aufgezeichnet.</td>
+</tr>
+<tr class="odd">
+<td>historian.defaultHidden</td>
+<td>false</td>
+<td><em>true:</em> Neu gefundene Datenpunkte werden versteckt; <em>false:</em> Sie sind sichtbar in der Datenpunktliste.</td>
+</tr>
+<tr class="even">
 <td>webServer.port</td>
 <td>80</td>
 <td>Port für den eingebetteten Web-Server</td>
@@ -804,9 +817,14 @@ Gerät vom Typ CCU1/2/3 beschrieben.
 | devices.device1.prefix          | ''           | Falls mehrere Geräte vom gleichen Typ verwendet werden (auch CCU1 mit CCU2), müssen die Geräte durch ein Prefix unterschieden werden. Dieses Prefix wird z.B. in den Tabellennamen eingefügt. Es sind keine Sonderzeichen erlaubt. |
 | devices.device1.watchdogProgram | ''           | Name eines vorhandenen Programms in der CCU-Zentrale, das zyklisch vom CCU-Historian ausgeführt werden soll. Dadurch kann die CCU-Zentrale beispielsweise feststellen, ob der CCU-Historian aktiv ist.                             |
 | devices.device1.watchdogCycle   | 300000       | Zykluszeit für den Watchdog-Prozess \[Millisekunden\]                                                                                                                                                                              |
+| device.device1.username | '' | Benutzername für den authentifizierten Zugriff auf die _XML-RPC API_ und die _Homematic-Script API_ |
+| device.device1.password | '' | Passwort für den obigen Benutzer |
 
 Für eine CCU2/3 sind die Plug-Ins `CUXD` und `HMWLGW` zulässig, für eine
 CCU1 nur das Plug-In `CUXD`.
+
+Der authentifizierte Zugriff auf die CCU-Schnittstellen kann in der _Systemsteuerung_ der CCU → _Sicherheit_ aktiviert werden:
+![Authentifizierung](media/authentication.png)
 
 ### Optionen für OCCU-basierte Zentralen
 
@@ -857,6 +875,8 @@ Im Dokument *HomeMatic XML-RPC-Schnittstelle v1.502* (zu finden auf
 | devices.device1.timeout       | 10000                      | Auf BIN-RPC-Anfragen muss das Gerät innerhalb der angegeben Zeitspanne antworten, ansonsten wird ein Fehler ausgelöst. \[Millisekunden\]                                                                                           |
 | devices.device1.reinitTimeout | 300000                     | Falls längere Zeit keine Nachrichten von dem Gerät empfangen worden sind, wird die BIN-RPC API neu initialisiert. Die Zeit wird in Millisekunden angegeben.                                                                        |
 | devices.device1.writeAccess   | false                      | Schreibzugriff auf das Gerät erlauben. Dadurch kann z.B. der aktuelle Zustand eines Datenpunktes geändert werden.                                                                                                                  |
+| device.device1.username | '' | Benutzername für den authentifizierten Zugriff auf die _XML-RPC API_ und die _Homematic-Script API_ (nur XML-RPC) |
+| device.device1.password | '' | Passwort für den obigen Benutzer (nur XML-RPC)|
 
 Ein XMLRPC- bzw. BINRPC-Gerät besitzt niemals Plug-Ins.
 
@@ -899,11 +919,6 @@ Exception: Configuration file ccu-historian.config is invalid
 Weitere Informationen zu Fehlern können auch über die Kommandozeile
 aktiviert werden. (Normalerweise geschieht dies in der
 Konfigurationsdatei, diese ist aber defekt.)
-```
-ccu-historian.exe -loglevel finest
-```
-
-bzw.
 ```
 java -jar ccu-historian.jar -loglevel finest
 ```
@@ -1055,7 +1070,9 @@ CCU-Historian auch die CCU erreichen kann. In der folgenden Beispielkonfiguratio
   - Zur Fehlersuche sollte die CCU-Firewall auf *Vollzugriff*
     eingestellt werden!
   - Ab der CCU3 Firmware Version **3.41.7** und RaspberryMatic Verion **3.41.11.20181124**
-    ist zusätzlich folgende Sicherheitseinstellung vorzunehmen: Das Häkchen bei *Einstellungen*
+    muss ein CCU-Benutzer inkl. Passwort in der Konfigurationsdatei des CCU-Historians angegeben
+    werden (s.a. [Optionen für eine CCU1/2/3](#optionen-für-eine-ccu123)). Alternativ kann
+    die Authentifizierung in der CCU abgeschaltet werden: Das Häkchen bei *Einstellungen*
     → *Systemsteuerung* → *Sicherheit* → *Authentifizierung aktiv* ist zu entfernen.
 
 ![](media/ccu-authentication.png)
@@ -1072,7 +1089,7 @@ Insbesondere muss der Port 8082 für die Web-Oberfläche des CCU-Historians frei
 # Start
 
 Der Start des CCU-Historians erfolgt unter MS Windows durch Ausführen
-der Datei `ccu-historian.exe` (z.B. mit einem Doppelklick). Unter
+der Datei `ccu-historian.jar` (z.B. mit einem Doppelklick). Unter
 anderen Betriebssystemen muss folgender Befehl auf der Konsole
 eingegeben werden:
 ```
@@ -1094,7 +1111,7 @@ werden.
 Je nach Konfiguration werden auch Log-Dateien erstellt, die bei
 Verwendung der Standardwerte für die Optionen `logSystem.fileName`,
 `logSystem.fileLimit` und `logSystem.fileCount` im Verzeichnis der Datei
-`ccu-historian.exe` liegen und folgende Namen erhalten:
+`ccu-historian.jar` liegen und folgende Namen erhalten:
 `ccu-historian-0.log`, `ccu-historian-1.log`, usw.
 
 Für den Betrieb des CCU-Historians muss das Konsolenfenster geöffnet
@@ -1526,7 +1543,7 @@ SELECT * FROM V_GEQ0126000_1_BRIGHTNESS WHERE TS=(SELECT MAX(TS) FROM V_GEQ01260
 ```
 
 Den Helligkeitsverlauf vom 22.1.2011 als CSV-Datei exportieren. Die
-Datei wird im Verzeichnis von der Datei `ccu-historian.exe` erstellt.
+Datei wird im Verzeichnis von der Datei `ccu-historian.jar` erstellt.
 Verwendete Hochkommas im SQL-Ausdruck müssen verdoppelt werden:
 
 ```
@@ -2579,6 +2596,54 @@ Damit die Zeitstempel in der vollen Auflösung angezeigt werden, sind die
 Zellen mit den Zeitstempeln wie folgt zu formatieren:
 
 ![](./media/image26.png)
+
+## Text-Schnittstelle
+
+Über eine speziell formatierte Web-Adresse kann der Web-Server des CCU-Historians auch direkt Aggregate zu einer Zeitreihe berechnen und als Text zurück liefern. Die Web-Adresse muss dazu folgenden Aufbau haben. Optionale Komponenten sind in eckigen Klammern [ ] dargestellt:
+
+`http://`*Rechnername*[*:Portnummer*]`/query/text.gy?dp=`*Historian-ID*[`&b=`*Beginn*][`&e=`*Ende*][`&ag=`*Aggregat 1*][`&ag=`*Aggregat 2*]...[`&k=`*Schlüsselwort*]
+
+Der Parameter `dp` bestimmt den Datenpunkt, `b` und `e` geben den Auswertezeitraum an und `k` ist der API-Schlüssel. Diese Parameter sind bereits im Abschnitt [Export von Zeitreihen](#export-von-zeitreihen) beschrieben.
+
+Der Parameter `ag` kann einfach oder mehrfach angegeben werden und bestimmt die zu berechnenden Aggregate. Falls er nicht angegeben wird, wird der Mittelwert berechnet. Wenn mehrere Aggregate angegeben werden, sind die einzelnen Ergebnisse durch Tabulatoren (`"\t"`) im Antworttext getrennt.
+
+Zurzeit unterstützte Aggregate:
+| Kürzel  | Bedeutung           |
+|---------|---------------------|
+| min     | Minimum             |
+| max     | Maximum             |
+| avg     | Durchschnittswert   |
+| diff    | Differenz zwischen letzten und ersten Wert   |
+| counter | Summe der positiven Differenzen (ignoriert also Zählwerksrücksetzungen)   |
+| first   | Erster Wert        |
+| last    | Letzter Wert       |
+
+Im Folgenden sind Beispiele in HM-Skript für eine CCU3 (bzw. RaspberryMatic) aufgelistet. `192.168.0.4:8080` ist IP-Adresse und Portnummer des CCU-Historians. 
+
+Durchschnittswert der letzten 24 Stunden des Datenpunkts mit der ID 736:
+```
+string out;
+system.Exec("curl 'http://192.168.0.4:8080/query/text.gy?dp=736'", &out);
+WriteLine(out.ToFloat());
+```
+
+Minimum der letzten 7 Tage des Datenpunkts HmIP-RF.00181709ADB1AD:1.ACTUAL_TEMPERATURE:
+```
+string out;
+system.Exec("curl 'http://192.168.0.4:8080/query/text.gy?dp=HmIP-RF.00181709AD0000:1.ACTUAL_TEMPERATURE&b=-7D&ag=min'", &out);
+WriteLine(out.ToFloat());
+```
+
+Minimum, Maximum und Durchschnittswert des Vormonats:
+```
+string out;
+system.Exec("curl 'http://192.168.0.4:8080/query/text.gy?dp=736&b=-1M1=Dz&e=1M&ag=min&ag=max&ag=avg'", &out);
+WriteLine("Min: " + out.StrValueByIndex("\t", 0));
+WriteLine("Max: " + out.StrValueByIndex("\t", 1));
+WriteLine("Avg: " + out.StrValueByIndex("\t", 2));
+```
+
+Tipp: In der Trend-Ansicht des CCU-Historians sind etliche Zeitbereiche vordefiniert. Die Werte der Parameter `b` und `e` können von dort (ohne Leerzeichen) übernommen werden.
 
 ## Generierung von Trend-Diagrammen
 
