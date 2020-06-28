@@ -81,7 +81,6 @@ d:\ccu-historian-test>dir
 06.03.2018  20:32    <DIR>          .
 06.03.2018  20:32    <DIR>          ..
 06.03.2018  20:32             3.272 ccu-historian.config
-16.01.2018  19:59            24.576 ccu-historian.exe
 31.01.2018  20:32           477.717 ccu-historian.jar
 31.01.2018  20:31         2.284.412 CCU-Historian_Kurzanleitung.pdf
 06.03.2018  21:13    <DIR>          data
@@ -118,7 +117,7 @@ d:\ccu-historian-test>dir data
 d:\ccu-historian-test>move data\history.mv.db data\history.mv.db.backup
         1 Datei(en) verschoben.
 
-d:\ccu-historian-test>ccu-historian -runscript data\history.h2.sql
+d:\ccu-historian-test>java -jar ccu-historian.jar -runscript data\history.h2.sql
 2018-03-06 21:15:20|INFO   |CCU-Historian V2.3.1
 2018-03-06 21:15:20|INFO   |(C)MDZ (info@ccu-historian.de)
 2018-03-06 21:15:20|INFO   |Starting base services
@@ -138,7 +137,7 @@ d:\ccu-historian-test>dir data
                4 Datei(en),     10.201.231 Bytes
                2 Verzeichnis(se), 61.302.579.200 Bytes frei
 
-d:\ccu-historian-test>ccu-historian
+d:\ccu-historian-test>java -jar ccu-historian.jar
 2018-03-06 21:15:54|INFO   |CCU-Historian V2.3.1
 2018-03-06 21:15:54|INFO   |(C)MDZ (info@ccu-historian.de)
 2018-03-06 21:15:54|INFO   |Starting base services
