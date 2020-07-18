@@ -43,7 +43,7 @@ Eine andere Ursache kann eine Firewall auf dem CCU-Historian-Rechner sein, die d
 
 Die Kanalnamen werden in der Standardkonfiguration nur stündlich aktualisiert (s.a. Konfigurationsoption `historian.metaCycle`).
 
-### Regelmäßig erscheint die Warnung "No callbacks from CCU, reinitializing callbacks"
+### Regelmäßig erscheint die Warnung "Timeout on interface ???: reinitializing callback"
 
 Diese Meldung erscheint immer dann, wenn die CCU lange Zeit (s.a. Konfigurationsoption `devices.device1.reinitTimeout`) keine Werteänderung geschickt hat. Nur so kann z.B. ein Reboot der CCU erkannt werden, und der CCU-Historian baut die Verbindung daraufhin erneut auf. Wenn wenig Sensoren an der CCU angeschlossen sind können die voreingestellten 120 Sekunden z.B. auf 600 Sekunden gesetzt werden.
 
