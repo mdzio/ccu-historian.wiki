@@ -397,7 +397,14 @@ Falls die Trend-Grafiken nicht angezeigt werden, so muss das Java 8-Paket manuel
 
 Das Paket besitzt einen Dateinamen in der Form
 `ccu-historian-addon-X.Y.Z.tar.gz`. Es wird über die CCU Web-UI
-installiert. **Für den Betrieb muss ein USB-Stick an der Zentrale angeschlossen sein.**
+installiert.
+
+**Für den Betrieb muss ein USB-Stick an der Zentrale angeschlossen sein.**
+
+Falls der USB-Stick mit dem Dateisystem FAT32 formatiert ist, ist die Datenbankgröße auf 4 GB beschränkt. Gerade die CCU-Software [RaspberryMatic](https://raspberrymatic.de) unterstützt noch weitere Dateisysteme, die besser verwendet werden sollten: 
+1. F2FS (speziell für USB-Sticks und SD-Karten)
+2. EXT4 oder EXT3
+3. NTFS
 
 ## Systemvoraussetzungen
 
