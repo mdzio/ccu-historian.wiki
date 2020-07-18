@@ -3,6 +3,7 @@
 ## Inhaltsverzeichnis
 
 * [Allgemeine Tipps & Tricks](#allgemeine-tipps-&-tricks)
+  * [Behebung von Fehlermeldungen](#behebung-von-fehlermeldungen)
   * [Automatische Aktualisierung des angezeigten Trends](#automatische-aktualisierung-des-angezeigten-trends)
   * [Passwort der Web-UI löschen](#passwort-der-web-ui-l%C3%B6schen)
   * [Gemeinsame Skalen für Datenpunkte](#gemeinsame-skalen-für-datenpunkte)
@@ -14,6 +15,83 @@
 Weitere [Tipps & Tricks sind auf der Web-Seite zum CCU-Historian](https://ccu-historian.de/index.php?n=CCU-Historian.TippsAmpTricks) zu finden. Diese werden sukzessive hier eingepflegt.
 
 # Allgemeine Tipps & Tricks
+
+## Behebung von Fehlermeldungen
+
+### Die Fehlermeldung "Exception: Address already in use" erscheint nach der Meldung "Starting web server"
+
+Dieser Fehlermeldung erscheint, wenn bereits eine andere Applikation (z.B. ein anderer Web-Server) den Netzwerk-Port (z.B. 80) des CCU-Historians in Besitz genommen hat. Entweder muss der andere Web-Server gestoppt werden, oder es muss eine anderere Port-Nummer für den CCU-Historian konfiguriert werden. Dies erfolgt mit der Konfigurationsoption `webServer.port`. Die Web-Seiten des CCU-Historians müssen dann natürlich unter Angabe des geänderten Ports aufgerufen werden: z.B. `http://localhost:81` für `webServer.port=81`
+
+### Nach dem allerersten Start des CCU-Historians werden keine Gerätedatenpunkte aufgelistet
+
+Ein bisher unbekannter Datenpunkt von einem Gerät wird erst dann in das Archiv aufgenommen, wenn eine zugehörige Werteänderung von der CCU übertragen wird. Bei vielen Sensoren kann dies etliche Minuten dauern, und bei Handsendern und Tastern muss erst eine Taste betätigt werden. Aktoren müssen auch erst eine Statusmeldung an die CCU schicken oder manuell betätigt werden.
+
+### Wertänderungen von Gerätedatenpunkte werden nicht aufgezeichnet
+
+Der CCU-Historian muss der CCU die eigene IP-Adresse mitteilen, damit die CCU Wertänderungen an den CCU-Historian schicken kann. Die Ermittlung der eigenen IP-Adresse funktioniert je nach eingesetzter Java VM oder eingesetztem Betriebssystem unter Umständen nicht. Dies wurde z.B. unter Ubuntu oder verschiedenen Java VMs für Embedded-Systeme (z.B. NAS) berichtet.
+
+In diesem Fall muss in der Konfigurationsdatei die IP-Adresse des CCU-Historian-Rechners manuell angegeben werden:
+
+```
+devices.historianAddress='IP-Adresse'
+webServer.historianAddress='IP-Adresse'
+```
+
+Eine andere Ursache kann eine Firewall auf dem CCU-Historian-Rechner sein, die die Ports 2099 und 2098 (Standardeinstellung) für ankommende Verbindungen blockiert (s.a. [Handbuch](Home#liste-aller-optionen)).
+
+### Gerätedatenpunkte werden nur mit der Seriennummer und nicht mit dem Kanalnamen aufgelistet
+
+Die Kanalnamen werden in der Standardkonfiguration nur stündlich aktualisiert (s.a. Konfigurationsoption `historian.metaCycle`).
+
+### Regelmäßig erscheint die Warnung "No callbacks from CCU, reinitializing callbacks"
+
+Diese Meldung erscheint immer dann, wenn die CCU lange Zeit (s.a. Konfigurationsoption `devices.device1.reinitTimeout`) keine Werteänderung geschickt hat. Nur so kann z.B. ein Reboot der CCU erkannt werden, und der CCU-Historian baut die Verbindung daraufhin erneut auf. Wenn wenig Sensoren an der CCU angeschlossen sind können die voreingestellten 120 Sekunden z.B. auf 600 Sekunden gesetzt werden.
+
+### Wie kann ein nicht mehr verwendeter Datenpunkt aus der Datenbank gelöscht werden?
+
+Der CCU-Historian bietet die Web-Seite "Werkzeuge" an. Dort gibt es eine entsprechende Funktion.
+
+### Wie können die Daten bei einem Gerätewechsel übertragen werden?
+
+Der CCU-Historian bietet die Web-Seite "Werkzeuge" an. Dort gibt es eine entsprechende Funktion.
+
+### Die Fehlermeldung "Exception: Can't access configuration file ccu-historian.config" erscheint direkt nach dem Start
+
+Diese Fehlermeldung kann zwei Ursachen haben:
+* Die Datei ccu-historian.config liegt nicht im selben Verzeichnis wie die Datei ccu-historian.jar.
+* Das Arbeitsverzeichnis ist falsch eingestellt.
+
+Im ersten Fall kann mit der Kommandozeilenoption `-config` der Pfad zur Konfigurationsdatei angepasst werden kann.
+
+Im zweiten Fall hilft die Kommandozeilenoption `-config` nicht. Das Arbeitsverzeichnis ist deshalb so wichtig, da in der Standardkonfiguration folgende Optionen relativ zum Arbeitsverzeichnis gesetzt werden (erkennbar an den Zeichen ./ am Anfang):
+```
+logSystem.fileName='./ccu-historian-%g.log'
+database.dir='./data'
+webServer.dir='./webapp'
+```
+
+Entweder muss ein absoluter Pfad in diesen Optionen verwendet werden. Wenn z.B. der CCU-Historian im Verzeichnis `/a/b/c` installiert wurde, müssen die Optionen wie folgt gesetzt werden:
+```
+logSystem.fileName='/a/b/c/ccu-historian-%g.log'
+database.dir='/a/b/c/data'
+webServer.dir='/a/b/c/webapp'
+```
+
+Oder es muss das Arbeitsverzeichnis vorher korrekt eingestellt werden. Dies geschieht mit einem `cd` (change directory) Befehl vor dem eigentlichen Start des CCU-Historians:
+```
+cd /a/b/c
+java -jar ccu-historian.jar
+```
+
+### Die Zeitstempel von Gerätedatenpunkten sind um eine konstante Zeitspanne verschoben
+
+Dies kann unter Umstände daran liegen, dass die verwendete Java-VM nicht die richtige Zeitzone verwendet. Beim Start des CCU-Historians von der Kommandozeile aus, kann über die Option `-Duser.timezone=Europe/Berlin` eine Zeitzone erzwungen werden. Der Aufruf sieht dann wie folgt aus: `java -Duser.timezone=Europe/Berlin -jar ccu-historian.jar`
+
+### Das wöchentliche Backup wird am Sonntag, 00:00 Uhr anstatt am Montag, 00:00 Uhr erstellt
+
+Wahrscheinlich erkennt die eingesetzte Java VM die lokale Region (Deutschland) nicht richtig. In z.B. den USA fängt die Woche am Sonntag an.
+
+Über Kommandozeilenparameter kann die richtige Region der VM mitgeteilt werden: `-Duser.language=de -Duser.country=DE`
 
 ## Automatische Aktualisierung des angezeigten Trends
 
