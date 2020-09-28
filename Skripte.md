@@ -175,6 +175,50 @@ database.dataPoints.each { dp ->
 }
 ```
 
+## Inaktive Datenpunkte verstecken
+
+```Groovy
+/*
+Inaktive Datenpunkte verstecken V1.0.0
+Wichtig: Vor Anwendung des Skripts ein Backup der Datenbank erstellen!
+*/
+
+// *** Konfiguration ***
+
+// Testlauf durchführen? Bei einem Testlauf wird die Datenbank nicht verändert.
+// (Ja: true, Nein: false)
+def testRun=true
+
+// Sollen bereits verstecke Datenpunkte sichtbar gemacht werden?
+// (Ja: true, Nein: false)
+def unhide=false
+
+
+// *** Skript ***
+println "*** Inaktive Datenpunkte verstecken V1.0.0 ***"
+println "Testlauf: ${testRun?"Ja":"Nein"}"
+println "Versteckte bei Bedarf wieder sichtbar machen: ${unhide?"Ja":"Nein"}"
+
+database.dataPoints.each { dp ->
+  def currentlyHidden=dp.historyHidden
+  if (currentlyHidden && !unhide) {
+    return
+  }
+  
+  // Verstecke den Datenpunkt, wenn er nicht aufgezeichnet wird
+  def wantedHidden=dp.historyDisabled
+  
+  if (currentlyHidden!=wantedHidden) {
+    println "\n$dp.displayName"
+    println "  Änderung auf: ${wantedHidden?"Versteckt":"Sichtbar"}"
+    if (!testRun) {
+      dp.historyHidden=wantedHidden
+      database.updateDataPoint(dp)
+    }
+  }
+}
+```
+
 ## Alle Historien leeren
 
 ```Groovy
