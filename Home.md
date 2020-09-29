@@ -378,6 +378,10 @@ Systemvoraussetzungen erfüllt, lauffähig ist. Und für bestimmte Geräte
 dort bereit gestellten Installationsmechanismus verwenden, und daher
 einfacher zu installieren sind.
 
+Alle Installationspakete können bei den
+[Veröffentlichungen](https://github.com/mdzio/ccu-historian/releases) herunter
+geladen werden.
+
 ### Allgemeines Paket
 
 Der CCU-Historian wird in einer ZIP-Datei
