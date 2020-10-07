@@ -20,6 +20,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
   * [Vorverarbeitung aller Wertaktualisierungen](#vorverarbeitung-aller-wertaktualisierungen)
     * [Delta Kompression](#delta-kompression)
     * [Mittelwert-/Minimum-/Maximumberechnung](#mittelwert-minimum-maximumberechnung)
+    * [Swinging-Door Kompression](#swinging-door-kompression)
   * [Zwischenspeicherung von Wertänderungen im Arbeitsspeicher](#zwischenspeicherung-von-wertänderungen-im-arbeitsspeicher)
   * [Meldungsanalyse](#meldungsanalyse)
   * [Web-Server](#web-server)
@@ -185,6 +186,12 @@ indem unnötige Wertaktualisierungen verworfen werden und/oder bestimmte
 Bereinigungsfunktionen auf den Werteverlauf eines Datenpunktes
 anzuwenden.
 
+Eine aktivierte Vorverarbeitung für einen Datenpunkt wirkt sich in mehrerlei
+Hinsicht positiv aus:
+* Geringerer Speicherbedarf auf dem Datenträger
+* Höhere Geschwindigkeit bei der Trend-Darstellung
+* Geringere Netzwerkbelastung
+
 Die Konfiguration erfolgt über die Web-Bedienschnittstelle des
 CCU-Historians. Je Datenpunkt kann eine individuelle Vorverarbeitung
 aktiviert und konfiguriert werden (s.a. [Datenpunktkonfiguration](#datenpunktkonfiguration)).
@@ -192,23 +199,30 @@ aktiviert und konfiguriert werden (s.a. [Datenpunktkonfiguration](#datenpunktkon
 Zurzeit unterstützte Algorithmen zur
 Vorverarbeitung:
 
-| Name                  | Parameter                                        | Beschreibung                                                                                                                                                                                                                             |
-| --------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Delta Kompression     | Erforderliche Wertedifferenz (Standardwert: 0,0) | Bei der Delta Kompression wird die Wertedifferenz von zwei aufeinanderfolgenden Wertaktualisierungen betrachtet. Nur wenn diese größer oder gleich dem angegebenen Parameter ist, wird die Wertaktualisierung in der Datenbank abgelegt. |
-| Zeitliche Kompression | Zeitlicher Mindestabstand in Sekunden            | Nur Wertaktualisierungen, die einen zeitlichen Mindestabstand zur vorhergehenden Aktualisierung besitzen, werden in der Datenbank gespeichert.                                                                                           |
-| Mittelwert            | Intervalllänge in Sekunden                       | Die Messwerte in einem zeitlichen Intervall werden gesammelt. Wenn ein Intervall abgelaufen ist, so wird der Mittelwert berechnet und gespeichert. Die Mindestintervalllänge ist 60 Sekunden.                                            |
-| Minimum               | Intervalllänge in Sekunden                       | Die Messwerte in einem zeitlichen Intervall werden gesammelt. Wenn ein Intervall abgelaufen ist, so wird das Minimum berechnet und gespeichert. Die Mindestintervalllänge ist 60 Sekunden.                                               |
-| Maximum               | Intervalllänge in Sekunden                       | Die Messwerte in einem zeitlichen Intervall werden gesammelt. Wenn ein Intervall abgelaufen ist, so wird das Maximum berechnet und gespeichert. Die Mindestintervalllänge ist 60 Sekunden.                                               |
+| Name                  | Parameter                                        | Beschreibung                            |
+|-----------------------|--------------------------------------------------|-----------------------------------------|
+| Delta Kompression     | Maximale Wertedifferenz (Standardwert: 0,0)      | Bei der Delta Kompression wird die Wertedifferenz von zwei aufeinanderfolgenden Wertaktualisierungen betrachtet. Nur wenn diese größer oder gleich dem angegebenen Parameter ist, wird die Wertaktualisierung in der Datenbank abgelegt. |
+| Zeitliche Kompression | Zeitlicher Mindestabstand in Sekunden            | Nur Wertaktualisierungen, die einen zeitlichen Mindestabstand zur vorhergehenden Aktualisierung besitzen, werden in der Datenbank gespeichert. |
+| Mittelwert            | Intervalllänge in Sekunden                       | Die Messwerte in einem zeitlichen Intervall werden gesammelt. Wenn ein Intervall abgelaufen ist, so wird der Mittelwert berechnet und gespeichert. Die Mindestintervalllänge ist 60 Sekunden. |
+| Minimum               | Intervalllänge in Sekunden                       | Die Messwerte in einem zeitlichen Intervall werden gesammelt. Wenn ein Intervall abgelaufen ist, so wird das Minimum berechnet und gespeichert. Die Mindestintervalllänge ist 60 Sekunden. |
+| Maximum               | Intervalllänge in Sekunden                       | Die Messwerte in einem zeitlichen Intervall werden gesammelt. Wenn ein Intervall abgelaufen ist, so wird das Maximum berechnet und gespeichert. Die Mindestintervalllänge ist 60 Sekunden. |
+| Swinging-Door         | Maximale Wertedifferenz (Standardwert: 0,0)      | Der Messwert wird mit der angegebenen maximalen Wertedifferenz stückweise linear interpoliert. Nur die Anfangs- und Endwerte der linearen Verläufe werden gespeichert. |
 
 ### Delta Kompression
 
-Mit der *Delta Kompression* ist es möglich, ohne oder mit nur einem
-geringen Qualitätsverlust, die aufgezeichnete Datenmenge zum Teil
-erheblich zu reduzieren. Der Parameterwert gibt dabei die maximale
-Abweichung der aufgezeichneten Werte zu den tatsächlichen Werten vor.
+Mit der *Delta Kompression* ist es möglich, ohne oder mit nur einem geringen
+Qualitätsverlust, die aufgezeichnete Datenmenge zum Teil erheblich zu
+reduzieren. Der Parameterwert gibt dabei die maximale Abweichung der
+aufgezeichneten Werte zu den tatsächlichen Werten vor.
 
-Diese Kompression ist bei Datenpunkte vom Typ `ACTION` nicht sinnvoll,
-da diese Datenpunkte immer den gleichen Wert (1,0) besitzen.
+Die *Delta Kompression* bietet sich für digitale Datenpunkte (z.B. `STATE`,
+`MOTION`) oder Aufzählungen an. Als Kompressionsparameter kann für diese 0,5
+verwendet werden. Diese Kompression ist bei Datenpunkte vom Typ `ACTION` (z.B.
+`PRESS_SHORT`, `PRESS_LONG`) nicht sinnvoll, da diese Datenpunkte immer den
+gleichen Wert besitzen.
+
+In der Trend-Darstellung werden Delta-komprimierte Datenpunkte immer
+treppenförmig dargestellt.
 
 **Beispiel:**
 
@@ -225,6 +239,21 @@ Bei der Mittelwert-, Minimum- und Maximumberechnung werden die
 zeitlichen Positionen der Messwerte berücksichtigt, um eine
 größtmögliche Genauigkeit zu erreichen. Der letzte Messwert in einem
 Vorgängerintervall kann auch das nachfolgende Intervall beeinflussen.
+
+In der Trend-Darstellung werden diese Datenpunkte immer treppenförmig
+dargestellt.
+
+### Swinging-Door Kompression
+
+Insbesondere für analoge Messgrößen (z.B. `BRIGHTNESS`, `POWER`, `TEMPERATURE`)
+sollte die Swinging-Door Kompression aktiviert werden. Der Parameterwert gibt
+dabei die maximale Abweichung der aufgezeichneten Werte zu den tatsächlichen
+Werten vor. Lineare Verläufe eines Messwertes werden nur mit dem Anfangs- und
+Endwert archiviert. Die dazwischenliegenden Punkte werden verworfen, sofern sie
+innerhalb der zulässigen Abweichung liegen.
+
+Analoge Messgrößen mit Swinging-Door Kompression werden in der Trend-Ansicht
+linear interpoliert dargestellt.
 
 ## Zwischenspeicherung von Wertänderungen im Arbeitsspeicher
 
