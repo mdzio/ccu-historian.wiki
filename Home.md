@@ -221,7 +221,7 @@ verwendet werden. Diese Kompression ist bei Datenpunkte vom Typ `ACTION` (z.B.
 `PRESS_SHORT`, `PRESS_LONG`) nicht sinnvoll, da diese Datenpunkte immer den
 gleichen Wert besitzen.
 
-In der Trend-Darstellung werden Delta-komprimierte Datenpunkte immer
+In der Trend-Darstellung werden delta-komprimierte Datenpunkte immer
 treppenförmig dargestellt.
 
 **Beispiel:**
@@ -254,6 +254,10 @@ innerhalb der zulässigen Abweichung liegen.
 
 Analoge Messgrößen mit Swinging-Door Kompression werden in der Trend-Ansicht
 linear interpoliert dargestellt.
+
+Zwischen der Delta Kompression und der Swinging-Door Kompression sollte
+nachträglich nicht gewechselt werden. Der bereits gespeicherte Teil der
+Zeitreihe wird u.U. falsch dargestellt.
 
 ## Zwischenspeicherung von Wertänderungen im Arbeitsspeicher
 
