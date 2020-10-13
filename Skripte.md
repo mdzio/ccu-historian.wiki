@@ -2,9 +2,9 @@
 
 Der CCU-Historian besitzt eine Skriptumgebung, die direkten Zugriff auf die Datenbank besitzt. Dadurch eröffnen sich vielfältige Anwendungen: Automatisierte Massenkonfiguration, Erstellung von Statistiken und Analysen, Manipulation von Zeitreihen, usw.. Skripte können über *Werkzeuge* → *Skriptumgebung* eingegeben und ausgeführt werden. Weitere Informationen sind im [Handbuch Abschnitt Skriptumgebung](./#skriptumgebung) zu finden. In den folgenden Abschnitten sind Beispielskripte aufgeführt. In der Regel besitzen die Skripte am Anfang einen Konfigurationsabschnitt, der vor Ausführung des Skripts sorgfältig bearbeitet werden sollte.
 
-## Massenkonfiguration der Deltakompression
+## Massenkonfiguration der Delta- und Swinging-Door-Kompression
 
-Mit dem folgenden Skript kann die Deltakompression automatisch für alle Datenpunkt gesetzt werden.
+Mit dem folgenden Skript wird die Delta- und Swinging-Door-Kompression automatisch für alle Datenpunkt gesetzt. Gerade die Swinging-Door-Kompression sollte aber noch manuell nachjustiert werden, da bei vielen Datenpunkten eine Abweichung viel größer als 0,01 erlaubt sein sollte.
 
 ```Groovy
 /*
@@ -56,8 +56,8 @@ database.dataPoints.each { dp ->
     param=0.1  
 	
   } else if (type=="FLOAT") {
-    compr=PreprocType.DELTA_COMPR
-    param=0.000001  
+    compr=PreprocType.SWD_COMPR
+    param=0.01  
 	
   } else if (type=="STRING") {
     compr=PreprocType.DELTA_COMPR
