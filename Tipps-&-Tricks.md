@@ -9,6 +9,7 @@
   * [Gemeinsame Skalen für Datenpunkte](#gemeinsame-skalen-für-datenpunkte)
   * [Wiederherstellung einer defekten Datenbank](#wiederherstellung-einer-defekten-datenbank)
   * [Import von CUxD-Devlog-Dateien](#import-von-cuxd-devlog-dateien)
+  * [Installation auf einem QNAP-NAS](#installation-auf-einem-qnap-nas)
 * [Trend-Grafiken in der Android App MQTT-Dash](MQTT-Dash)
 * [Skripte](skripte)
 
@@ -237,3 +238,7 @@ d:\ccu-historian-test>java -jar ccu-historian.jar
 ## Import von CUxD-Devlog-Dateien
 
 PeterAC aus dem Homematic-Forum hat das [CSV-Import-Skript für CUxD-Devlog-Dateien](https://homematic-forum.de/forum/viewtopic.php?p=575266#p575266) angepasst.
+
+## Installation auf einem QNAP-NAS
+
+MartinMatic aus dem Homematic-Forum hat eine [Installationsanleitung für das QNAP-NAS](https://homematic-forum.de/forum/download/file.php?id=79876) erstellt.
