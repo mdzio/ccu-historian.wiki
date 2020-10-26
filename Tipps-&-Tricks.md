@@ -153,7 +153,7 @@ Da nicht immer jede beschädigte Datenbank vollständig repariert werden kann, i
 
 Die Datenbankdatei kann zwischen den unterstützten Plattformen beliebig kopiert werden, sodass die Wiederherstellung auch auf einem Desktop-Rechner durchgeführt werden kann. Es wird lediglich eine Java-Installation (mindestens Version 8) und die plattformunabhängige Distribution vom CCU-Historian (Datei `ccu-historian-*-bin.zip`) benötigt.
 
-Ich habe eine Sitzung (unter Windows) aufgezeichnet, wie das Recovery-Werkzeug verwendet wird. Der CCU-Historian wurde für das Beispiel im Verzeichnis `d:\ccu-historian-test` entpackt. Unter Umständen muss der Dateiname `lib\h2-1.4.200.jar` bei neueren Versionen des CCU-Historians angepasst werden.
+Ich habe eine Sitzung (unter Windows) aufgezeichnet, wie das Recovery-Werkzeug verwendet wird. Der CCU-Historian wurde für das Beispiel im Verzeichnis `d:\ccu-historian-test` entpackt. Unter Umständen muss der Dateiname `lib\h2-1.4.199.jar` bei neueren Versionen des CCU-Historians angepasst werden.
 
 ```
 d:\ccu-historian-test>dir
@@ -182,7 +182,7 @@ d:\ccu-historian-test>dir data
                1 Datei(en),      3.497.984 Bytes
                2 Verzeichnis(se), 61.309.284.352 Bytes frei
 
-d:\ccu-historian-test>java -cp lib\h2-1.4.200.jar org.h2.tools.Recover -dir data -db history
+d:\ccu-historian-test>java -cp lib\h2-1.4.199.jar org.h2.tools.Recover -dir data -db history
 
 d:\ccu-historian-test>dir data
  Verzeichnis von d:\ccu-historian-test\data
