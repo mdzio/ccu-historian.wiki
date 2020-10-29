@@ -432,9 +432,9 @@ Falls die Trend-Grafiken nicht angezeigt werden, so muss das Java 8-Paket manuel
 
 ### Paket für CCU3 und RaspberryMatic
 
-Das Paket besitzt einen Dateinamen in der Form
-`ccu-historian-addon-X.Y.Z.tar.gz`. Es wird über die CCU Web-UI
-installiert.
+Das Paket besitzt einen Dateinamen in der Form `ccu-historian-addon-X.Y.Z.tar.gz`. Es wird über die CCU Web-UI installiert.
+
+Hinweis: Bei großen Datenbanken (z.B. 500 MB) dauert das Herunterfahren des CCU-Historians einige Zeit (z.B. 1-2 Minuten) auf langsamen USB-Sticks. Dadurch dauert ein Neustart der Zentrale ebenfalls länger.
 
 **Für den Betrieb muss ein USB-Stick an der Zentrale angeschlossen sein.**
 
