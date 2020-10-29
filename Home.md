@@ -861,8 +861,8 @@ Gerät vom Typ CCU1/2/3 beschrieben.
 | devices.device1.prefix          | ''           | Falls mehrere Geräte vom gleichen Typ verwendet werden (auch CCU1 mit CCU2), müssen die Geräte durch ein Prefix unterschieden werden. Dieses Prefix wird z.B. in den Tabellennamen eingefügt. Es sind keine Sonderzeichen erlaubt. |
 | devices.device1.watchdogProgram | ''           | Name eines vorhandenen Programms in der CCU-Zentrale, das zyklisch vom CCU-Historian ausgeführt werden soll. Dadurch kann die CCU-Zentrale beispielsweise feststellen, ob der CCU-Historian aktiv ist.                             |
 | devices.device1.watchdogCycle   | 300000       | Zykluszeit für den Watchdog-Prozess \[Millisekunden\]                                                                                                                                                                              |
-| device.device1.username | '' | Benutzername für den authentifizierten Zugriff auf die _XML-RPC API_ und die _Homematic-Script API_ |
-| device.device1.password | '' | Passwort für den obigen Benutzer |
+| devices.device1.username | '' | Benutzername für den authentifizierten Zugriff auf die _XML-RPC API_ und die _Homematic-Script API_ |
+| devices.device1.password | '' | Passwort für den obigen Benutzer |
 
 Für eine CCU2/3 sind die Plug-Ins `CUXD` und `HMWLGW` zulässig, für eine
 CCU1 nur das Plug-In `CUXD`.
