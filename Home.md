@@ -436,6 +436,8 @@ Das Paket besitzt einen Dateinamen in der Form `ccu-historian-addon-X.Y.Z.tar.gz
 
 Hinweis: Bei großen Datenbanken (z.B. 500 MB) dauert das Herunterfahren des CCU-Historians einige Zeit (z.B. 1-2 Minuten) auf langsamen USB-Sticks. Dadurch dauert ein Neustart der Zentrale ebenfalls länger.
 
+Weitere Informationen zur Installation als Add-On sind bei den [Tipps & Tricks](CCU3-AddOn) zu finden.
+
 **Für den Betrieb muss ein USB-Stick an der Zentrale angeschlossen sein.**
 
 Falls der USB-Stick mit dem Dateisystem FAT32 formatiert ist, ist die Datenbankgröße auf 4 GB beschränkt. Gerade die CCU-Software [RaspberryMatic](https://raspberrymatic.de) unterstützt noch weitere Dateisysteme, die besser verwendet werden sollten: 

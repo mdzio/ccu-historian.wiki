@@ -10,6 +10,7 @@
   * [Wiederherstellung einer defekten Datenbank](#wiederherstellung-einer-defekten-datenbank)
   * [Import von CUxD-Devlog-Dateien](#import-von-cuxd-devlog-dateien)
   * [Installation auf einem QNAP-NAS](#installation-auf-einem-qnap-nas)
+* [Installation als Add-On auf einer CCU3 oder RaspberryMatic](CCU3-AddOn)
 * [Trend-Grafiken in der Android App MQTT-Dash](MQTT-Dash)
 * [Skripte](skripte)
 
