@@ -445,6 +445,8 @@ Falls der USB-Stick mit dem Dateisystem FAT32 formatiert ist, ist die Datenbankg
 2. EXT4 oder EXT3
 3. NTFS
 
+Da preiswerte USB-Sticks unter der hohen Last, wenn alle Datenpunkte aufgezeichnet werden, nach einigen Monaten ausfallen, sollten explizit nur gewünschte Datenpunkte aufgezeichnet werden. Eine hilfreiche Konfigurationoption ist dabei `historian.defaultDisabled=true`, die alle neuen Datenpunkte erst einmal auf inakiv setzt. Gewünschte Datenpunkte müssen dann manuell in der _Datenpunktkonfiguration_ aktiv gesetzt werden.
+
 ## Systemvoraussetzungen
 
 Der Rechner auf dem der CCU-Historian installiert werden soll, muss
