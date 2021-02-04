@@ -2659,7 +2659,9 @@ Zurzeit unterstützte Aggregate:
 | Kürzel  | Bedeutung           |
 |---------|---------------------|
 | min     | Minimum             |
+| mints   | Zeitstempel des Minimums (Format: JJJJ-MM-TT HH:MM:SS) |
 | max     | Maximum             |
+| maxts   | Zeitstempel des Maximums  (Format: JJJJ-MM-TT HH:MM:SS) |
 | avg     | Durchschnittswert   |
 | diff    | Differenz zwischen letzten und ersten Wert   |
 | counter | Summe der positiven Differenzen (ignoriert also Zählwerksrücksetzungen)   |
