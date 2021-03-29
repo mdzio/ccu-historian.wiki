@@ -862,7 +862,7 @@ Gerät vom Typ CCU1/2/3 beschrieben.
 | devices.device1.reinitTimeout   | 300000       | Falls längere Zeit keine Nachrichten von der CCU empfangen worden sind, wird die BIN-RPC API neu initialisiert. Die Zeit wird in Millisekunden angegeben.                                                                          |
 | devices.device1.writeAccess     | false        | Schreibzugriff auf der CCU erlauben. Dadurch kann z.B. der aktuelle Zustand eines Datenpunktes geändert werden.                                                                                                                    |
 | devices.device1.sysVarDataCycle | 30000        | Zykluszeit für das Lesen von Systemvariablen \[Millisekunden\]                                                                                                                                                                     |
-| devices.device1.prefix          | ''           | Falls mehrere Geräte vom gleichen Typ verwendet werden (auch CCU1 mit CCU2), müssen die Geräte durch ein Prefix unterschieden werden. Dieses Prefix wird z.B. in den Tabellennamen eingefügt. Es sind keine Sonderzeichen erlaubt. |
+| devices.device1.prefix          | ''           | Falls mehrere Geräte vom gleichen Typ verwendet werden (auch CCU1 mit CCU2), müssen die Geräte durch ein Präfix unterschieden werden. Dieses Präfix wird z.B. in den Tabellennamen eingefügt. Es sind keine Sonderzeichen erlaubt. Bei Verwendung des CUxD-Plugins muss das Präfix leer sein. Daher ist es zurzeit nicht möglich zwei CUxD-Plugins auf verschiedenen CCUs anzubinden. |
 | devices.device1.watchdogProgram | ''           | Name eines vorhandenen Programms in der CCU-Zentrale, das zyklisch vom CCU-Historian ausgeführt werden soll. Dadurch kann die CCU-Zentrale beispielsweise feststellen, ob der CCU-Historian aktiv ist.                             |
 | devices.device1.watchdogCycle   | 300000       | Zykluszeit für den Watchdog-Prozess \[Millisekunden\]                                                                                                                                                                              |
 | devices.device1.username | '' | Benutzername für den authentifizierten Zugriff auf die _XML-RPC API_ und die _Homematic-Script API_ |
@@ -919,7 +919,8 @@ Im Dokument *HomeMatic XML-RPC-Schnittstelle v1.502* (zu finden auf
 | Optionsname                          | Standardwert               | Beschreibung                                                                                                                                                                                                                       |
 | ------------------------------------ | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | devices.device1.name          | Option muss gesetzt werden | Name der Schnittstelle; Er darf keine Leerzeichen oder Sonderzeichen enthalten.                                                                                                                                                    |
-| devices.device1.port          | Option muss gesetzt werden | Falls mehrere Geräte vom gleichen Typ verwendet werden (auch CCU1 mit CCU2), müssen die Geräte durch ein Prefix unterschieden werden. Dieses Prefix wird z.B. in den Tabellennamen eingefügt. Es sind keine Sonderzeichen erlaubt. |
+| devices.device1.port          | Option muss gesetzt werden | Portnummer der Schnittstelle |
+| devices.device1.prefix        | ''                         | Falls mehrere Geräte vom gleichen Typ verwendet werden (auch CCU1 mit CCU2), müssen die Geräte durch ein Präfix unterschieden werden. Dieses Präfix wird z.B. in den Tabellennamen eingefügt. Es sind keine Sonderzeichen erlaubt. |
 | devices.device1.timeout       | 10000                      | Auf BIN-RPC-Anfragen muss das Gerät innerhalb der angegeben Zeitspanne antworten, ansonsten wird ein Fehler ausgelöst. \[Millisekunden\]                                                                                           |
 | devices.device1.reinitTimeout | 300000                     | Falls längere Zeit keine Nachrichten von dem Gerät empfangen worden sind, wird die BIN-RPC API neu initialisiert. Die Zeit wird in Millisekunden angegeben.                                                                        |
 | devices.device1.writeAccess   | false                      | Schreibzugriff auf das Gerät erlauben. Dadurch kann z.B. der aktuelle Zustand eines Datenpunktes geändert werden.                                                                                                                  |
@@ -945,13 +946,16 @@ devices.device1.plugin2.type=CUXD
 ```
 
 **Eine CCU1 mit CUxD und eine CCU2 mit HMWLGW**
+
+Bei Verwendung des CUxD-Plugins darf nur ein leeres Präfix gesetzt werden. Zurzeit ist es nicht möglich zwei CUxD-Plugins auf verschiedenen CCUs anzubinden.
+
 ```
 devices.device1.type=CCU1
 devices.device1.address='192.168.0.5'
-devices.device1.prefix='HOME_'
+devices.device1.prefix=''
 devices.device1.plugin1.type=CUXD
 devices.device2.type=CCU2
-devices.device2.address='192.168.0.6'
+devices.device2.address='192.168.1.5'
 devices.device2.prefix='WORK_'
 devices.device2.plugin1.type=HMWLGW
 ```
