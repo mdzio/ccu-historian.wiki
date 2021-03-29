@@ -326,3 +326,28 @@ Einträge: 380, Einträge pro Stunde: 15.8331600000
 Minimum: 9.8, Maximum: 29.9, Integral: 1.6324556046000009E9, Durchschnitt: 18.89416209027779
 ```
 
+## Top 100 der Datenpunkte mit den meisten Datenbankeinträgen in einem Zeitbereich
+
+```Groovy
+// Top 100 der Datenpunkte mit den meisten Datenbankeinträgen in einem Zeitbereich, V1.0
+
+// *** Konfiguration ***
+
+// Beginn des Zeitbereichs
+def begin=Date.parse('yyyy-MM-dd hh:mm', '2021-03-29 00:00')
+// Ende des Zeitbereichs
+def end=Date.parse('yyyy-MM-dd hh:mm', '2021-03-29 22:00')
+
+// *** Skript ***
+
+def dpCount =[]
+database.dataPoints.each { dp ->
+    def cnt=database.getCount(dp, begin, end)
+    dpCount << [cnt, dp.displayName]
+}
+println " ANZAHL DATENPUNKT"
+dpCount.sort { -it[0] }.take(100).each {
+    println it[0].toString().padLeft(7) + " " + it[1]
+}
+```
+
