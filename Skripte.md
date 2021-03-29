@@ -326,10 +326,14 @@ Einträge: 380, Einträge pro Stunde: 15.8331600000
 Minimum: 9.8, Maximum: 29.9, Integral: 1.6324556046000009E9, Durchschnitt: 18.89416209027779
 ```
 
-## Top 100 der Datenpunkte mit den meisten Datenbankeinträgen in einem Zeitbereich
+## Rangliste der Anzahl der Einträge in einem Zeitbereich
+
+Für alle Datenpunkte wird die Anzahl der Einträge in der Datenbank für den
+angegebenen Zeitbereich ermittelt. Die Datenpunkte werden dann beginnend mit der
+höchsten Anzahl an Einträgen aufgelistet.
 
 ```Groovy
-// Top 100 der Datenpunkte mit den meisten Datenbankeinträgen in einem Zeitbereich, V1.0
+// Rangliste der Anzahl der Einträge in einem Zeitbereich, V1.0
 
 // *** Konfiguration ***
 
