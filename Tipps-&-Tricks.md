@@ -243,3 +243,5 @@ PeterAC aus dem Homematic-Forum hat das [CSV-Import-Skript für CUxD-Devlog-Date
 ## Installation auf einem QNAP-NAS
 
 MartinMatic aus dem Homematic-Forum hat eine [Installationsanleitung für das QNAP-NAS](https://homematic-forum.de/forum/download/file.php?id=79876) erstellt.
+
+Hinweis: Der CCU-Historian sollte nicht mit dem Kommando `kill -9` (siehe Seite 12) beendet werden, da dadurch die Datenbank nicht ordentlich heruntergefahren wird. Stattdessen sollte Kommando `kill -15` verwendet werden. Es kann je nach Datenbankgröße mehrere Minuten dauern, bis der CCU-Historian heruntergefahren ist.
