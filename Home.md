@@ -774,6 +774,15 @@ Einbindung von eigenen Web-Verweisen in das Menü der Web-Applikation des CCU-Hi
 
 </td>
 </tr>
+<tr class="odd">
+<td>webServer.showLastValue</td>
+<td>false</td>
+<td>
+
+Bei `true` werden die aktuellen Werte der Datenpunkte inkl. Zeitstempel zusätzlich in der Datenpunktliste angezeigt.
+
+</td>
+</tr>
 </tbody>
 </table>
 
