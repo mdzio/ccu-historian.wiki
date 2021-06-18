@@ -426,9 +426,11 @@ gestartet werden.
 
 ### Paket für Synology NAS
 
-Das Paket besitzt einen Dateinamen in der Form `ccu-historian-X.Y.Z.spk`. Es wird über die Synology DSM Oberfläche installiert. Die DSM Version 7 wird zurzeit noch nicht unterstützt.
+Das Paket besitzt einen Dateinamen in der Form `ccu-historian-X.Y.Z.spk` für die DSM Version 6 und einen Dateinamen in der Form `ccu-historian-dsm7-x.y.z-noarch.spk` für die DSM Version 7. Es wird über die Synology DSM Oberfläche installiert. Zusätzlich muss ein Java-Paket (min. Version 8) installiert sein.
 
-Falls die Trend-Grafiken nicht angezeigt werden, so muss das Java 8-Paket manuell auf der Synology aktualisiert werden.
+Falls die Trend-Grafiken auf DSM Version 6 nicht angezeigt werden, so muss das Java-Paket manuell auf der Synology aktualisiert werden.
+
+Für die DSM Version 7 kann das Java-Paket [Unofficial Java Installer](https://github.com/rednoah/java-installer) verwendet werden. Allerdings fehlen in diesem Paket noch Dateien für Schriftarten. Nachträglich können sie mit [dieser Anleitung](https://github.com/mdzio/ccu-historian/issues/261#issuecomment-861230407) installiert werden.
 
 ### Paket für CCU3 und RaspberryMatic
 
