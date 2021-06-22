@@ -37,7 +37,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
 * [Konfiguration](#konfiguration)
   * [Liste aller Optionen](#liste-aller-optionen)
   * [Konfiguration der angeschlossenen Geräte](#konfiguration-der-angeschlossenen-geräte)
-    * [Optionen für eine CCU1/2/3](#optionen-für-eine-ccu123)
+    * [Optionen für eine CCU1/2/3 und RaspberryMatic mit Funkmodul](#optionen-für-eine-ccu123-und-raspberrymatic-mit-funkmodul)
     * [Optionen für OCCU-basierte Zentralen](#optionen-für-occu-basierte-zentralen)
     * [Optionen für eine XMLRPC- bzw. BINRPC-Schnittstelle](#optionen-für-eine-xmlrpc--bzw-binrpc-schnittstelle)
     * [Beispiele](#beispiele)
@@ -176,6 +176,17 @@ Eine Übersicht des CCU-Historians ist in der folgenden Abbildung zu finden:
 Neben der Grundfunktionalität eines Langzeitarchivs, wie sie bereits in 
 der Einleitung beschrieben worden ist,  bietet der CCU-Historian 
 zusätzliche Möglichkeiten, die im Folgenden beschrieben werden.
+
+## Visualisierung der Zeitreihen als Trend-Grafik
+
+Die aufgezeichneten Zeitreihen der Datenpunkte können als Trend-Grafik
+visualisiert werden. Nach Auswahl der anzuzeigenden Datenpunkte und des
+Zeitbereichs in der Web-UI des CCU-Historians wird eine PNG-Grafik berechnet und
+an den Web-Browser des Anwenders zur Anzeige geschickt.
+
+Durch das zusätzliche Plug-In *H2-HighChart*, welches immer mit ausgeliefert
+wird, und im Menü unter *Extras* → *H2-HighChart* zu finden ist, können auch
+interaktiv Trend-Kurven analysiert werden.
 
 ## Vorverarbeitung aller Wertaktualisierungen
 
@@ -790,10 +801,10 @@ Bei `true` werden die aktuellen Werte der Datenpunkte inkl. Zeitstempel zusätzl
 
 ## Konfiguration der angeschlossenen Geräte
 
-Im folgenden einleitenden Beispiel wird eine CCU1 mit einem zusätzlich
+Im folgenden einleitenden Beispiel wird eine CCU3 mit einem zusätzlich
 installierten CUxD konfiguriert:
 ```
-devices.device1.type=CCU1
+devices.device1.type=CCU3
 devices.device1.address='192.168.0.5'
 devices.device1.plugin1.type=CUXD
 ```
@@ -844,6 +855,8 @@ Die verschiedenen Gerätetypen sind weiter unten näher beschrieben.</td>
 </tbody>
 </table>
 
+Hinweis: Für RaspberryMatic mit Funkmodul (RPI-RF-MOD oder HM-MOD-RPI-PCB) ist der Gerätetyp CCU3 zu setzen. Wird RaspberryMatic ohne eines dieser Funkmodule betrieben, muss der Typ CUSTOM_CCU verwendet werden (siehe auch [Optionen für OCCU-basierte Zentralen](#optionen-für-occu-basierte-zentralen)).
+
 Ein Gerät kann eventuell durch zusätzliche Hardware und/oder Software
 erweitert werden. Zum Beispiel kann eine CCU1 mit der Software *CUxD*
 und der zugehörigen Hardware *FS20*-Komponenten unterstützen, oder eine
@@ -862,10 +875,10 @@ setzen:
 | ------------------------------------------ | -------------------------- | ----------------------------------------------- |
 | devices.device1.plugin1.type | Option muss gesetzt werden | Zulässige Plug-In-Typen sind z.B.: CUXD, HMWLGW |
 
-### Optionen für eine CCU1/2/3
+### Optionen für eine CCU1/2/3 und RaspberryMatic mit Funkmodul
 
 In diesem Abschnitt sind die zusätzlichen Konfigurationsoptionen für ein
-Gerät vom Typ CCU1/2/3 beschrieben.
+Gerät vom Typ CCU1/2/3 und RaspberryMatic mit Funkmodul (RPI-RF-MOD oder HM-MOD-RPI-PCB) beschrieben.
 
 | Optionsname                            | Standardwert | Beschreibung                                                                                                                                                                                                                       |
 | -------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -889,8 +902,8 @@ Der authentifizierte Zugriff auf die CCU-Schnittstellen kann in der _Systemsteue
 
 OCCU-basierte Zentralen, die nicht exakt in ihren Schnittstellen einer
 CCU1, CCU2 oder CCU3 entsprechen, müssen als `CUSTOM_CCU` konfiguriert werden.
-Dazu zählt beispielweise *RaspberryMatic*, wenn es ohne
-Funkmodul-Aufsatz betrieben wird. Dann ist der Schnittstellenprozess für
+Dazu zählt beispielweise *RaspberryMatic*, wenn es ohne eines dieser 
+Funkmodule RPI-RF-MOD oder HM-MOD-RPI-PCB betrieben wird. Dann ist der Schnittstellenprozess für
 HM-IP nicht verfügbar.
 
 Bei Verwendung des Gerätetyps `CUSTOM_CCU` müssen alle CCU-Schnittstellen
@@ -1151,6 +1164,32 @@ Insbesondere muss der Port 8082 für die Web-Oberfläche des CCU-Historians frei
 
 # Start
 
+## Allgemeines 
+
+Nach der Installation und Konfiguration kann der CCU-Historian gestartet werden. Als erstes wird die Konfigurationsdatei eingelesen. Danach werden der eingebettete Web-Server und die Datenbank gestartet. 
+
+Wenn keine Datebank vorgefunden wird, wird automatisch eine neue Datenbank angelegt. Der Name der Datenbank wird durch die Konfigurationsoption `database.name` gesetzt,
+das Verzeichnis für die Datenbankdateien durch `database.dir` angegeben.
+Das beim Erstellen verwendete Passwort (Konfigurationsoption
+`database.password`) darf für den späteren Zugriff nicht verändert
+werden.
+
+Je nach Konfiguration werden auch Log-Dateien erstellt, die bei
+Verwendung der Standardwerte für die Optionen `logSystem.fileName`,
+`logSystem.fileLimit` und `logSystem.fileCount` im Verzeichnis der Datei
+`ccu-historian.jar` liegen und folgende Namen erhalten:
+`ccu-historian-0.log`, `ccu-historian-1.log`, usw.
+
+Bei einem Fehler wird der Start abgebrochen. Weitere Informationen sind dann auf der Konsole oder in der Log-Datei zu finden.
+
+Als nächstes werden die Verbindungen zu den CCU-Schnittstellen aufgebaut. Systemvariablen werden sofort erkundet und in der Datenbank historisiert. Gerätedatenpunkte werden **erst nach einer ersten Wertänderung oder Aktualisierung in der Datenbank** angelegt und historisiert. Dies kann bis zu einem Tag dauern, je nachdem wie oft sich ein Gerät bei der CCU meldet.
+
+## CCU-AddOn Distribution
+
+Bei einer Installation als AddOn auf der CCU wird der CCU-Historian zusammen mit der CCU gestartet. Unter *Einstellungen* → *Systemsteuerung* → *Zusatzsoftware* kann die Web-UI (Schaltfläche *Einstellen*) des CCU-Historians aufgerufen werden, oder dieser auch neu gestartet werden.
+
+## Allgemeine Distribution
+
 Der Start des CCU-Historians erfolgt unter MS Windows durch Ausführen
 der Datei `ccu-historian.jar` (z.B. mit einem Doppelklick). Unter
 anderen Betriebssystemen muss folgender Befehl auf der Konsole
@@ -1164,24 +1203,16 @@ Standardkonfiguration folgenden Inhalt zeigt:
 
 ![](./media/image9.png)
 
-Beim ersten Start wird automatisch eine Datenbank angelegt. Der Name der
-Datenbank wird durch die Konfigurationsoption `database.name` gesetzt,
-das Verzeichnis für die Datenbankdateien durch `database.dir` angegeben.
-Das beim Erstellen verwendete Passwort (Konfigurationsoption
-`database.password`) darf für den späteren Zugriff nicht verändert
-werden.
-
-Je nach Konfiguration werden auch Log-Dateien erstellt, die bei
-Verwendung der Standardwerte für die Optionen `logSystem.fileName`,
-`logSystem.fileLimit` und `logSystem.fileCount` im Verzeichnis der Datei
-`ccu-historian.jar` liegen und folgende Namen erhalten:
-`ccu-historian-0.log`, `ccu-historian-1.log`, usw.
-
 Für den Betrieb des CCU-Historians muss das Konsolenfenster geöffnet
 bleiben. Um den CCU-Historian zu beenden, das Konsolenfenster
 aktivieren, und dann die Tastenkombination Strg-C betätigen. Nur mit
 dieser Vorgehensweise meldet sich der CCU-Historian auch ordnungsgemäß
-bei der CCU ab.
+bei der CCU ab und schließt ordentlich die Datenbank.
+
+Unter Linux sollte der CCU-Historian mit einem TERM-Signal beendet werden.
+Beispiel für die Prozess-ID 1234: `kill -15 1234` Erst wenn der CCU-Historian
+nach mehreren Minuten immer noch läuft, sollte der Prozess mit `kill -9 1234`
+beendet werden.
 
 Für den automatischen Start des CCU-Historians beim Rechnerstart kann
 unter *MS Windows* die *Aufgabenplanung* vom Betriebssystem verwendet
