@@ -24,7 +24,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
   * [Zwischenspeicherung von Wertänderungen im Arbeitsspeicher](#zwischenspeicherung-von-wertänderungen-im-arbeitsspeicher)
   * [Meldungsanalyse](#meldungsanalyse)
   * [Web-Server](#web-server)
-  * [Überwachung](#überwachung)
+  * [Überwachung](#Überwachung)
   * [Zustände von archivierten Messwerten](#zustände-von-archivierten-messwerten)
 * [Installation](#installation)
   * [Installationspakete](#installationspakete)
@@ -345,6 +345,15 @@ In der Konfigurationsdatei muss für jede Zentrale, die den CCU-Historian
 
 ```
 devices.device1.watchdogProgram='Überwachung Historian'
+```
+
+Die vorgegebene Zykluszeit von 5 Minuten kann bei Bedarf abgeändert werden. Die
+Zykluszeit wird in Millisekunden angegeben (s.a. 
+[Optionen für eine CCU1/2/3 und RaspberryMatic mit Funkmodul](#optionen-für-eine-ccu123-und-raspberrymatic-mit-funkmodul)).
+Beispiel für 10 Minuten:
+
+```
+devices.device1.watchdogCycle=600000
 ```
 
 ## Zustände von archivierten Messwerten
