@@ -84,6 +84,21 @@ Stopping CCU-Historian... OK
 Starting CCU-Historian... OK
 ```
 
+Defekte Datenbank reparieren:
+```
+# cd /usr/local/addons/ccu-historian/ccu-historian
+# /usr/local/etc/config/rc.d/ccu-historian stop
+Stopping CCU-Historian... OK
+# /opt/java/bin/java -cp lib/h2-1.4.199.jar org.h2.tools.Recover -dir /media/usb0/ccu-historian -db history
+# ls /media/usb0/ccu-historian
+history.h2.sql   history.mv.db    history.mv.txt
+# rm /media/usb0/ccu-historian/history.mv.txt
+# mv /media/usb0/ccu-historian/history.mv.db /media/usb0/ccu-historian/history.mv.db.old
+# /opt/java/bin/java -jar ccu-historian.jar -runscript /media/usb0/ccu-historian/history.h2.sql  -config ../ccu-historian.config
+...
+# /usr/local/etc/config/rc.d/ccu-historian start
+Starting CCU-Historian... OK
+```
 
 ## Datenbankzugriff über die Web-Konsole
 
