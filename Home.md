@@ -450,7 +450,7 @@ Das Paket besitzt einen Dateinamen in der Form `ccu-historian-X.Y.Z.spk` für di
 
 Falls die Trend-Grafiken auf DSM Version 6 nicht angezeigt werden, so muss das Java-Paket manuell auf der Synology aktualisiert werden.
 
-Für die DSM Version 7 kann das Java-Paket [Unofficial Java Installer](https://github.com/rednoah/java-installer) verwendet werden. Allerdings fehlen in diesem Paket noch Dateien für Schriftarten. Nachträglich können sie mit [dieser Anleitung](https://github.com/mdzio/ccu-historian/issues/261#issuecomment-861230407) installiert werden.
+Für die DSM Version 7 kann das Java-Paket [Unofficial Java Installer](https://github.com/rednoah/java-installer) verwendet werden. Allerdings fehlen in diesem Paket noch Dateien für Schriftarten. Nachträglich können sie mit [dieser Anleitung](https://github.com/mdzio/ccu-historian/issues/261#issuecomment-861230407) installiert werden. Als Quellpaket für die Schriftarten sollte auf der Seite [Java-Downloads für alle Betriebssysteme](https://java.com/de/download/manual.jsp) im Abschnitt "Linux" das Paket "Linux" ausgewählt werden.
 
 ### Paket für CCU3 und RaspberryMatic
 
