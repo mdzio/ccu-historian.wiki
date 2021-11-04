@@ -901,8 +901,10 @@ Gerät vom Typ CCU1/2/3 und RaspberryMatic mit Funkmodul (RPI-RF-MOD oder HM-MOD
 | devices.device1.username | '' | Benutzername für den authentifizierten Zugriff auf die _XML-RPC API_ und die _Homematic-Script API_ |
 | devices.device1.password | '' | Passwort für den obigen Benutzer |
 
-Für eine CCU2/3 sind die Plug-Ins `CUXD` und `HMWLGW` zulässig, für eine
-CCU1 nur das Plug-In `CUXD`.
+Für eine CCU2/3 sind die Plug-Ins `CUXD` und `HMWLGW` zulässig, für eine CCU1
+nur das Plug-In `CUXD`. Falls die virtuellen Geräte des Add-Ons
+[CCU-Jack](https://github.com/mdzio/ccu-jack) aufgezeichnet werden sollen, kann
+das Plug-In `JACK` konfiguriert werden.
 
 Der authentifizierte Zugriff auf die CCU-Schnittstellen kann in der _Systemsteuerung_ der CCU → _Sicherheit_ aktiviert werden:
 ![Authentifizierung](media/authentication.png)
@@ -918,7 +920,7 @@ HM-IP nicht verfügbar.
 Bei Verwendung des Gerätetyps `CUSTOM_CCU` müssen alle CCU-Schnittstellen
 als Plug-In konfiguriert werden. Folgende Plug-Ins stehen zur Verfügung:
 `BIDCOS_WIRED` (i.d.R. nur CCU1), `BIDCOS_RF`, `SYSTEM` (i.d.R. nur CCU1),
-`HMIP_RF`.
+`HMIP_RF`, `JACK` (für den [CCU-Jack](https://github.com/mdzio/ccu-jack)).
 
 Beispiel:  
 *RaspberryMatic* ohne Funkmodul-Aufsatz aber mit Funk-LAN Gateway
