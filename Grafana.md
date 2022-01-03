@@ -16,6 +16,7 @@ Falls Grafana auf einem anderen Rechner im Netzwerk gestartet wird, also nicht a
 Unter _Configuration → Data Sources_ ist eine neue _Data Source_ für den CCU-Historian anzulegen. Da der CCU-Historian eine PostgreSQL-Datenbank emuliert, ist als _Type_ die Einstellung _PostgreSQL_ zu setzen.
 
 Die weiteren Einstellungen sind folgendermaßen zu setzen:
+
 ![Data Source Einstellungen](media/grafana-datasource.png)
 
 Anmerkungen:
