@@ -13,8 +13,7 @@
 * [Installation als Add-On auf einer CCU3 oder RaspberryMatic](CCU3-AddOn)
 * [Trend-Grafiken in der Android App MQTT-Dash](MQTT-Dash)
 * [Skripte](skripte)
-
-Weitere [Tipps & Tricks sind auf der Web-Seite zum CCU-Historian](https://ccu-historian.de/index.php?n=CCU-Historian.TippsAmpTricks) zu finden. Diese werden sukzessive hier eingepflegt.
+* [Grafana-Anbindung](Grafana)
 
 # Allgemeine Tipps & Tricks
 
