@@ -221,6 +221,8 @@ database.dataPoints.each { dp ->
 
 ## Alle Historien leeren
 
+_Achtung: Durch dieses Skript werden Daten gelöscht!_
+
 ```Groovy
 /*
 Alle Historien leeren V1.0.0
@@ -231,6 +233,46 @@ println "Historien werden geleert:"
 def totalCnt=0
 database.dataPoints.each { dp ->
     def cnt=database.deleteTimeSeries(dp, null, null)
+    totalCnt+=cnt
+    println "$dp.displayName: $cnt Einträge"
+}
+println "Gesamtanzahl der gelöschten Einträge: $totalCnt"
+```
+
+Damit auch die Datenbankdatei verkleinert wird, muss die Datenbank kompaktiert werden. Dies erfolgt mit der Kommandozeilenoption `-compact` ([s.a. Handbuch Abschnitt Startparameter](./#startparameter)).
+
+## Alte Zeitreihendaten löschen
+
+_Achtung: Durch dieses Skript werden Daten gelöscht!_
+
+```Groovy
+/*
+Alte Zeitreihendaten löschen V1.0.0
+Wichtig: Vor Anwendung des Skripts ein Backup der Datenbank erstellen!
+*/
+
+// *** Konfiguration ***
+
+// Anzahl der Tage, die in der Datenbank verbleiben sollen.
+def daysToKeep = 365
+
+// Testlauf durchführen? Bei einem Testlauf wird die Datenbank nicht verändert.
+// (Ja: true, Nein: false)
+def testRun = true
+
+// *** Skript ***
+
+println "Alte Zeitreihendaten werden gelöscht:"
+def deleteDate=new Date()-daysToKeep
+println "Löschdatum: ${deleteDate.format("dd.MM.YYYY")}"
+def totalCnt=0
+database.dataPoints.each { dp ->
+    def cnt
+    if (testRun) {
+        cnt=database.getCount(dp, null, deleteDate)
+    } else {
+        cnt=database.deleteTimeSeries(dp, null, deleteDate)
+    }
     totalCnt+=cnt
     println "$dp.displayName: $cnt Einträge"
 }
