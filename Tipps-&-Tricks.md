@@ -69,6 +69,7 @@ Im zweiten Fall hilft die Kommandozeilenoption `-config` nicht. Das Arbeitsverze
 logSystem.fileName='./ccu-historian-%g.log'
 database.dir='./data'
 webServer.dir='./webapp'
+base.scriptDir='.'
 ```
 
 Entweder muss ein absoluter Pfad in diesen Optionen verwendet werden. Wenn z.B. der CCU-Historian im Verzeichnis `/a/b/c` installiert wurde, müssen die Optionen wie folgt gesetzt werden:
@@ -76,6 +77,7 @@ Entweder muss ein absoluter Pfad in diesen Optionen verwendet werden. Wenn z.B. 
 logSystem.fileName='/a/b/c/ccu-historian-%g.log'
 database.dir='/a/b/c/data'
 webServer.dir='/a/b/c/webapp'
+base.scriptDir='/a/b/c'
 ```
 
 Oder es muss das Arbeitsverzeichnis vorher korrekt eingestellt werden. Dies geschieht mit einem `cd` (change directory) Befehl vor dem eigentlichen Start des CCU-Historians:
