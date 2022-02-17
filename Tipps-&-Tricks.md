@@ -11,7 +11,7 @@
   * [Import von CUxD-Devlog-Dateien](#import-von-cuxd-devlog-dateien)
   * [Installation auf einem QNAP-NAS](#installation-auf-einem-qnap-nas)
 * [Installation als Add-On auf einer CCU3 oder RaspberryMatic](CCU3-AddOn)
-  * [CCU-Dateitransfer und Konsolenzugriff](https://github.com/mdzio/ccu-jack/wiki/CCU-Dateitransfer-und-Konsolenzugriff) 
+  * [CCU-Dateitransfer und Konsolenzugriff (siehe CCU-Jack)](https://github.com/mdzio/ccu-jack/wiki/CCU-Dateitransfer-und-Konsolenzugriff) 
 * [Trend-Grafiken in der Android App MQTT-Dash](MQTT-Dash)
 * [Skripte](skripte)
 * [Grafana-Anbindung](Grafana)
