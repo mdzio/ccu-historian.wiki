@@ -10,6 +10,7 @@
   * [Wiederherstellung einer defekten Datenbank](#wiederherstellung-einer-defekten-datenbank)
   * [Import von CUxD-Devlog-Dateien](#import-von-cuxd-devlog-dateien)
   * [Installation auf einem QNAP-NAS](#installation-auf-einem-qnap-nas)
+  * [systemd Unit-Datei](#systemd-unit-datei)
 * [Installation als Add-On auf einer CCU3 oder RaspberryMatic](CCU3-AddOn)
   * [CCU-Dateitransfer und Konsolenzugriff (siehe CCU-Jack)](https://github.com/mdzio/ccu-jack/wiki/CCU-Dateitransfer-und-Konsolenzugriff) 
 * [Trend-Grafiken in der Android App MQTT-Dash](MQTT-Dash)
@@ -247,3 +248,24 @@ PeterAC aus dem Homematic-Forum hat das [CSV-Import-Skript für CUxD-Devlog-Date
 MartinMatic aus dem Homematic-Forum hat eine [Installationsanleitung für das QNAP-NAS](https://homematic-forum.de/forum/download/file.php?id=79876) erstellt.
 
 Hinweis: Der CCU-Historian sollte nicht mit dem Kommando `kill -9` (siehe Seite 12) beendet werden, da dadurch die Datenbank nicht ordentlich heruntergefahren wird. Stattdessen sollte Kommando `kill -15` verwendet werden. Es kann je nach Datenbankgröße mehrere Minuten dauern, bis der CCU-Historian heruntergefahren ist.
+
+## systemd Unit-Datei
+
+Für die folgende Unit-Datei müssen ein Benutzer _historian_, eine Gruppe _historian_ und das Home-Verzeichnis _/home/historian_ mit der Historian-Installation vorhanden sein:
+
+```
+[Unit]
+Description=CCU-Historian
+Requires=network.target
+After=network.target
+
+[Service]
+User=historian
+Group=historian
+ExecStart=/usr/bin/java -jar ccu-historian.jar
+WorkingDirectory=/home/historian
+Type=simple
+
+[Install]
+WantedBy=multi-user.target 
+```
