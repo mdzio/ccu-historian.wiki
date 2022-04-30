@@ -16,6 +16,7 @@
 * [Trend-Grafiken in der Android App MQTT-Dash](MQTT-Dash)
 * [Skripte](skripte)
 * [Grafana-Anbindung](Grafana)
+* [Migration der Datenbank von V2.9 nach V3](Migration-V3)
 
 # Allgemeine Tipps & Tricks
 
