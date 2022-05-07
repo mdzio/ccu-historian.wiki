@@ -1632,6 +1632,8 @@ des CCU-Historians ändern oder nicht mehr vorhanden sein.
 
 ## Beispiele für SQL-Anfragen
 
+Hinweis: Der Spaltenname `VALUE` ist seit einer Umstellung der internen Datenbank ein reserviertes Schlüsselwort. Damit der Spaltenname in SQL-Ausdrücken verwendet werden kann, muss er nun in doppelte Hochkommas gesetzt werden: `"VALUE"`
+
 Alle am 22.1.2011 gesendeten Helligkeitswerte des Bewegungsmelders mit
 der Seriennummer GEQ0126000 sortiert nach dem Zeitstempel abfragen:
 
@@ -1642,13 +1644,13 @@ SELECT * FROM V_GEQ0126000_1_BRIGHTNESS WHERE TS>='2011-01-22' AND TS<'2011-01-2
 Die minimale und maximale Helligkeit an diesem Tag abfragen:
 
 ```
-SELECT MIN(VALUE), MAX(VALUE) FROM V_GEQ0126000_1_BRIGHTNESS WHERE TS>='2011-01-22' AND TS<'2011-01-23'
+SELECT MIN("VALUE"), MAX("VALUE") FROM V_GEQ0126000_1_BRIGHTNESS WHERE TS>='2011-01-22' AND TS<'2011-01-23'
 ```
 
 Anzahl der Kommunikationsstörungen an diesem Tag mit diesem Gerät:
 
 ```
-SELECT COUNT(*) FROM V_GEQ0126000_0_UNREACH WHERE VALUE<>0.0 AND TS>='2011-01-22' AND TS<'2011-01-23'
+SELECT COUNT(*) FROM V_GEQ0126000_0_UNREACH WHERE "VALUE"<>0.0 AND TS>='2011-01-22' AND TS<'2011-01-23'
 ```
 
 Die zuletzt vom Gerät übermittelte (also aktuelle) Helligkeit:
@@ -1656,6 +1658,31 @@ Die zuletzt vom Gerät übermittelte (also aktuelle) Helligkeit:
 ```
 SELECT * FROM V_GEQ0126000_1_BRIGHTNESS WHERE TS=(SELECT MAX(TS) FROM V_GEQ0126000_1_BRIGHTNESS)
 ```
+
+Nur alle Werte größer als 60 für einen Zeitbereich zurückgeben:
+
+```
+SELECT * FROM D_SYSVAR_19147_VALUE WHERE "VALUE" > 60.0 AND TS >= '2022-02-08 00:00:00' AND TS <= '2022-05-06 00:00:00'
+```
+
+Den Durschnittswert, die minimale und die maximale Temperatur für einen Zeitbereich berechnen:
+
+```
+SELECT AVG("VALUE") AS TEMPERATUR_AVG, MIN("VALUE") AS TEMPERATUR_MIN, MAX("VALUE") AS TEMPERATUR_MAX FROM D_HMIP_RF_XXXXXXXXXXXX_1_ACTUAL_TEMPERATURE WHERE TS >= '2022-04-01 00:00:00' AND TS <= '2022-04-30 23:59:59'
+```
+
+Einen Eintrag mit dem Wert 3,0 und dem Zeitstempel `2022-03-01 00:00:00` in eine Zeitreihe einfügen:
+
+```
+INSERT INTO D_SYSVAR_41178_VALUE (TS, "VALUE", STATE) VALUES ('2022-03-01 00:00:00', 3.0, 2);
+```
+
+Bestimmte Einträge einer Zeitreihe auf einen bestimmten Wert setzen:
+
+```
+UPDATE D_SYSVAR_63193_VALUE SET "VALUE"=-24354 WHERE TS >= '2021-01-01 00:00:00' AND TS <= '2021-01-01 01:00:00'
+```
+
 
 Den Helligkeitsverlauf vom 22.1.2011 als CSV-Datei exportieren. Die
 Datei wird im Verzeichnis von der Datei `ccu-historian.jar` erstellt.
