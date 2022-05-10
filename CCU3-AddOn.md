@@ -84,12 +84,12 @@ Stopping CCU-Historian... OK
 Starting CCU-Historian... OK
 ```
 
-Defekte Datenbank reparieren:
+Defekte Datenbank reparieren. Unter Umständen muss der Dateiname `lib\h2-2.1.212.jar` bei neueren Versionen des CCU-Historians angepasst werden:
 ```
 # cd /usr/local/addons/ccu-historian/ccu-historian
 # /usr/local/etc/config/rc.d/ccu-historian stop
 Stopping CCU-Historian... OK
-# /opt/java/bin/java -cp lib/h2-1.4.199.jar org.h2.tools.Recover -dir /media/usb0/ccu-historian -db history
+# /opt/java/bin/java -cp lib/h2-2.1.212.jar org.h2.tools.Recover -dir /media/usb0/ccu-historian -db history
 # ls /media/usb0/ccu-historian
 history.h2.sql   history.mv.db    history.mv.txt
 # rm /media/usb0/ccu-historian/history.mv.txt
