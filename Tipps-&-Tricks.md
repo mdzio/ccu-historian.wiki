@@ -11,6 +11,8 @@
   * [Import von CUxD-Devlog-Dateien](#import-von-cuxd-devlog-dateien)
   * [Installation auf einem QNAP-NAS](#installation-auf-einem-qnap-nas)
   * [systemd Unit-Datei](#systemd-unit-datei)
+  * [Zeitzone anpassen](#zeitzone-anpassen)
+  * [Zahlenformat anpassen](#zahlenformat-anpassen)
 * [Installation als Add-On auf einer CCU3 oder RaspberryMatic](CCU3-AddOn)
   * [CCU-Dateitransfer und Konsolenzugriff (siehe CCU-Jack)](https://github.com/mdzio/ccu-jack/wiki/CCU-Dateitransfer-und-Konsolenzugriff) 
 * [Trend-Grafiken in der Android App MQTT-Dash](MQTT-Dash)
@@ -270,3 +272,21 @@ Type=simple
 [Install]
 WantedBy=multi-user.target 
 ```
+
+## Zeitzone anpassen
+
+Der CCU-Historian übernimmt normalerweise die Zeitzoneneinstellung vom Betriebssystem. Diese kann über Startparameter geändert werden, z.B. für Berlin:
+
+```
+java -Duser.timezone=Europe/Berlin <restliche Parameter>
+```
+
+## Zahlenformat anpassen
+
+Für die Darstellung und Eingabe von Zahlen übernimmt der CCU-Historian normalerweise die Ländereinstellung vom Betriebssystem. Diese kann über Startparameter geändert werden, z.B. für Deutschland:
+
+```
+java -Duser.language=de -Duser.country=DE <restliche Parameter>
+```
+
+
