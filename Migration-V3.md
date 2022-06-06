@@ -8,7 +8,7 @@
 
 Hier kann die Migration der Datenbank einfach über die Web-Oberfläche des CCU-Historians erfolgen. 
 
-Hinweis: Allerdings ändern sich beim Import die Datenpunkt-IDs. Sofern Abfrage-URLs für Trend-Grafiken (oder für H2-HighChart) verwendet werden, müssen diese angepasst werden. Es werden auch nicht alle H2-HighChart-Einstellungen übernommen.
+**Hinweis: Allerdings ändern sich beim Import die Datenpunkt-IDs. Sofern Abfrage-URLs für Trend-Grafiken (oder für H2-HighChart) verwendet werden, müssen diese angepasst werden. Es werden auch nicht alle H2-HighChart-Einstellungen übernommen.**
 
 1. Über die Web-Oberfläche _Werkzeuge_ → _Datenbankexport/-import_  die aktuelle Datenbank exportieren.
 2. Danach die neue Version installieren.
