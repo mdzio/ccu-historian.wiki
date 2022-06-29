@@ -219,6 +219,50 @@ database.dataPoints.each { dp ->
 }
 ```
 
+## Versteckte Datenpunkte deaktivieren
+
+```Groovy
+/*
+Versteckte Datenpunkte deaktivieren V1.0.0
+Wichtig: Vor Anwendung des Skripts ein Backup der Datenbank erstellen!
+*/
+
+// *** Konfiguration ***
+
+// Testlauf durchführen? Bei einem Testlauf wird die Datenbank nicht verändert.
+// (Ja: true, Nein: false)
+def testRun=true
+
+// Sollen bereits deaktiverte Datenpunkte wieder aktiviert werden, wenn sie nicht versteckt sind?
+// (Ja: true, Nein: false)
+def activate=false
+
+
+// *** Skript ***
+println "*** Versteckte Datenpunkte deaktivieren V1.0.0 ***"
+println "Testlauf: ${testRun?"Ja":"Nein"}"
+println "Inaktive bei Bedarf wieder aktiv schalten: ${activate?"Ja":"Nein"}"
+
+database.dataPoints.each { dp ->
+  def currentlyDisabled=dp.historyDisabled
+  if (currentlyDisabled && !activate) {
+    return
+  }
+  
+  // Deaktiviere den Datenpunkt, wenn er versteckt ist
+  def wantedDisabled=dp.historyHidden
+  
+  if (currentlyDisabled!=wantedDisabled) {
+    println "\n$dp.displayName"
+    println "  Änderung auf: ${wantedDisabled?"Inaktiv":"Aktiv"}"
+    if (!testRun) {
+      dp.historyDisabled=wantedDisabled
+      database.updateDataPoint(dp)
+    }
+  }
+}
+```
+
 ## Alle Historien leeren
 
 _Achtung: Durch dieses Skript werden Daten gelöscht!_
