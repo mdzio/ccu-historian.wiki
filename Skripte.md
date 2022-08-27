@@ -2,6 +2,12 @@
 
 Der CCU-Historian besitzt eine Skriptumgebung, die direkten Zugriff auf die Datenbank besitzt. Dadurch eröffnen sich vielfältige Anwendungen: Automatisierte Massenkonfiguration, Erstellung von Statistiken und Analysen, Manipulation von Zeitreihen, usw.. Skripte können über *Werkzeuge* → *Skriptumgebung* eingegeben und ausgeführt werden. Weitere Informationen sind im [Handbuch Abschnitt Skriptumgebung](./#skriptumgebung) zu finden. In den folgenden Abschnitten sind Beispielskripte aufgeführt. In der Regel besitzen die Skripte am Anfang einen Konfigurationsabschnitt, der vor Ausführung des Skripts sorgfältig bearbeitet werden sollte.
 
+## Automatische Ausführung von Skripten
+
+Skripte können auch [zyklisch automatisch ausgeführt](Home#automatische-ausführung-von-skripten) werden (ab V3.2.0). 
+
+Die unten aufgeführten Skripte können mit einer kleineren Anpassung in der Konfigurationsdatei `ccu-historian.config` eingefügt werden. Das Kommando `println` muss durch `log.info` ersetzen.
+
 ## Massenkonfiguration der Delta- und Swinging-Door-Kompression
 
 Mit dem folgenden Skript wird die Delta- und Swinging-Door-Kompression automatisch für alle Datenpunkt gesetzt. Gerade die Swinging-Door-Kompression sollte aber noch manuell nachjustiert werden, da bei vielen Datenpunkten eine Abweichung viel größer als 0,01 erlaubt sein sollte.

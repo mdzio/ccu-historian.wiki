@@ -43,6 +43,7 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
     * [Beispiele](#beispiele)
   * [Fehlersuche in der Konfigurationsdatei](#fehlersuche-in-der-konfigurationsdatei)
   * [Automatisierte Erstellung von Backups der Datenbank](#automatisierte-erstellung-von-backups-der-datenbank)
+  * [Automatische Ausführung von Skripten](#automatische-ausführung-von-skripten)
   * [Eigene Verweise auf Web-Seiten](#eigene-verweise-auf-web-seiten)
   * [Firewall-Einstellungen](#firewall-einstellungen)
     * [Firewall-Einstellungen bei AddOn-Installation](#firewall-einstellungen-bei-addon-installation)
@@ -390,7 +391,7 @@ folgende Bedeutung:
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1 und 0</td>
 <td>
 Die Qualität des Wertes:<br/>
@@ -399,21 +400,21 @@ Die Qualität des Wertes:<br/>
 10: Qualität UNKNOWN<br/>
 11: Qualität GOOD (Standardwert bei Werten aus der CCU.)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2</td>
 <td>PREPROCESSED<br/>
 Der Wert wurde vorverarbeitet. Es handelt sich also nicht mehr um einen Rohwert vom Sensor.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>3</td>
 <td>FIRST_ARCHIVED<br/>
 Zusätzliche Kennzeichnung des ersten archivierten Wertes nachdem der CCU-Historian gestartet worden ist.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>4 bis 23</td>
 <td>Reserviert</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>24 bis 31</td>
 <td>Frei verwendbar durch andere Applikationen</td>
 </tr>
@@ -597,119 +598,119 @@ Konsolenfenster angezeigt.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>base.scriptDir</td>
 <td>'.'</td>
 <td>Suchverzeichnis für Skripte<br/>
 Bei einigen Ereignissen im CCU-Historian können benutzerdefinierte Skripte ausgeführt werden (z.B. `trenddesigns.groovy`).</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>logSystem.consoleLevel</td>
 <td>Level.INFO</td>
 <td>Meldungsfilter für die Konsole<br/>
 Mögliche Werte:<br/>
 Level.OFF, Level.SEVERE, Level.WARNING, Level.INFO, Level.CONFIG, Level.FINE, Level.FINER, Level.FINEST, Level.ALL</td>
 </tr>
-<tr class="even">
+<tr>
 <td>logSystem.fileLevel</td>
 <td>Level.OFF</td>
 <td>Meldungsfilter für die Log-Datei<br/>
 Mögliche Werte:<br/>
 Level.OFF, Level.SEVERE, Level.WARNING, Level.INFO, Level.CONFIG, Level.FINE, Level.FINER, Level.FINEST, Level.ALL</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>logSystem.fileName</td>
 <td>'./ccu-historian-%g.log'</td>
 <td>Dateiname für die Log-Datei(en)<br/>
 %g wird durch eine aufsteigende Nummer ersetzt.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>logSystem.fileLimit</td>
 <td>1000000</td>
 <td>Dateigrößenbegrenzung für Log-Dateien in Bytes</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>logSystem.fileCount</td>
 <td>5</td>
 <td>Max. Anzahl an Log-Dateien</td>
 </tr>
-<tr class="even">
+<tr>
 <td>logSystem.binRpcLevel</td>
 <td>Level.WARNING</td>
 <td>Zusätzlicher Filter für Log-Meldungen der BINRPC-Schnittstelle</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>database.dir</td>
 <td>'./data'</td>
 <td>Verzeichnis für die Ablage der Datenbank</td>
 </tr>
-<tr class="even">
+<tr>
 <td>database.name</td>
 <td>'history'</td>
 <td>Datenbankname</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>database.user</td>
 <td>'sa'</td>
 <td>Datenbankbenutzer</td>
 </tr>
-<tr class="even">
+<tr>
 <td>database.password</td>
 <td>'ccu-historian'</td>
 <td>Datenbankpasswort</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>database.webEnable</td>
 <td>true</td>
 <td>Aktivierung der Web-Bedienschnittstelle:<br/>
 false=aus; true=ein</td>
 </tr>
-<tr class="even">
+<tr>
 <td>database.webPort</td>
 <td>8082</td>
 <td>Netzwerk-Port für die Web-Bedienschnittstelle</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>database.webAllowOthers</td>
 <td>false</td>
 <td>Zugriff über das Netzwerk auf die Web-Bedienschnittstelle erlauben:<br/>
 false=aus; true=ein</td>
 </tr>
-<tr class="even">
+<tr>
 <td>database.tcpEnable</td>
 <td>false</td>
 <td>Aktivierung der TCP-Schnittstelle:<br/>
 false=aus; true=ein</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>database.tcpPort</td>
 <td>9092</td>
 <td>Netzwerk-Port für die TCP-Schnittstelle</td>
 </tr>
-<tr class="even">
+<tr>
 <td>database.tcpAllowOthers</td>
 <td>false</td>
 <td>Zugriff über das Netzwerk auf die TCP -Schnittstelle erlauben:<br/>
 false=aus; true=ein</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>database.pgEnable</td>
 <td>false</td>
 <td>Aktivierung der PostgreSQL-Schnittstelle:<br/>
 false=aus; true=ein</td>
 </tr>
-<tr class="even">
+<tr>
 <td>database.pgPort</td>
 <td>5435</td>
 <td>Netzwerk-Port für die PostgreSQL-Schnittstelle</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>database.pgAllowOthers</td>
 <td>false</td>
 <td>Zugriff über das Netzwerk auf die PostgreSQL -Schnittstelle erlauben:<br/>
 false=aus; true=ein</td>
 </tr>
-<tr class="even">
+<tr>
 <td>database.backup</td>
 <td>''</td>
 <td>
@@ -718,52 +719,61 @@ Dateipfad mit Platzhaltern zur Ablage von Backups der Datenbank. Mit dem Standar
 
 </td>
 </tr>
-<tr class="odd">
+<tr>
+<td>database.tasks</td>
+<td>[:]</td>
+<td>
+
+Mit dieser Option können zyklisch auszuführende Aufgaben definiert werden. 
+
+</td>
+</tr>
+<tr>
 <td>historian.metaCycle</td>
 <td>3600000</td>
 <td>Zykluszeit für die Abfrage von Meta-Informationen [Millisekunden]; 0=Abfrage deaktiviert</td>
 </tr>
-<tr class="even">
+<tr>
 <td>historian.bufferCount</td>
 <td>5000</td>
 <td>Max. Anzahl an Wertänderungen, die im Arbeitsspeicher gepuffert werden sollen. Diese Option ist nur wirksam, wenn <em>historian.bufferTime</em> größer als 0 gesetzt wurde.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>historian.bufferTime</td>
 <td>0</td>
 <td>Max. Zeitspanne, in der Wertänderungen im Arbeitsspeicher gepuffert werden sollen. [Millisekunden]; 0=Pufferung ist deaktiviert</td>
 </tr>
-<tr class="even">
+<tr>
 <td>historian.defaultDisabled</td>
 <td>false</td>
 <td><em>true:</em> Neu gefundene Datenpunkte werden nicht aufgezeichnet; <em>false:</em> Sie werden aufgezeichnet.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>historian.defaultHidden</td>
 <td>false</td>
 <td><em>true:</em> Neu gefundene Datenpunkte werden versteckt; <em>false:</em> Sie sind sichtbar in der Datenpunktliste.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>webServer.port</td>
 <td>80</td>
 <td>Port für den eingebetteten Web-Server</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>webServer.dir</td>
 <td>'./webapp'</td>
 <td>Wurzelverzeichnis für die Dateien und Skripte, die über den Web-Server abrufbar sein sollen.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>webServer.logLevel</td>
 <td>Level.WARNING</td>
 <td>Zusätzlicher Meldungsfilter für Log-Meldungen des eingebetteten Web-Servers. Jede Meldung wird wie immer auch durch logSystem.consoleLevel und logSystem.fileLevel gefiltert.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>webServer.historianAddress</td>
 <td>''</td>
 <td>Unter der angegebenen Adresse ist der Web-Server von außerhalb erreichbar. Das Setzen dieser Option ist nur sinnvoll, wenn der CCU-Historian-Rechner über mehrere Netzwerkschnittstellen (z.B. auch VPN-Verbindungen) verfügt <strong>oder die automatische Erkennung nicht funktioniert</strong>. Diese Option sollte immer zusammen mit <strong>devices.historianAddress</strong> gesetzt werden. Leer: Die Adresse wird automatisch ermittelt.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>webserver.trendDesigns</td>
 <td>[:]</td>
 <td>
@@ -772,7 +782,7 @@ Definition verschiedener Trend-Darstellungsformen. Ein Satz an Einstellungen (Fa
 
 </td>
 </tr>
-<tr class="odd">
+<tr>
 <td>webServer.apiKeys</td>
 <td>[]</td>
 <td>
@@ -787,7 +797,7 @@ Beispiel mit zwei Schlüsselwörtern:
 
 </td>
 </tr>
-<tr class="even">
+<tr>
 <td>webServer.menuLinks</td>
 <td>[:]</td>
 <td>
@@ -796,7 +806,7 @@ Einbindung von eigenen Web-Verweisen in das Menü der Web-Applikation des CCU-Hi
 
 </td>
 </tr>
-<tr class="odd">
+<tr>
 <td>webServer.showLastValue</td>
 <td>false</td>
 <td>
@@ -806,7 +816,7 @@ Bei `true` werden die aktuellen Werte der Datenpunkte inkl. Zeitstempel zusätzl
 </td>
 </tr>
 </tr>
-<tr class="odd">
+<tr>
 <td>webServer.trendSvg</td>
 <td>false</td>
 <td>
@@ -859,12 +869,12 @@ Für alle Geräte sind folgende Optionen zu setzen:
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>devices.device1.address</td>
 <td>Option muss gesetzt werden</td>
 <td>Die Adresse des Gerätes. Meistens handelt es sich um die IP-Adresse der CCU.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>devices.device1.type</td>
 <td>Option muss gesetzt werden</td>
 <td>Zulässige Gerätetypen sind z.B.:<br/>
@@ -1085,6 +1095,35 @@ GZIP-komprimierte Backup-Datei erstellt. Die erstellten Dateien sind
 z.B.: `L:/Backups/2013-w52.gz`, `L:/Backups/2014-w01.gz`,
 `L:/Backups/2014-w02.gz`, usw.
 
+## Automatische Ausführung von Skripten
+
+Skripte können auch zyklisch automatisch ausgeführt werden (ab V3.2.0). Die zyklischen Skripte werden in der Konfigurationsdatei `ccu-historian.config` definiert:
+
+```
+database.tasks.<Aufgabenname>.enable=<true (Ein) oder false (Aus)>
+database.tasks.<Aufgabenname>.cron="<Cron-Ausdruck oder @start>"
+database.tasks.<Aufgabenname>.script={
+   // Skripttext
+}
+```
+
+Es können beliebig viele Skripte zu beliebigen Zeitpunkten konfiguriert werden. Der Aufgabenname muss eindeutig sein, mit einem Buchstaben beginnen und nur aus Buchstaben, Zahlen und _ bestehen. Der Cron-Ausdurck orientiert sich am [Quartz-Standard](http://www.quartz-scheduler.org/documentation/quartz-2.3.0/tutorials/crontrigger.html). Eine Aufgabe kann auch einmalig beim Start den CCU-Historians ausgeführt werden, wenn der Cron-Ausdruck `@start` ist.
+
+Beispiele für Cron-Ausdrücke:
+
+| Ausdruck | Bedeutung |
+|----------|-----------|
+| 0 0 2 * * ? | Jeden Tag um 2:00 Uhr |
+| 0 0 1/3 * * ? | Alle 3 Stunden ab 01:00 Uhr |
+| 0 10 13 15 * ? | Am 15. jeden Monats um 13:10 Uhr |
+| 0 0 0 ? * SUN | Jeden Sontag um 00:00 Uhr |
+| 0 0 12 1/5 * ? | An jedem 5. Tag um 12:00 Uhr ab dem 1. Tag jeden Monats |
+| 0 11 11 11 11 ? | Jeden 11.11. um 11:11 Ur |
+
+Skriptausgaben mit dem Kommando `log.severe`, `log.warning`, `log.info` und `log.fine` landen in der Log-Datei des CCU-Historians.
+
+Skriptbeispiele sind bei den [Tipps & Tricks](Skripte#automatische-ausführung-von-skripten) zu finden.
+
 ## Eigene Verweise auf Web-Seiten
 
 Mit der Konfigurationsoption `webServer.menuLinks` können im Kopf-Menü benutzerdefinierte Einträge hinzugefügt werden. Jeder Verweis auf eine Web-Seite des CCU-Historians oder auf eine beliebige Internet-Seite wird mit einer Unteroption `link1`, `link2`, usw. beschrieben. Folgende Optionen müssen je Verweis gesetzt werden:
@@ -1098,12 +1137,12 @@ Mit der Konfigurationsoption `webServer.menuLinks` können im Kopf-Menü benutze
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>webServer.menuLinks.link1.text</td>
 <td>Option muss gesetzt werden</td>
 <td>Anzeigetext des Verweises</td>
 </tr>
-<tr class="even">
+<tr>
 <td>webServer.menuLinks.link1.address</td>
 <td>Option muss gesetzt werden</td>
 <td>Adresse des Verweises<br />
@@ -1302,7 +1341,7 @@ options:
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>clean</td>
 <td>Datum</td>
 <td>-</td>
@@ -1312,7 +1351,7 @@ Löscht alle Zeitreiheneinträge vor dem angegebenen Datum (Datumsformat Tag.Mon
 
 </td>
 </tr>
-<tr class="even">
+<tr>
 <td>compact</td>
 <td>-</td>
 <td>-</td>
@@ -1322,7 +1361,7 @@ Kompaktiert die Datenbank. Dadurch wird ungenutzter Speicher in der Datenbank fr
 
 </td>
 </tr>
-<tr class="odd">
+<tr>
 <td>config</td>
 <td>Konfigurationsdatei</td>
 <td>ccu-historian.config</td>
@@ -1332,7 +1371,7 @@ Setzt den Pfad zur Konfigurationsdatei.
 
 </td>
 </tr>
-<tr class="even">
+<tr>
 <td>createscript</td>
 <td>Skriptdatei</td>
 <td>-</td>
@@ -1342,7 +1381,7 @@ Der Datenbankinhalt wird als SQL-Skript in der angegebenen Datei gespeichert. Da
 
 </td>
 </tr>
-<tr class="odd">
+<tr>
 <td>help</td>
 <td>-</td>
 <td>-</td>
@@ -1352,7 +1391,7 @@ Gibt eine Hilfe zu den Kommandozeilenoptionen aus.
 
 </td>
 </tr>
-<tr class="even">
+<tr>
 <td>loglevel</td>
 <td>Log-Level</td>
 <td>info</td>
@@ -1362,7 +1401,7 @@ Setzt den Meldungsfilter für Log-Meldungen auf der Konsole. Dieser Meldungsfilt
 
 </td>
 </tr>
-<tr class="odd">
+<tr>
 <td>recalc</td>
 <td>-</td>
 <td>-</td>
@@ -1372,7 +1411,7 @@ Komprimiert die Zeitreihen erneut (s.a. [Vorverarbeitung aller Wertaktualisierun
 
 </td>
 </tr>
-<tr class="even">
+<tr>
 <td>runscript</td>
 <td>Skriptdatei</td>
 <td>-</td>
@@ -1419,20 +1458,20 @@ Eine Historientabelle besitzt folgenden Aufbau:
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1</td>
 <td>TS</td>
 <td>TIMESTAMP</td>
 <td>Zeitstempel</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2</td>
 <td>VALUE</td>
 <td>DOUBLE (numerischer Datenpunkte)<br/>
 VARCHAR (Zeichenkettendatenpunkte)</td>
 <td>Wert</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>3</td>
 <td>STATE</td>
 <td>INTEGER</td>
@@ -1500,110 +1539,110 @@ Tabelle `DATA_POINTS`. Die Tabelle hat folgenden Aufbau:
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1</td>
 <td>DP_ID</td>
 <td>INT</td>
 <td>Eindeutige ID des Datenpunktes im CCU-Historian</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2</td>
 <td>TABLE_NAME</td>
 <td>VARCHAR</td>
 <td>Name der Historientabelle</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>3</td>
 <td>STATE</td>
 <td>INT</td>
 <td>Reserviert</td>
 </tr>
-<tr class="even">
+<tr>
 <td>4</td>
 <td>INTERFACE</td>
 <td>VARCHAR</td>
 <td>CCU-Schnittstelle des Gerätes (BidCos-RF, BidCos-Wired, System oder SysVar)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>5</td>
 <td>ADDRESS</td>
 <td>VARCHAR</td>
 <td>Seriennummer:Kanalnummer oder Systemvariablen-ID</td>
 </tr>
-<tr class="even">
+<tr>
 <td>6</td>
 <td>IDENTIFIER</td>
 <td>VARCHAR</td>
 <td>Datenpunktbezeichner</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>7</td>
 <td>DISPLAY_NAME</td>
 <td>VARCHAR</td>
 <td>Anzeigename des Kanals/der Systemvariable in der Logikschicht der CCU</td>
 </tr>
-<tr class="even">
+<tr>
 <td>8</td>
 <td>COMMENT</td>
 <td>VARCHAR</td>
 <td>Kommentar (wird noch nicht gesetzt)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>9</td>
 <td>PARAM_SET</td>
 <td>VARCHAR</td>
 <td>Parameter-Satz des Datenpunktes (z.B. VALUES für dynamische Werte)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>10</td>
 <td>TAB_ORDER</td>
 <td>INT</td>
 <td><p>Für die Beschreibung der Spalten 10 bis 18 wird auf die Dokumentation der <a href="https://www.eq-3.de/Downloads/eq3/download%20bereich/hm_web_ui_doku/HM_XmlRpc_API.pdf">XML-RPC-Schnittstelle</a> verwiesen (Abschnitt 3.2).</p>
 <p>Bei Systemvariablen werden die Felder 12, 13, 14, 16, 18 mit Informationen aus der Logikschicht der CCU gefüllt.</p></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>11</td>
 <td>MAXIMUM</td>
 <td>DOUBLE</td>
 <td>s.o.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>12</td>
 <td>UNIT</td>
 <td>VARCHAR</td>
 <td>s.o.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>13</td>
 <td>MINIMUM</td>
 <td>DOUBLE</td>
 <td>s.o.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>14</td>
 <td>CONTROL</td>
 <td>VARCHAR</td>
 <td>s.o.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>15</td>
 <td>OPERATIONS</td>
 <td>INT</td>
 <td>s.o.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>16</td>
 <td>FLAGS</td>
 <td>INT</td>
 <td>s.o.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>17</td>
 <td>TYPE</td>
 <td>VARCHAR</td>
 <td>s.o.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>18</td>
 <td>DEFAULT_VALUE</td>
 <td>DOUBLE</td>
@@ -2605,7 +2644,7 @@ Die einzelnen Komponenten haben folgende Bedeutung:
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td></td>
 <td>Portnummer</td>
 <td>
@@ -2614,7 +2653,7 @@ Die Portnummer muss angegeben werden, wenn die Konfigurationsoption `webServer.p
 
 </td>
 </tr>
-<tr class="even">
+<tr>
 <td>dp1, dp2, …</td>
 <td>Historian-ID oder ISE-Name</td>
 <td>
@@ -2624,17 +2663,17 @@ Die Historian-ID des Datenpunktes (s.a. [Detail-Seite zu Datenpunkten](#detail-s
 Alternativ kann auch der ISE-Name (z.B. `BidCos-RF.ABC0123456:2.STATE`) eines Datenpunktes anstatt der Historian-ID angegeben werden.
 
 </td></tr>
-<tr class="odd">
+<tr>
 <td>b</td>
 <td>Zeitbereichsanfang</td>
 <td>Anfang des zu exportierenden Zeitbereichs (optional)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>e</td>
 <td>Zeitbereichsende</td>
 <td>Ende des zu exportierenden Zeitbereichs (optional)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>k</td>
 <td>Schlüsselwort</td>
 <td>
@@ -2815,7 +2854,7 @@ Die einzelnen Komponenten haben folgende Bedeutung:
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td></td>
 <td>Portnummer</td>
 <td>
@@ -2824,7 +2863,7 @@ Die Portnummer muss angegeben werden, wenn die Konfigurationsoption `webServer.p
 
 </td>
 </tr>
-<tr class="even">
+<tr>
 <td>dp1, dp2, …</td>
 <td>Historian-ID oder ISE-Name</td>
 <td>
@@ -2835,7 +2874,7 @@ Alternativ kann auch der ISE-Name (z.B. `BidCos-RF.ABC0123456:2.STATE`) eines Da
 
 </td>
 </tr>
-<tr class="odd">
+<tr>
 <td>g1, g2, …</td>
 <td>Gruppe</td>
 <td>
@@ -2846,7 +2885,7 @@ Zu jedem Parameter `dp` kann eine Gruppe angegeben werden. Die Gruppennummern k�
 
 </td>
 </tr>
-<tr class="even">
+<tr>
 <td>gh1, gh2, …</td>
 <td>Gruppenhöhe</td>
 <td>
@@ -2857,17 +2896,17 @@ Zu jeder Gruppe kann eine Höhe angegeben werden. Die Gruppenhöhe bestimmt wiev
 
 </td>
 </tr>
-<tr class="odd">
+<tr>
 <td>b</td>
 <td>Zeitbereichsanfang</td>
 <td>Anfang des Zeitbereichs (optional)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>e</td>
 <td>Zeitbereichsende</td>
 <td>Ende des Zeitbereichs (optional)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>w</td>
 <td>Breite</td>
 <td>
@@ -2876,7 +2915,7 @@ Breite der generierten Grafik in Pixeln (optional, Standardwert: 1000)
 
 </td>
 </tr>
-<tr class="even">
+<tr>
 <td>h</td>
 <td>Höhe</td>
 <td>
@@ -2885,7 +2924,7 @@ Höhe der generierten Grafik in Pixeln (optional, Standardwert: 600)
 
 </td>
 </tr>
-<tr class="odd">
+<tr>
 <td>t</td>
 <td>Aussehen</td>
 <td>
@@ -2894,7 +2933,7 @@ Bezeichner zur Auswahl des Satzes an Einstellungen für das Aussehen der generie
 
 </td>
 </tr>
-<tr class="even">
+<tr>
 <td>k</td>
 <td>Schlüsselwort</td>
 <td>
