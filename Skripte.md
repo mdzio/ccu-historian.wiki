@@ -447,3 +447,13 @@ dpCount.sort { -it[0] }.take(100).each {
 }
 ```
 
+## Backup der Datenbank anstoßen
+
+Mit dem folgenden Skript kann sofort ein Backup angestoßen werden.
+
+```Groovy
+def timestamp=new Date().format("YYYYMMddHHmmss")
+def fileName="db-backup_${timestamp}.zip"
+database.createBackup(fileName)
+println "Backup wurde in Datei $fileName geschrieben."
+```
