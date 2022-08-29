@@ -1120,7 +1120,7 @@ Beispiele für Cron-Ausdrücke:
 | 0 0 12 1/5 * ? | An jedem 5. Tag um 12:00 Uhr ab dem 1. Tag jeden Monats |
 | 0 11 11 11 11 ? | Jeden 11.11. um 11:11 Ur |
 
-Skriptausgaben mit dem Kommando `log.severe`, `log.warning`, `log.info` und `log.fine` landen in der Log-Datei des CCU-Historians.
+Skriptausgaben mit dem Kommandos `println`, `log.severe`, `log.warning`, `log.info` und `log.fine` landen in der Log-Datei des CCU-Historians.
 
 Skriptbeispiele sind bei den [Tipps & Tricks](Skripte#automatische-ausführung-von-skripten) zu finden.
 

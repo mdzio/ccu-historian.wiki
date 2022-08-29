@@ -4,9 +4,7 @@ Der CCU-Historian besitzt eine Skriptumgebung, die direkten Zugriff auf die Date
 
 ## Automatische Ausführung von Skripten
 
-Skripte können auch [zyklisch automatisch ausgeführt](Home#automatische-ausführung-von-skripten) werden (ab V3.2.0). 
-
-Die unten aufgeführten Skripte können mit einer kleineren Anpassung in der Konfigurationsdatei `ccu-historian.config` eingefügt werden. Das Kommando `println` muss durch `log.info` ersetzen.
+Skripte können auch [zyklisch automatisch ausgeführt](Home#automatische-ausführung-von-skripten) werden (ab V3.2.0). Die unten aufgeführten Skripte können zu diesem Zweck auch in der Konfigurationsdatei `ccu-historian.config` eingefügt werden.
 
 ## Massenkonfiguration der Delta- und Swinging-Door-Kompression
 
