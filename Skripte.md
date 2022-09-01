@@ -583,3 +583,34 @@ if (timeSeries.size>0) {
   println "Keine Einträge zum Einfügen angegeben."
 }
 ```
+
+## Zählerablesungen einfügen
+
+Dieses Skript kann erst ab Version 3.3.0 ausgeführt werden. 
+
+```Groovy
+// *** Manuelle Ablesungen einfügen V1.0.0 ***
+
+def timestamp="01.09.2022 21:30"
+def readings=[
+  9209.5,
+  139.763,
+  289.272
+]
+def dataPoints=[
+  "User.000001:1.COUNTER", // Strom
+  "User.000001:2.COUNTER", // Wasser
+  "User.000001:3.COUNTER"  // Gas
+]
+
+// *** Skript ***
+
+def ts=parseDate(timestamp)
+readings.eachWithIndex { reading, idx -> 
+  def dp=database.getDataPoint(new DataPointIdentifier(dataPoints[idx]))
+  def series=new TimeSeries(dp)
+  series.add(new ProcessValue(ts, reading, 3))
+  database.insertTimeSeries(series)
+}
+println "Fertig"
+```
