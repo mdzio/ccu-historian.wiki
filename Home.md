@@ -264,6 +264,12 @@ Werten vor. Lineare Verläufe eines Messwertes werden nur mit dem Anfangs- und
 Endwert archiviert. Die dazwischenliegenden Punkte werden verworfen, sofern sie
 innerhalb der zulässigen Abweichung liegen.
 
+Beispielhaft ist dies aus der folgenden Abbildung ersichtlich. Die rote Kurve
+zeigt den tatsächlichen Messwertverlauf, die blaue Kurve die gespeicherte
+Trend-Kurve mit einer zulässigen Abweichung von 0,1. 
+
+![SWD-Trend](media/swd-trend.png)
+
 Analoge Messgrößen mit Swinging-Door Kompression werden in der Trend-Ansicht
 linear interpoliert dargestellt.
 

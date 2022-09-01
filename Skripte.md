@@ -455,3 +455,131 @@ def fileName="db-backup_${timestamp}.zip"
 database.createBackup(fileName)
 println "Backup wurde in Datei $fileName geschrieben."
 ```
+
+## Benutzerdatenpunkt anlegen
+
+Dieses Skript kann erst ab Version 3.2.1 ausgeführt werden. Es kann wiederholt
+ausgeführt werden. Falls der Datenpunkt bereits existiert, werden nur die
+Eigenschaften aktualisiert.
+
+```Groovy
+// *** Benutzerdatenpunkt anlegen V1.0.0 ***
+
+// Für Benutzerdatenpunkte muss immer die Schnittstelle "User" verwendet werden.
+createDataPoint("User", "000001:1", "COUNTER") {
+
+  // Eigenschaften setzen.
+  attributes.displayName="Stromzähler"
+  attributes.room="Vorratsraum"
+  attributes.function="Energie/Wasser"
+  attributes.comment="Manuell abgelesener Stromzähler"
+
+  // Messbereich und Einheit setzen.
+  attributes.maximum=999999999
+  attributes.unit="kWh"
+  attributes.minimum=0
+
+  // Folgende Typen sind zulässig: FLOAT, STRING, BOOL, ACTION, ALARM, INTEGER, ENUM
+  attributes.type="FLOAT"
+
+  // Bei stetigen Messwerten auf true setzen (z.B. Zähler, Temperatur, Füllstand) und bei
+  // unstetigen auf false setzen (z.B. Schalter, Aufzählung). 
+  continuous=true
+}
+
+// *** Skript ***
+
+def createDataPoint(interfaceId, address, identifier, configure) {
+  def id=new DataPointIdentifier(interfaceId, address, identifier)
+  def dp=database.getDataPoint(id)
+  def exists=(dp!=null)
+  if (!exists) {
+    dp=new DataPoint(id: id)
+  }
+  configure.delegate=dp
+  configure.resolveStrategy=Closure.DELEGATE_ONLY
+  configure()
+  dp.historyString=(dp.attributes.type=="STRING")
+  if (exists) {
+    database.updateDataPoint(dp)
+    println "Datenpunkt $id wurde aktualisiert."
+  } else {
+    database.createDataPoint(dp)
+    println "Datenpunkt $id wurde neu angelegt."
+  }
+}
+```
+
+## Zeitreihe per Skript einfügen
+
+Dieses Skript kann erst ab Version 3.2.1 ausgeführt werden. 
+
+```Groovy
+// *** Zeitreihenimport über Skript V1.0.0 ***
+
+// Datenpunkt für den Import (Schnittstelle, Adresse, Parameter)
+def id=new DataPointIdentifier("User", "000001:1", "COUNTER")
+
+// Importierten Zeitbereich vorher leeren? (true=Ja; false=Nein)
+def purge=true
+
+// Zeitreihe als Tab-separierte Werte (z.B. Kopieren/Einfügen aus Excel)
+// Die dritte Spalte enthält den Zustand des jeweiligen Messwertes (3=gut).
+def tsv='''\
+01.08.2022 00:00:00	1,00	3
+02.08.2022 00:00:00	6,00	3
+03.08.2022 00:00:00	4,00	3
+04.08.2022 00:00:00	9,50	3
+05.08.2022 00:00:00	6,00	3
+06.08.2022 00:00:00	3,00	3
+07.08.2022 00:00:00	2,00	3
+08.08.2022 00:00:00	1,00	3
+09.08.2022 00:00:00	6,00	3
+10.08.2022 00:00:00	8,12	3
+11.08.2022 00:00:00	7,00	3
+12.08.2022 00:00:00	9,00	3
+13.08.2022 00:00:00	4,00	3
+14.08.2022 12:34:56	3,00	3
+'''
+
+// *** Skript ***
+
+def dataPoint=database.getDataPoint(id)
+if (dataPoint==null) {
+  println "Datenpunkt $id nicht gefunden."
+}
+def timeSeries=new TimeSeries(dataPoint)
+tsv.eachLine { line ->
+  def fields=line.split("\t")
+  if (fields.size()!=3) {
+    throw new Exception("Ungültige Anzahl an Spalten in Zeile: $line")
+  }
+  Date timestamp=parseDate(fields[0])
+  if (timestamp==null) {
+    throw new Exception("Ungültiger Zeitstempel in Zeile: $line")
+  }
+  double value=parseNumber(fields[1])
+  if (value==null) {
+    throw new Exception("Ungültiger Wert in Zeile: $line")
+  }
+  int state=parseNumber(fields[2])
+  if (state==null) {
+    throw new Exception("Ungültige Zustand Zeile: $line")
+  }
+  timeSeries.add(new ProcessValue(timestamp, value, state))
+}
+if (timeSeries.size>0) {
+  def firstTimestamp=timeSeries[0].timestamp  
+  def lastTimestamp=timeSeries[timeSeries.size-1].timestamp
+  println "$timeSeries.size Einträge werden im Zeitbereich von ${format(firstTimestamp)} " +
+    "bis ${format(lastTimestamp)} beim Datenpunkt $id eingefügt."
+  if (purge) {
+    database.deleteTimeSeries(dataPoint, firstTimestamp, new Date(lastTimestamp.time+1))
+    println "Zeitbereich wurde geleert."
+  }
+  database.insertTimeSeries(timeSeries)
+  println "Einträge wurden eingefügt."
+} else {
+  println "Keine Einträge zum Einfügen angegeben."
+}
+```
