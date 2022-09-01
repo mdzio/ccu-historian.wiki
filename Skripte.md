@@ -458,7 +458,7 @@ println "Backup wurde in Datei $fileName geschrieben."
 
 ## Benutzerdatenpunkt anlegen
 
-Dieses Skript kann erst ab Version 3.2.1 ausgeführt werden. Es kann wiederholt
+Dieses Skript kann erst ab Version 3.3.0 ausgeführt werden. Es kann wiederholt
 ausgeführt werden. Falls der Datenpunkt bereits existiert, werden nur die
 Eigenschaften aktualisiert.
 
@@ -512,7 +512,7 @@ def createDataPoint(interfaceId, address, identifier, configure) {
 
 ## Zeitreihe per Skript einfügen
 
-Dieses Skript kann erst ab Version 3.2.1 ausgeführt werden. 
+Dieses Skript kann erst ab Version 3.3.0 ausgeführt werden. 
 
 ```Groovy
 // *** Zeitreihenimport über Skript V1.0.0 ***
