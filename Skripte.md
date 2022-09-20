@@ -614,3 +614,47 @@ readings.eachWithIndex { reading, idx ->
 }
 println "Fertig"
 ```
+
+## Meta-Informationen aus der CCU zu einem Datenpunkt korrigieren
+
+Die CCU meldet für einige wenige Datenpunkte keine oder falsche Meta-Informationen (z.B. Min, Max, Einheit). Das kann bei der Trend-Darstellung unschön sein, da der CCU-Historian diese Daten für die Darstellung verwendet. Datenpunkte mit der gleichen Einheit werden z.B. auf dieselbe Skala gesetzt. Mit folgenden Skript können die Meta-Daten korrigiert werden.
+
+```Groovy
+// *** Meta-Informationen zu einem Datenpunkt korrigieren V1.0.0 ***
+
+updateDataPoint("BidCos-RF", "GEQ0xxxxxx:1", "BRIGHTNESS") {
+
+  // Eigenschaften setzen.
+  attributes.displayName="Flur KG Helligkeit"
+  attributes.room="Flur KG"
+  attributes.function="Licht"
+
+  // Messbereich und Einheit setzen.
+  attributes.maximum=100000
+  attributes.unit="Lux"
+  attributes.minimum=0
+
+  // Bei stetigen Messwerten auf true setzen (z.B. Zähler, Temperatur, Füllstand) und bei
+  // unstetigen auf false setzen (z.B. Schalter, Aufzählung). 
+  continuous=true
+
+  // Zyklisches Aktualisieren der Meta-Informationen aus der CCU abschalten.
+  // Ansonsten werden die obigen Einstellungen irgendwann wieder überschrieben.
+  noSynchronization=true
+}
+
+// *** Skript ***
+
+def updateDataPoint(interfaceId, address, identifier, configure) {
+  def id=new DataPointIdentifier(interfaceId, address, identifier)
+  def dp=database.getDataPoint(id)
+  if (dp==null) {
+    throw new Exception("Datenpunkt $id nicht gefunden.")
+  }
+  configure.delegate=dp
+  configure.resolveStrategy=Closure.DELEGATE_ONLY
+  configure()
+  database.updateDataPoint(dp)
+  println "Datenpunkt $id wurde aktualisiert."
+}
+```
