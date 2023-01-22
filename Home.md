@@ -1055,14 +1055,15 @@ rückwärtiges Schrägstriche `\` zu verdoppeln `\\`, da sie eine Sonderrolle ei
 
 Die verwendbaren Platzhalter haben folgende Bedeutungen:
 
-| Platzhalter | Bedeutung                 |
-| ----------- | ------------------------- |
-| %Y          | Jahr (4-stellig)          |
-| %M          | Monat (2-stellig)         |
-| %D          | Tag im Monat (2-stellig)  |
-| %W          | Woche im Jahr (2-stellig) |
-| %h          | Stunde (2-stellig)        |
-| %%          | Prozentzeichen            |
+| Platzhalter | Bedeutung                                     |
+| ----------- | --------------------------------------------- |
+| %Y          | Jahr (4-stellig)                              |
+| %M          | Monat (2-stellig)                             |
+| %D          | Tag im Monat (2-stellig)                      |
+| %W          | Woche im Jahr (2-stellig)                     |
+| %h          | Stunde (2-stellig)                            |
+| %V          | Versionsnummer des CCU-Historians (ab V3.4.0) |
+| %%          | Prozentzeichen                                |
 
 Die Zykluszeit für die Backup-Erstellung ergibt sich aus dem verwendeten
 Platzhalter, der die kleinste Intervalllänge besitzt. Falls eine
