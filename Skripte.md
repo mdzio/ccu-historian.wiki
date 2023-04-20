@@ -1,10 +1,16 @@
 # Skripte
 
-Der CCU-Historian besitzt eine Skriptumgebung, die direkten Zugriff auf die Datenbank besitzt. Dadurch eröffnen sich vielfältige Anwendungen: Automatisierte Massenkonfiguration, Erstellung von Statistiken und Analysen, Manipulation von Zeitreihen, usw.. Skripte können über *Werkzeuge* → *Skriptumgebung* eingegeben und ausgeführt werden. Weitere Informationen sind im [Handbuch Abschnitt Skriptumgebung](./#skriptumgebung) zu finden. In den folgenden Abschnitten sind Beispielskripte aufgeführt. In der Regel besitzen die Skripte am Anfang einen Konfigurationsabschnitt, der vor Ausführung des Skripts sorgfältig bearbeitet werden sollte.
+Der CCU-Historian besitzt eine Skriptumgebung, die direkten Zugriff auf die Datenbank besitzt. Dadurch eröffnen sich vielfältige Anwendungen: Automatisierte Massenkonfiguration, Erstellung von Statistiken und Analysen, Manipulation von Zeitreihen, usw.. Skripte können über *Werkzeuge* → *Skriptumgebung* eingegeben und ausgeführt werden. Weitere Informationen sind im [Abschnitt Skriptumgebung](Skriptumgebung) zu finden. In den folgenden Abschnitten sind Beispielskripte aufgeführt. In der Regel besitzen die Skripte am Anfang einen Konfigurationsabschnitt, der vor Ausführung des Skripts sorgfältig bearbeitet werden sollte.
+
+## Zeitreihenberechnungen (ab V3.4.0)
+
+Skripte können auch nur aus einem Berechnungsausdruck (Formel, Term) mit Zeitreihen bestehen ([siehe auch Abschnitt im Handbuch](Skriptumgebung)). Beispiele zu Berechnungsausdrücken sind in einem eigenen [Abschnitt](Skriptausdrücke) zu finden.
 
 ## Automatische Ausführung von Skripten
 
 Skripte können auch [zyklisch automatisch ausgeführt](Home#automatische-ausführung-von-skripten) werden (ab V3.2.0). Die unten aufgeführten Skripte können zu diesem Zweck auch in der Konfigurationsdatei `ccu-historian.config` eingefügt werden.
+
+# Skript-Beispiele
 
 ## Massenkonfiguration der Delta- und Swinging-Door-Kompression
 
