@@ -51,6 +51,10 @@ Ausgabe:
 
 ## Vordefinierte Variablen
 
+### version (ab V3.4.0)
+
+In der Variablen `version` ist die Versionsnummer des CCU-Historians zu finden.
+
 ### database
 
 In der Variable `database` ist ein Datenbankobjekt zu finden, das den lesenden und schreibenden Zugriff auf die Zeitreihen-Datenbank ermöglicht. Der schreibende Zugriff muss in der Skriptumgebung explizit freigeschaltet werden. Zeitbereiche werden immer als halboffenes Intervall angegeben (begin <= Zeitstempel < end).
