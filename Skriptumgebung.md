@@ -91,8 +91,8 @@ ProcessValue getLast(DataPoint dp)
 // Tatsächliche Zeitreiheneinträge eines Datenpunktes
 TimeSeries getTimeSeriesRaw(DataPoint dp, Date begin, Date end)
 
-// Zeitreihe eines Datenpunktes mit interpolierten Einträgen am Beginn und Ende
-// des Zeitbereichs
+// Zeitreihe eines Datenpunktes mit interpolierten Einträgen am Beginn und
+// Ende des Zeitbereichs
 TimeSeries getTimeSeries(DataPoint dp, Date begin, Date end)
 
 // Anzahl der Einträge in einem Zeitbereich
@@ -142,7 +142,8 @@ boolean historyString
 // Werte sind stetig (z.B. Temperatur im Gegensatz zu einem Schließerkontakt)
 boolean continuous
 
-// Datenpunkteigenschaften sollen nicht (erneut) aus der CCU ausgelesen werden (z.B. bei manuellen Anpassungen)
+// Datenpunkteigenschaften sollen nicht (erneut) aus der CCU ausgelesen werden
+// (z.B. bei manuellen Anpassungen)
 boolean noSynchronization
 
 // Datenpunkteigenschaften wurde einmal aus der CCU ausgelesen
@@ -153,8 +154,9 @@ String displayName
 
 // Allgemeine Datenpunkteigenschaften
 // Aus der ReGaHss: displayName, room, function, comment
-// Vom Gerät: paramSet, tabOrder, maximum, unit, minimum, control, operations, flags, type, defaultValue
-// Vom Historian: preprocType, preprocParam
+// Vom Gerät:       paramSet, tabOrder, maximum, unit, minimum, control, operations,
+//                  flags, type, defaultValue
+// Vom Historian:   preprocType, preprocParam
 Map attributes
 ```
 
@@ -201,7 +203,8 @@ int size
 
 Funktionen:
 ```Groovy
-// Iterator über die Zeitreiheneinträge (dadurch kann TimeSeries z.B. für eine each-Schleife verwendet werden)
+// Iterator über die Zeitreiheneinträge (dadurch kann TimeSeries z.B. für
+// eine each-Schleife verwendet werden)
 Iterator<ProcessValue> iterator()
 
 // Eintrag hinzufügen
@@ -223,7 +226,8 @@ Zeitreihen bestehen aus einzelnen Prozesswerten. Diese können aus Zeitreihen ge
 
 Erstellen:
 ```Groovy
-// Erstellt einen Prozesswert (value kann entweder vom Typ Double oder String sein, state ist eine Bitmaske)
+// Erstellt einen Prozesswert (value kann entweder vom Typ Double oder String
+// sein, state ist eine Bitmaske)
 new ProcessValue(Date timestamp, Object value, int state)
 ```
 
@@ -263,9 +267,181 @@ Eigenschaften:
 Long time
 ```
 
-### Zeitreihenberechnung (ab V3.4.0)
+### Expression (ab V3.4.0)
 
-TODO
+Ein Expression-Objekt stellt eine berechnete Zeitreihe dar. Diese können über bestimmte Funktionen (z.B. `.differentiate()`) oder Operatoren (z.B. `+-*/`) zu neuen Expression-Objekten kombiniert werden. Sie enthalten noch keine Zeitreiheneinträge wie das TimeSeries-Objekt. Die Zeitreiheneinträge werden erst beim Lesen über `read()` generiert. 
+
+Eigenschaften:
+```Groovy
+// Charakteristiken/Merkmale der Zeitreihe (Bitmaske, nur lesend)
+int characteristics
+```
+
+Die Charakteristiken/Merkmale einer Zeitreihe beeinflussen die Berechnungen und die Darstellung. Dies geschieht in der Regel automatisch:
+```Groovy
+// Der letzte Wert wird bis zur nächsten Abtastung gehalten. Dies sollte für
+// binäre Sensoren (z. B. Schalter) verwendet werden.
+HOLD = 0x0001 
+
+// Der Wert wird zwischen den Abtastung linear interpoliert. Dies sollte für
+// stetige Sensoren (z. B. Temperatur) verwendet werden.
+LINEAR = 0x0002
+
+// Zeigt eine Ereigniszeitreihe an (z.B. für Tastendrücke). Der Zeitstempel
+// ist vom primären Interesse. Der Wert ist in der Regel 1,0. 
+EVENT = 0x0004 
+
+// Der Wert ist ein stetig steigender Zählerstand (z. B. Energiezähler,
+// Regenzähler).
+COUNTER = 0x0008 
+```
+
+Funktionen:
+```Groovy
+// Die Berechnung der Zeitreihe für ein konkretes Zeitinterval wird
+// gestartet. Erst während des Lesens der Einträge über den Iterator
+// werden diese berechnet.
+Iterator<ProcessValue> read(Date begin, Date end)
+
+// Filtert die Zeitreiheneinträge. Zeitreiheneinträge, die nicht das
+// Filterkriterium erfüllen, werden verworfen.
+Expression filter(Predicate<ProcessValue> predicate) 
+
+// Die übergebene Funktion wird für jeden Zeitzeiheneintrag aufgerufen.
+// In der Funktion kann der Wert und der Zustand des Eintrags angepasst
+// werden.
+Expression unaryOperator(UnaryOperator<ProcessValue> operator)
+
+// Vereinfachung von unaryOperator() zur Erzeugung einer Zeitreihe über
+// eine Funktion, die einen Prozesswert in Abhängigkeit vom Zeitstempel
+// berechnet.
+//
+// Beispiel für eine Sinuskurve über einen Tag:
+// hourly().generate(t -> sin(t.time/1000/60/60/24*2*PI))
+Expression generate(Function<Date, Double> operator)
+
+// Die Werte der Zeitreihe werden negiert.
+Expression negative() 
+
+// Ruft einen binären Operator auf, um zwei Zeitreihen zu kombinieren.
+// Die beiden Zeitreihen sollten das Merkmal LINEAR haben. Allerdings
+// werden auch Zeitreihen mit dem Merkmal HOLD automatisch mit linear()
+// umgewandelt. Die neue Zeitreihe hat Einträge zu Zeitpunkten aus
+// beiden Zeitreihen.
+// Die Merkmale der ersten Zeitreihe werden mit dem Merkmal LINEAR
+// gesetzt und HOLD zurückgesetzt zurückgegeben.
+Expression binaryOperator(Expression other, BinaryOperator<ProcessValue> operator)
+
+Expression plus(Expression other) // Kurzform: +
+Expression plus(Number constant) // Kurzform: +
+
+Expression minus(Expression other) // Kurzform: -
+Expression minus(Number constant) // Kurzform: -
+
+Expression multiply(Expression other) // Kurzform: *
+Expression multiply(Number constant) // Kurzform: *
+
+Expression div(Expression other) // Kurzform: /
+Expression div(Number constant) // Kurzform: /
+
+// Alle negativen Werte der Zeitreihe werden bei Null abgeschnitten.
+// Die beiden Zeitreihen sollten das Merkmal LINEAR haben. Allerdings
+// werden auch Zeitreihen mit dem Merkmal HOLD automatisch mit linear()
+// umgewandelt.
+// Die Merkmale der ersten Zeitreihe werden mit dem Merkmal LINEAR
+// gesetzt und HOLD zurückgesetzt zurückgegeben.
+Expression clipZero()
+
+// Die Werte der Zeitreihe werden auf den angegebenen Bereich begrenzt.
+// Ansonsten ist das Verhalten wie bei clipZero().
+Expression clip(Number limitLow, Number limitHigh)
+
+// Die Zeitreihe wird in Intervalle unterteilt und diese dann aggregiert. Die
+// Zeitstempel für die Intervalle werden der Zeitreihe 'intervals' entnommen.
+// Für jedes Intervall wird eine Funktion aufgerufen, die die Zeitreihen
+// innerhalb des Intervalls zu einem Prozesswert aggregiert. Vor der
+// Verarbeitung wird linear() angewendet. Für die resultierende Zeitreihe
+// wird das Merkmal HOLD gesetzt und LINEAR zurückgesetzt.
+Expression aggregate(Expression intervals, Function<Interval, ProcessValue> function)
+
+// Berechnet das Minimum eines jeden Intervalls. Ansonsten ist das Verhalten
+// wie bei aggregate().
+Expression minimum(Expression intervals)
+// Berechnet das Minimum über den gesamten Abfragezeitraum.
+Expression minimum()
+
+// Berechnet das Maximum eines jeden Intervalls. Ansonsten ist das Verhalten
+// wie bei aggregate().
+Expression maximum(Expression intervals)
+// Berechnet das Maximum über den gesamten Abfragezeitraum.
+Expression maximum()
+
+// Berechnet den Mittelwert eines jeden Intervalls. Ansonsten ist das Verhalten
+// wie bei aggregate().
+Expression average(Expression intervals)
+// Berechnet den Mittelwert über den gesamten Abfragezeitraum.
+Expression average() 
+
+// Die Zeitreihe wird neu abgetastet. Zwischenwerte werden linear interpoliert.
+// Ansonsten ist das Verhalten wie bei aggregate().
+Expression resample(Expression intervals)
+
+// Berechnet die Anzahl an Zeitreiheneinträgen je Interval. Ansonsten ist
+// das Verhalten wie bei aggregate().
+Expression count(Expression intervals)
+
+// Berechnet die Anzahl an Zeitreiheneinträgen für den gesamten
+// Abfragezeitraum.
+Expression count()
+
+// Gibt die Ableitung der Zeitreihe zurück. Die Zeiteinheit ist eine Stunde.
+// Die zurückgegebene Zeitreihe hat einen Eintrag weniger. Das Merkmal HOLD 
+// wird gesetzt und LINEAR wird zurückgesetzt.
+Expression differentiate()
+
+// Gibt das Integral der Zeitreihe zurück. Die Zeiteinheit ist eine Stunde.
+// Vor der Verarbeitung wird linear() angewendet. Das Merkmal LINEAR wird
+// gesetzt und HOLD wird zurückgesetzt.
+Expression integrate()
+
+// Heizgradtage (heating degree days) sind ein Maß zur Quantifizierung des
+// Energiebedarfs für die Beheizung eines Gebäudes. Diese Funktion sollte in
+// Verbindung mit der Außenlufttemperatur verwendet werden. Für jeden Tag
+// wird ein Wert berechnet. Der Heizgrenzwert muss angegeben werden (z.B. 15°C).
+Expression hdd(Number heatingLimit)
+
+// Heizgradtage mit einem Heizgrenzwert von 15°C.
+Expression hdd()
+
+// Korrigiert Rückstellungen bei Zählern. Das Merkmal COUNTER wird gesetzt.
+Expression counter()
+
+// Wandelt eine Zeitreihe mit dem Merkmal HOLD (und nur dann) in eine linear
+// interpolierte um. Unmittelbar vor jeder Wertänderung und am Ende des
+// Abfragezeitraums wird ein zusätzlicher Eintrag mit dem Wert des
+// vorhergehenden Eintrags eingefügt. Das Merkmal LINEAR wird gesetzt und
+// HOLD wird zurückgesetzt.
+Expression linear()
+
+// Löscht ungültige Zeitstempel. Die Zeitstempel müssen innerhalb des
+// abgefragten Zeitbereichs liegen und streng monoton aufsteigend sein. Alle
+// anderen werden entfernt.
+Expression sanitize()
+
+// Setzt die Qualität von Prozesswerten außerhalb des angegebenen Bereichs
+// auf BAD.
+Expression validate(Number minimum, Number maximum)
+
+// Ersetzt Prozesswerte mit Qualität BAD durch den angegebenen Ersatzwert
+// und Qualität QUESTIONABLE.
+Expression replaceBad(Number replacement)
+
+// Entfernt Prozesswerte mit der Qualität BAD aus der Zeitreihe.
+Expression removeBad()
+
+// Ändert die Merkmale einer Zeitreihe.
+Expression characteristics(int setMask, int resetMask)
+```
 
 ## Vordefinierte Funktionen
 
@@ -283,15 +459,64 @@ String formatDate(Date date)
 
 // Zeichenkette in ein Zeitstempel konvertieren
 // Unterstützte Formate: dd.MM.yyyy HH:mm:ss, dd.MM.yyyy HH:mm, dd.MM.yyyy HH, dd.MM.yyyy, MM.yyyy, yyyyMMddHHmmss, yyyyMMddHHmm, yyyyMMddHH, yyyyMMdd, yyyyMM, yyyy
-Date parseDate(String str) {
+Date parseDate(String str)
 
 // Zahl, Datum oder anderes Objekt als Zeichenkette ausgeben
 String format(value) 
 
 // Zeitdauer in Millisekunden formatieren 
-String formatDuration(Long dur) {
+String formatDuration(Long dur)
 ```
 
 ### Vordefinierte berechnete Zeitreihen (ab V3.4.0)
 
-TODO
+Die Folgende Funktionen geben [Expression-Objekte](#expression-ab-v340) zurück.
+
+Folgende Zeitreihen sind in erste Linie für die Aggregat-Funktionen (`aggregate()`, `minimum()`, `maximum()`, `average()`) als Intervallquelle bestimmt. Der Wert der Einträge ist immer 1,0.
+```Groovy
+// Diese Zeitreihe enthält jährlich einen Eintrag am 1. Januar, 00:00 Uhr
+// (Lokalzeit).
+Expression yearly()
+
+// Diese Zeitreihe enthält monatlich einen Eintrag am 1. Tag des Monats,
+// 00:00 Uhr (Lokalzeit).
+Expression monthly()
+
+// Diese Zeitreihe enthält wöchentlich einen Eintrag am Sonntag, 00:00 Uhr
+// (Lokalzeit).
+Expression weekly()
+
+// Diese Zeitreihe enthält täglich einen Eintrag um 00:00 Uhr (Lokalzeit).
+Expression daily()
+
+// Diese Zeitreihe enthält stündlich einen Eintrag zur vollen Stunde
+// (Lokalzeit).
+Expression hourly()
+
+// Diese Zeitreihe enthält menütlich einen Eintrag zur vollen Minute
+// (Lokalzeit).
+Expression everyMinute()
+
+// Diese Zeitreihe enthält Einträge zu Zeitpunkten, die durch den übergebenen
+// Cron-Ausdruck definiert werden (Lokalzeit). 
+Expression cron(String cronText)
+
+// Die Zeitreihe besteht immer aus einem Eintrag am Anfang und am Ende des
+// Abfragezeitraums.
+Expression entire()
+```
+
+Weitere Hilfszeitreihen:
+```Groovy
+// Die Zeitreihe besitzt den Wert firstValue bis zum Zeitpunkt stepTimestamp.
+// Ab dem Zeitpunkt besitzt sie den Wert secondValue.
+Expression step(Number firstValue, Number secondValue, Date stepTimestamp)
+
+// Die Zeitreihe besitzt den Wert 0,0 bis zum Zeitpunkt edgeTimestamp.
+// Ab dem Zeitpunkt besitzt sie den Wert 1,0.
+Expression positiveEdge(Date edgeTimestamp)
+
+// Die Zeitreihe besitzt den Wert 1,0 bis zum Zeitpunkt edgeTimestamp.
+// Ab dem Zeitpunkt besitzt sie den Wert 0,0.
+Expression negativeEdge(Date edgeTimestamp)
+```
