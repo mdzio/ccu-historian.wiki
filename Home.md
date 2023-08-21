@@ -2042,7 +2042,7 @@ http://localhost/query/jsonrpc.gy?m=getDataPoint&p1=39&i=123
 ```
 
 Die vom CCU-Historian generierte Antwort ist dann z.B.:
-```
+```json
 {
   "id":"123",
   "result":{
@@ -2099,7 +2099,7 @@ Methodenname, `params` ein JSON-Array für die Parameterliste und
 `id` für die Identifikation.
 
 Beispiel:
-```
+```json
 {
   "id": 123,
   "method": "echo",
@@ -2159,7 +2159,7 @@ Falls keine Identifikation im Aufruf angegeben wurde, hat die Komponente
 
 Beispiel für eine erfolgreiche Ausführung einer Methode (siehe
 Aufrufbeispiele oben):
-```
+```json
 {
   "id":123,
   "result":["Hallo Welt!",0.5]
@@ -2167,7 +2167,7 @@ Aufrufbeispiele oben):
 ```
 
 Beispiel für eine fehlgeschlagene Ausführung einer Methode:
-```
+```json
 {
   "id":123,
   "error":{
@@ -2185,7 +2185,7 @@ Diese Methode dient zum Testen von JSON-RPC-Clients. Die Parameterliste
 wird unverändert zurückgegeben.
 
 Beispielanfrage:
-```
+```json
 {
   "id": 456,
   "method": "echo",
@@ -2197,7 +2197,7 @@ Beispielanfrage:
 ```
 
 Beispielantwort:
-```
+```json
 {
   "id": 456,
   "result": [
@@ -2219,7 +2219,7 @@ Datenpunkte zurückgegeben, wenn die Methode ohne Parameter aufgerufen
 wird.
 
 Beispielanfrage:
-```
+```json
 {
   "method": "getDataPoint",
   "params": [
@@ -2230,7 +2230,7 @@ Beispielanfrage:
 ```
 
 Beispielantwort:
-```
+```json
 {
   "id":"123",
   "result":{
@@ -2274,7 +2274,7 @@ anstatt der Historian-ID angegeben werden. Falls keine Einträge zur
 Anfangszeit oder Endzeit existieren, so werden sie zusätzlich generiert.
 
 Beispielanfrage:
-```
+```json
 {
   "id": 123,
   "method": "getTimeSeries",
@@ -2287,7 +2287,7 @@ Beispielanfrage:
 ```
 
 Beispielantwort:
-```
+```json
 {
   "id": 123,
   "result": {
@@ -2349,7 +2349,7 @@ zurückgegeben, die der Bedingung *Anfangszeit\<=Zeitstempel des
 Eintrags\<Endzeit* entsprechen.
 
 Beispielanfrage:
-```
+```json
 {
   "id": 123,
   "method": "getTimeSeriesRaw",
@@ -2362,7 +2362,7 @@ Beispielanfrage:
 ```
 
 Beispielantwort:
-```
+```json
 {
   "id": 123,
   "result": {
@@ -2422,7 +2422,7 @@ Datenpunkte. Alternativ können anstatt der Historian-IDs auch die
 ISE-Name (z.B. "BidCos-RF.ABC0123456:2.STATE") angegeben werden.
 
 Beispielanfrage 1 (ein Datenpunkt):
-```
+```json
 {
   "id": 123,
   "method": "getValue",
@@ -2431,7 +2431,7 @@ Beispielanfrage 1 (ein Datenpunkt):
 ```
 
 Beispielantwort 1 (ein Datenpunkt):
-```
+```json
 {
   "id": 123,
   "result": {
@@ -2443,7 +2443,7 @@ Beispielantwort 1 (ein Datenpunkt):
 ```
 
 Beispielanfrage 2 (mehrere Datenpunkte):
-```
+```json
 {
   "id": 123,
   "method": "getValue",
@@ -2454,7 +2454,7 @@ Beispielanfrage 2 (mehrere Datenpunkte):
 ```
 
 Beispielantwort 2 (mehrere Datenpunkte):
-```
+```json
 {
   "id": 123,
   "result": [
@@ -2491,7 +2491,7 @@ gesetzt sein und der Datenpunkt muss beschreibbar sein. Dies kann auf
 der Detail-Seite zu einem Datenpunkt eingesehen werden (s.a. [Detail-Seite zu Datenpunkten](#detail-seite-zu-datenpunkten)).
 
 Beispielanfrage:
-```
+```json
 {
   "id": 456,
   "method": "setValue",
@@ -2503,7 +2503,7 @@ Beispielanfrage:
 ```
 
 Beispielantwort:
-```
+```json
 {
   "id": 456,
   "result": null
@@ -2512,7 +2512,74 @@ Beispielantwort:
 
 #### executeScript: Script ausführen.
 
-**TODO**
+Mit `executeScript` können Skripte, welche im [Abschnitt Skriptumgebung](Skriptumgebung) beschrieben sind, über die JSON-RPC-API ausgeführt weren.
+
+Beispielanfrage:
+```json
+{
+  "id": 123,
+  "method": "executeScript",
+  "params": [
+    "println 'Hello'"
+  ]
+}
+```
+
+Beispielantwort:
+```json
+{
+  "id": 123,
+  "result": "Hello\r\n"
+}
+```
+
+#### calculateTimeSeries: Zeitreihenberechnung ausführen.
+
+Mit `calculateTimeSeries` können Berechnungsausdrücke, wie sie im [Abschnitt Skriptumgebung](Skriptumgebung) beschrieben sind, ausgeführt werden.
+Der erste Parameter muss den Berechnungsausdruck enthalten, der zweite Parameter den Beginnzeitstempel und der dritte Parameter den Endezeitstempel des Berechnungszeitraums.
+Zeitstempel müssen als Anzahl verstrichener Millisekunden seit dem 1.1.1970 00:00:00 UTC angegeben werden.
+
+Beispielanfrage:
+```json
+{
+  "id": 123,
+  "method": "calculateTimeSeries",
+  "params": [
+    "1+dataPoint(21)",
+    1533852000000,
+    1534284000000
+  ]
+}
+```
+
+Beispielantwort:
+```json
+{
+  "id": 123,
+  "result": {
+    "timestamps": [
+      1533852000000,
+      1533878448230,
+      1533883350839,
+      ...
+    ],
+    "values": [
+      33.24238223798249,
+      34.0,
+      95.0,
+      ...
+    ],
+    "states": [
+      2,
+      2,
+      2,
+      ...
+    ],
+    "characteristics": 2
+  }
+}
+```
+
 
 ## Export von Zeitreihen
 
