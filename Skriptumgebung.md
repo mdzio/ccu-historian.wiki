@@ -1,6 +1,6 @@
 # Skriptumgebung
 
-Der CCU-Historian besitzt eine Skriptumgebung, die direkten Zugriff auf die Datenbank besitzt. Dadurch eröffnen sich vielfältige Anwendungen: Automatisierte Massenkonfiguration, Erstellung von Statistiken und Analysen, Manipulation von Zeitreihen, usw.. Skripte können über *Werkzeuge* → *Skriptumgebung* eingegeben und ausgeführt werden. Beispielskripte sind in einem [eigenen Abschnitt](Skripte) zu finden.
+Der CCU-Historian besitzt eine Skriptumgebung, die direkten Zugriff auf die Datenbank besitzt. Dadurch eröffnen sich vielfältige Anwendungen: Automatisierte Massenkonfiguration, Erstellung von Statistiken und Analysen, Manipulation von Zeitreihen, usw.. Skripte können über _Werkzeuge_ → _Skriptumgebung_ eingegeben und ausgeführt werden. Beispielskripte sind in einem [eigenen Abschnitt](Skripte) zu finden.
 
 Neben Skripten mit einzelnen Anweisungen können auch umfangreiche Berechnungen, Kombinationen und Analysen von Zeitreihen mit Hilfe von Ausdrücken bzw. Formeln/Termen erfolgen. Beispielausdrücke dazu sind in einem [eigenen Abschnitt](Skriptausdrücke) zu finden.
 
@@ -11,6 +11,7 @@ Die Skriptumgebung verwendet die [Programmiersprache Groovy](http://groovy-lang.
 Mit den Befehlen `print` und `println` (mit Zeilenvorschub) können Skriptausgaben erzeugt werden.
 
 Skript:
+
 ```Groovy
 print "Hallo "
 println "Welt!"
@@ -18,19 +19,22 @@ println "Dies erscheint in der nächsten Zeile."
 ```
 
 Ausgabe:
+
 ```
 Hallo Welt!
 Dies erscheint in der nächsten Zeile.
 ```
 
-Wenn in einem Skript die Befehle `print` und `println` *nicht* verwendet werden, dann wird als Ausgabe das Ergebnis des letzten Skriptausdrucks angezeigt (ab V3.4.0). Dadurch kann beispielsweise das Ergebnis von Rechenausdrücken direkt angezeigt werden. 
+Wenn in einem Skript die Befehle `print` und `println` _nicht_ verwendet werden, dann wird als Ausgabe das Ergebnis des letzten Skriptausdrucks angezeigt (ab V3.4.0). Dadurch kann beispielsweise das Ergebnis von Rechenausdrücken direkt angezeigt werden.
 
 Skript:
+
 ```Groovy
 5+6
 ```
 
 Ausgabe:
+
 ```
 11
 ```
@@ -38,11 +42,13 @@ Ausgabe:
 Interessanter ist natürlich die Ausgabe von berechneten Zeitreihen (ab V3.4.0):
 
 Skript:
+
 ```Groovy
 dataPoint(63).average(daily()).read(parseDate("1.1.2023"), parseDate("4.1.2023"))
 ```
 
 Ausgabe:
+
 ```
 2023-01-01 00:00:00.000, 13.557506101983593, 2
 2023-01-02 00:00:00.000, 10.666991404360811, 2
@@ -65,7 +71,7 @@ List<DataPoint> dataPoints
 
 // Datenpunkt mit der angegebenen Historian-ID
 // Rückgabe: null, wenn nicht gefunden
-DataPoint getDataPoint(int idx) 
+DataPoint getDataPoint(int idx)
 
 // Datenpunkt mit dem angegebenen DataPointIdentifier
 // Rückgabe: null, wenn nicht gefunden
@@ -78,7 +84,7 @@ void createDataPoint(DataPoint dp)
 void updateDataPoint(DataPoint dp)
 
 // Datenpunkt löschen
-void deleteDataPoint(DataPoint dp) 
+void deleteDataPoint(DataPoint dp)
 
 // Zeitstempel des ersten Eintrags
 // Rückgabe: null, wenn nicht vorhanden
@@ -108,7 +114,7 @@ int copyTimeSeries(DataPoint dstDp, DataPoint srcDp, Date startTime, Date endTim
 int replaceTimeSeries(DataPoint dstDp, Iterable<ProcessValue> srcSeries, Date startTime, Date endTime)
 
 // Zeitreiheneintrag zur Datenbank hinzufügen
-void consume(Event t) 
+void consume(Event t)
 
 // Mehrere Aufrufe transaktional ausführen
 Object transactional(Closure cl)
@@ -165,12 +171,14 @@ Map attributes
 Durch ein DataPointIdentifier-Objekt wird ein Datenpunkt eindeutig identifiziert. Es kann für den Aufruf von `database.getDataPoint()` verwendet werden.
 
 Erstellen:
+
 ```Groovy
 // Erstellen eines DataPointIdentifier's
 new DataPointIdentifier(interfaceId, address, identifier)
 ```
 
 Eigenschaften:
+
 ```Groovy
 // Schnittstelle (z.B. "HmIP")
 String interfaceId
@@ -187,12 +195,14 @@ String identifier
 In einem TimeSeries-Objekt wird eine Zeitreihe gespeichert. Es wird z.B. von `database.getTimeSeries()` zurückgegeben. Zum Einfügen von Zeitreihen kann es auch manuell erstellt werden.
 
 Erstellen:
+
 ```Groovy
 // Erstellen einer TimeSeries mit dem dazugehörigen Datenpunkt
 new TimeSeries(dataPoint)
 ```
 
 Eigenschaften:
+
 ```Groovy
 // Zugehöriger Datenpunkt
 DataPoint dataPoint
@@ -202,6 +212,7 @@ int size
 ```
 
 Funktionen:
+
 ```Groovy
 // Iterator über die Zeitreiheneinträge (dadurch kann TimeSeries z.B. für
 // eine each-Schleife verwendet werden)
@@ -225,6 +236,7 @@ void putAt(int idx, ProcessValue pv)
 Zeitreihen bestehen aus einzelnen Prozesswerten. Diese können aus Zeitreihen gelesen werden oder manuell erstellt und dann in Zeitreihen eingefügt werden.
 
 Erstellen:
+
 ```Groovy
 // Erstellt einen Prozesswert (value kann entweder vom Typ Double oder String
 // sein, state ist eine Bitmaske)
@@ -232,6 +244,7 @@ new ProcessValue(Date timestamp, Object value, int state)
 ```
 
 Eigenschaften:
+
 ```Groovy
 // Zeitstempel des Prozesswetes als Java-Date-Objekt
 Date timestamp
@@ -247,6 +260,7 @@ int state
 ```
 
 Zustand eines Prozesswertes (State) als Bitmaske. Mit den zwei niederwertigsten Bits wird die Qualität kodiert:
+
 ```Groovy
 STATE_QUALITY_BAD = 0x00000000
 STATE_QUALITY_QUESTIONABLE = 0x00000001
@@ -262,6 +276,7 @@ STATE_FIRST_ARCHIVED = 0x00000008
 Für Zeitstempel verwendet der CCU-Historian das Java-Date-Objekt. Es enthält die Anzahl an Millisekunden seit 1.1.1970 UTC. Es ist keiner bestimmten Zeitzone zugeordnet. Die im Betriebsystem eingestellte Zeitzone wird erst bei den Funktionen `parseDate()` oder `formatDate()` (siehe unten) berücksichtigt.
 
 Eigenschaften:
+
 ```Groovy
 // Anzahl an Millisekunden seit 1.1.1970 UTC
 Long time
@@ -269,34 +284,37 @@ Long time
 
 ### Expression (ab V3.4.0)
 
-Ein Expression-Objekt stellt eine berechnete Zeitreihe dar. Diese können über bestimmte Funktionen (z.B. `.differentiate()`) oder Operatoren (z.B. `+-*/`) zu neuen Expression-Objekten kombiniert werden. Sie enthalten noch keine Zeitreiheneinträge wie das TimeSeries-Objekt. Die Zeitreiheneinträge werden erst beim Lesen über `read()` generiert. 
+Ein Expression-Objekt stellt eine berechnete Zeitreihe dar. Diese können über bestimmte Funktionen (z.B. `.differentiate()`) oder Operatoren (z.B. `+-*/`) zu neuen Expression-Objekten kombiniert werden. Sie enthalten noch keine Zeitreiheneinträge wie das TimeSeries-Objekt. Die Zeitreiheneinträge werden erst beim Lesen über `read()` generiert.
 
 Eigenschaften:
+
 ```Groovy
 // Charakteristiken/Merkmale der Zeitreihe (Bitmaske, nur lesend)
 int characteristics
 ```
 
 Die Charakteristiken/Merkmale einer Zeitreihe beeinflussen die Berechnungen und die Darstellung. Dies geschieht in der Regel automatisch:
+
 ```Groovy
 // Der letzte Wert wird bis zur nächsten Abtastung gehalten. Dies sollte für
 // binäre Sensoren (z. B. Schalter) verwendet werden.
-HOLD = 0x0001 
+HOLD = 0x0001
 
 // Der Wert wird zwischen den Abtastung linear interpoliert. Dies sollte für
 // stetige Sensoren (z. B. Temperatur) verwendet werden.
 LINEAR = 0x0002
 
 // Zeigt eine Ereigniszeitreihe an (z.B. für Tastendrücke). Der Zeitstempel
-// ist vom primären Interesse. Der Wert ist in der Regel 1,0. 
-EVENT = 0x0004 
+// ist vom primären Interesse. Der Wert ist in der Regel 1,0.
+EVENT = 0x0004
 
 // Der Wert ist ein stetig steigender Zählerstand (z. B. Energiezähler,
 // Regenzähler).
-COUNTER = 0x0008 
+COUNTER = 0x0008
 ```
 
 Funktionen:
+
 ```Groovy
 // Die Berechnung der Zeitreihe für ein konkretes Zeitinterval wird
 // gestartet. Erst während des Lesens der Einträge über den Iterator
@@ -305,7 +323,7 @@ Iterator<ProcessValue> read(Date begin, Date end)
 
 // Filtert die Zeitreiheneinträge. Zeitreiheneinträge, die nicht das
 // Filterkriterium erfüllen, werden verworfen.
-Expression filter(Predicate<ProcessValue> predicate) 
+Expression filter(Predicate<ProcessValue> predicate)
 
 // Die übergebene Funktion wird für jeden Zeitzeiheneintrag aufgerufen.
 // In der Funktion kann der Wert und der Zustand des Eintrags angepasst
@@ -321,7 +339,7 @@ Expression unaryOperator(UnaryOperator<ProcessValue> operator)
 Expression generate(Function<Date, Double> operator)
 
 // Die Werte der Zeitreihe werden negiert.
-Expression negative() 
+Expression negative()
 
 // Ruft einen binären Operator auf, um zwei Zeitreihen zu kombinieren.
 // Die beiden Zeitreihen sollten das Merkmal LINEAR haben. Allerdings
@@ -344,9 +362,23 @@ Expression multiply(Number constant) // Kurzform: *
 Expression div(Expression other) // Kurzform: /
 Expression div(Number constant) // Kurzform: /
 
+// Die Ergebniszeitreihe hat den Wert 1,0, wenn der Wert dieser Zeitreihe
+// größer als 0,0 bzw. eine andere Zeitreihe bzw. eine Konstante ist,
+// sonst den Wert 0.0. Der Status wird kopiert.
+Expression greaterThanZero()
+Expression greaterThan(Expression other)
+Expression greaterThan(Number constant)
+
+// Die Ergebniszeitreihe hat den Wert 1,0, wenn der Wert dieser Zeitreihe
+// kleiner als 0,0 bzw. eine andere Zeitreihe bzw. eine Konstante ist,
+// sonst den Wert 0.0. Der Status wird kopiert.
+Expression lessThanZero()
+Expression lessThan(Expression other)
+Expression lessThan(Number constant)
+
 // Alle negativen Werte der Zeitreihe werden bei Null abgeschnitten.
-// Die beiden Zeitreihen sollten das Merkmal LINEAR haben. Allerdings
-// werden auch Zeitreihen mit dem Merkmal HOLD automatisch mit linear()
+// Die Zeitreihe sollte das Merkmal LINEAR haben. Allerdings wird
+// auch Zeitreihen mit dem Merkmal HOLD automatisch mit linear()
 // umgewandelt.
 // Die Merkmale der ersten Zeitreihe werden mit dem Merkmal LINEAR
 // gesetzt und HOLD zurückgesetzt zurückgegeben.
@@ -380,7 +412,7 @@ Expression maximum()
 // wie bei aggregate().
 Expression average(Expression intervals)
 // Berechnet den Mittelwert über den gesamten Abfragezeitraum.
-Expression average() 
+Expression average()
 
 // Die Zeitreihe wird neu abgetastet. Zwischenwerte werden linear interpoliert.
 // Ansonsten ist das Verhalten wie bei aggregate().
@@ -395,7 +427,7 @@ Expression count(Expression intervals)
 Expression count()
 
 // Gibt die Ableitung der Zeitreihe zurück. Die Zeiteinheit ist eine Stunde.
-// Die zurückgegebene Zeitreihe hat einen Eintrag weniger. Das Merkmal HOLD 
+// Die zurückgegebene Zeitreihe hat einen Eintrag weniger. Das Merkmal HOLD
 // wird gesetzt und LINEAR wird zurückgesetzt.
 Expression differentiate()
 
@@ -432,6 +464,12 @@ Expression sanitize()
 // auf BAD.
 Expression validate(Number minimum, Number maximum)
 
+// Der Zustand der Zeitreihe wird abhängig von einer zweiten Zeitreihe auf BAD
+// gesetzt. Wenn die zweite Zeitreihe den Zustand BAD besitzt oder einen Wert
+// größer als 0, dann wird der Zustand in der ursprünglichen Zeitreihe
+// ebenfalls auf BAD gesetzt. Der Wert wird nicht verändert.
+Expression badIf(Expression condition)
+
 // Ersetzt Prozesswerte mit Qualität BAD durch den angegebenen Ersatzwert
 // und Qualität QUESTIONABLE.
 Expression replaceBad(Number replacement)
@@ -462,9 +500,9 @@ String formatDate(Date date)
 Date parseDate(String str)
 
 // Zahl, Datum oder anderes Objekt als Zeichenkette ausgeben
-String format(value) 
+String format(value)
 
-// Zeitdauer in Millisekunden formatieren 
+// Zeitdauer in Millisekunden formatieren
 String formatDuration(Long dur)
 ```
 
@@ -473,6 +511,7 @@ String formatDuration(Long dur)
 Die Folgende Funktionen geben [Expression-Objekte](#expression-ab-v340) zurück.
 
 Folgende Zeitreihen sind in erste Linie für die Aggregat-Funktionen (`aggregate()`, `minimum()`, `maximum()`, `average()`) als Intervallquelle bestimmt. Der Wert der Einträge ist immer 1,0.
+
 ```Groovy
 // Diese Zeitreihe enthält jährlich einen Eintrag am 1. Januar, 00:00 Uhr
 // (Lokalzeit).
@@ -498,7 +537,7 @@ Expression hourly()
 Expression everyMinute()
 
 // Diese Zeitreihe enthält Einträge zu Zeitpunkten, die durch den übergebenen
-// Cron-Ausdruck definiert werden (Lokalzeit). 
+// Cron-Ausdruck definiert werden (Lokalzeit).
 Expression cron(String cronText)
 
 // Die Zeitreihe besteht immer aus einem Eintrag am Anfang und am Ende des
@@ -507,6 +546,7 @@ Expression entire()
 ```
 
 Weitere Hilfszeitreihen:
+
 ```Groovy
 // Die Zeitreihe besitzt den Wert firstValue bis zum Zeitpunkt stepTimestamp.
 // Ab dem Zeitpunkt besitzt sie den Wert secondValue.
