@@ -436,6 +436,13 @@ Expression differentiate()
 // gesetzt und HOLD wird zurückgesetzt.
 Expression integrate()
 
+// Die Zeitreihe wird zeitlich verschoben. Bei einer positiven Zeitdauer
+// wird ein älterer Zeitbereich angefragt, und die Zeitstempel auf den
+// aktuellen Zeitbereich verschoben. (Die Kurve wird beispielweise in einer
+// Trend-Darstellung nach rechts verschoben). Die Zeitdauer wird in Stunden
+// angegeben.
+Expression shift(Number duration)
+
 // Heizgradtage (heating degree days) sind ein Maß zur Quantifizierung des
 // Energiebedarfs für die Beheizung eines Gebäudes. Diese Funktion sollte in
 // Verbindung mit der Außenlufttemperatur verwendet werden. Für jeden Tag
