@@ -61,7 +61,7 @@ begin=parseDate("21.5.2023")
 end=parseDate("24.8.2023")
 
 /*
-Zeitreihe berechnen und lesen.
+Zeitreihe berechnen und lesen. In diesem Fall wird die Zeitreihe nur einen Eintrag besitzen.
 */
 mse.read(begin, end)
 ```
