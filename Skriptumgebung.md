@@ -286,6 +286,8 @@ Long time
 
 Ein Expression-Objekt stellt eine berechnete Zeitreihe dar. Diese können über bestimmte Funktionen (z.B. `.differentiate()`) oder Operatoren (z.B. `+-*/`) zu neuen Expression-Objekten kombiniert werden. Sie enthalten noch keine Zeitreiheneinträge wie das TimeSeries-Objekt. Die Zeitreiheneinträge werden erst beim Lesen über `read()` generiert.
 
+Die Erstellung von Expression-Objekten ist im Abschnitt "Vordefinierte berechnete Zeitreihen" weiter unten beschrieben.
+
 Eigenschaften:
 
 ```Groovy
@@ -516,6 +518,21 @@ String formatDuration(Long dur)
 ### Vordefinierte berechnete Zeitreihen (ab V3.4.0)
 
 Die Folgende Funktionen geben [Expression-Objekte](#expression-ab-v340) zurück.
+
+CCU-Historian-Datenpunkte müssen als erstes in ein Expression-Objekt umgewandelt werden, damit sie in Berechnungen verwendet werden können:
+
+```Groovy
+// Ein CCU-Historian-Datenpunkt anhand seiner ID als Expression zurückgeben.
+Expression dataPoint(int historianID)
+
+// Ein Datenpunkt anhand des Interfaces, der Adresse und des Parameternamens
+// (z.B. "BidCos-RF.GEQ0000000:1.BRIGHTNESS") auswählen.
+Expression dataPoint(String itfAddrIdent)
+
+// Wenn ein DataPoint-Objekt (siehe oben) vorliegt, kann auch dieses verwendet
+// werden.
+Expression dataPoint(DataPoint dp)
+```
 
 Folgende Zeitreihen sind in erste Linie für die Aggregat-Funktionen (`aggregate()`, `minimum()`, `maximum()`, `average()`) als Intervallquelle bestimmt. Der Wert der Einträge ist immer 1,0.
 
