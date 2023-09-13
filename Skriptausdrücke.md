@@ -65,3 +65,10 @@ Zeitreihe berechnen und lesen.
 */
 mse.read(begin, end)
 ```
+
+Beispielausgabe des Skripts:
+```
+2023-05-21 00:00:00.000, 171.1643907965838, 2
+```
+
+(Für den angegebenen Zeitbereich wurde der Wert 171,16 kWh ermittelt.)
