@@ -910,6 +910,8 @@ setzen:
 | ------------------------------------------ | -------------------------- | ----------------------------------------------- |
 | devices.device1.plugin1.type | Option muss gesetzt werden | Zulässige Plug-In-Typen sind z.B.: CUXD, HMWLGW |
 
+Hinweis für die Anbindung des CUxD: Falls der CCU-Historian nicht zusammen mit dem CUxD auf der CCU betrieben wird, muss in der CCU-Firewall zusätzlich der Port 8701 freigeschaltet werden. Zudem ist der Netzwerkzugriff auf die BINRPC-Schnittstelle des CUxD durch die Konfigurationsoption ACCESS-RPC (s.a. Handbuch des CUxD) zu ermöglichen.
+
 ### Optionen für eine CCU1/2/3 und RaspberryMatic mit Funkmodul
 
 In diesem Abschnitt sind die zusätzlichen Konfigurationsoptionen für ein
