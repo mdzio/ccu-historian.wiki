@@ -100,6 +100,25 @@ history.h2.sql   history.mv.db    history.mv.txt
 Starting CCU-Historian... OK
 ```
 
+Deinstallation über die Konsole:
+```
+/usr/local/etc/config/rc.d/ccu-historian uninstall
+```
+
+Deinstallation über die Konsole, falls das obige Kommando nicht durchläuft:
+
+Prozess-ID vom CCU-Historian heraus finden:
+```
+pgrep -f ccu-historian
+```
+
+Prozess beenden (Prozess-ID ersetzen):
+```
+kill -9 Prozess-ID
+```
+
+Und dann noch einmal _uninstall_ (siehe oben) ausführen.
+
 ## Datenbankzugriff über die Web-Konsole
 
 Über den Menüeintrag _Datenbank_ kann die Web-Konsole der eingebetteten Datenbank geöffnet werden. Vorab ist sicherzustellen, dass der Port 8083 in der Firewall der CCU3/RaspberryMatic freigeschaltet ist. Folgende Einstellungen sind vorzunehmen:
