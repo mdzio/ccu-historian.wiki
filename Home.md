@@ -827,7 +827,7 @@ Bei `true` werden die aktuellen Werte der Datenpunkte inkl. Zeitstempel zusätzl
 <td>false</td>
 <td>
 
-Bei `true` werden die Trend-Grafiken als SVG generiert. Allerdings gibt es Einschränkungen: Die Web-Browser-Kompatibilität ist noch nicht ganz gegeben. Der Edge-Browser stellt beispielweise eine leere Trend-Grafik überhaupt nicht dar. Bei großen Zeitbereichen mit vielen Zeitreiheneinträgen wird die Dateigröße der SVG-Vektorgrafik sehr hoch.
+Bei `true` werden die Trend-Grafiken als SVG generiert. Allerdings gibt es Einschränkungen: Die Web-Browser-Kompatibilität ist noch nicht ganz gegeben. Der Edge-Browser stellt beispielweise eine leere Trend-Grafik überhaupt nicht dar. Bei großen Zeitbereichen mit vielen Zeitreiheneinträgen wird die Dateigröße der SVG-Vektorgrafik sehr hoch. Hinweis: Diese Funktionalität wird nicht weiter gepflegt.
 
 </td>
 </tr>
