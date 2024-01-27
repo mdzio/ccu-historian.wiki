@@ -150,10 +150,4 @@ devices.device1.plugin3.type=CUXD          // für CUxD-Geräte
 
 ## Speicherverbrauch verringern
 
-Der Speicherverbrauch des CCU-Historians kann verringert werden. Allerdings wird dadurch auch die Trend-Anzeige langsamer, und es können nicht so große Zeitbereiche angezeigt werden. Dazu muss die Datei `/usr/local/etc/config/rc.d/ccu-historian` auf der CCU angepasst werden.
-
-In der Zeile 61
-```
-    start-stop-daemon -S -q -b -m -p /var/run/${ADDON_ID}.pid --exec ${JAVA_BIN} -- -Xmx512m -Djava.util.prefs.userRoot=${ADDON_DIR} -Djava.util.prefs.systemRoot=${ADDON_DIR} -jar ${ADDON_DIR}/ccu-historian/ccu-historian.jar -config ${ADDON_DIR}/ccu-historian.config -loglevel off
-```
-die Option `-Xmx512m` durch `-Xmx256m` ersetzen.
+Der Speicherverbrauch des CCU-Historians kann verringert werden. Allerdings wird dadurch auch die Trend-Anzeige langsamer, und es können nicht so große Zeitbereiche angezeigt werden. Dazu muss die Datei `/usr/local/etc/config/rc.d/ccu-historian` auf der CCU angepasst werden. In dieser Datei nach `-Xmx` suchen und 512 durch 256 (notfalls auch 196 oder 128) ersetzen. Diese Datei wird mit jedem Update auf den Standard 512 zurückgesetzt.
