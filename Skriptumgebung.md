@@ -332,6 +332,13 @@ Expression filter(Predicate<ProcessValue> predicate)
 // werden.
 Expression unaryOperator(UnaryOperator<ProcessValue> operator)
 
+// Dies ist eine Komfortfunktion für unaryOperator. Die übergebene
+// Funktion arbeitet direkt mit dem Double-Wert. NaN, Infinity und
+// Exceptions werden automatisch in einen ProcessValue mit Status BAD
+// umgewandelt.
+// Beispiel: a.map( y -> 1/y )
+Expression map(DoubleUnaryOperator operator) 
+
 // Vereinfachung von unaryOperator() zur Erzeugung einer Zeitreihe über
 // eine Funktion, die einen Prozesswert in Abhängigkeit vom Zeitstempel
 // berechnet.
@@ -351,6 +358,13 @@ Expression negative()
 // Die Merkmale der ersten Zeitreihe werden mit dem Merkmal LINEAR
 // gesetzt und HOLD zurückgesetzt zurückgegeben.
 Expression binaryOperator(Expression other, BinaryOperator<ProcessValue> operator)
+
+// Dies ist eine Komfortfunktion für binaryOperator. Die übergebene
+// Funktion arbeitet direkt auf den Double-Werten. NaN, Infinity und
+// Ausnahmen werden automatisch in ein ProcessValue mit Status BAD
+// umgewandelt.
+// Beispiel: a.combine(b, (xa, xb) -> xa+1/xb )
+Expression combine(Expression other, DoubleBinaryOperator operator)
 
 Expression plus(Expression other) // Kurzform: +
 Expression plus(Number constant) // Kurzform: +
