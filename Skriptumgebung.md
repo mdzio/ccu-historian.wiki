@@ -538,14 +538,17 @@ CCU-Historian-Datenpunkte müssen als erstes in ein Expression-Objekt umgewandel
 ```Groovy
 // Ein CCU-Historian-Datenpunkt anhand seiner ID als Expression zurückgeben.
 Expression dataPoint(int historianID)
+Expression DP(int historianID)
 
 // Ein Datenpunkt anhand des Interfaces, der Adresse und des Parameternamens
 // (z.B. "BidCos-RF.GEQ0000000:1.BRIGHTNESS") auswählen.
 Expression dataPoint(String itfAddrIdent)
+Expression DP(String itfAddrIdent)
 
 // Wenn ein DataPoint-Objekt (siehe oben) vorliegt, kann auch dieses verwendet
 // werden.
 Expression dataPoint(DataPoint dp)
+Expression DP(DataPoint dp)
 ```
 
 Folgende Zeitreihen sind in erste Linie für die Aggregat-Funktionen (`aggregate()`, `minimum()`, `maximum()`, `average()`) als Intervallquelle bestimmt. Der Wert der Einträge ist immer 1,0.
