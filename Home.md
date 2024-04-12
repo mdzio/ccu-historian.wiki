@@ -148,7 +148,7 @@ Im Folgenden wird die Umsetzung der einzelnen Ziele näher erläutert:
 
 Der CCU-Historian ist in der Programmiersprache *Groovy*
 (<http://www.groovy-lang.org/>) implementiert und benötigt für die
-Ausführung *Java* in der Version 7. Er ist damit plattformunabhängig
+Ausführung *Java* mindestens in der Version 11. Er ist damit plattformunabhängig
 und kann somit auch z.B. unter Linux eingesetzt werden.
 
 Um die zusätzliche Installation einer Datenbank zu vermeiden, wurde die
@@ -453,7 +453,7 @@ gestartet werden.
 
 ### Paket für Synology NAS
 
-Das Paket besitzt einen Dateinamen in der Form `ccu-historian-X.Y.Z.spk` für die DSM Version 6 und einen Dateinamen in der Form `ccu-historian-dsm7-x.y.z-noarch.spk` für die DSM Version 7. Es wird über die Synology DSM Oberfläche installiert. Zusätzlich muss ein Java-Paket (min. Version 8) installiert sein.
+Das Paket besitzt einen Dateinamen in der Form `ccu-historian-X.Y.Z.spk` für die DSM Version 6 und einen Dateinamen in der Form `ccu-historian-dsm7-x.y.z-noarch.spk` für die DSM Version 7. Es wird über die Synology DSM Oberfläche installiert. Zusätzlich muss ein Java-Paket (min. Version 11) installiert sein.
 
 Falls die Trend-Grafiken auf DSM Version 6 nicht angezeigt werden, so muss das Java-Paket manuell auf der Synology aktualisiert werden.
 
@@ -486,7 +486,7 @@ folgende Systemvoraussetzungen erfüllen:
 | CPU                   | 1 GHz, 2 Kerne        | 2 GHz, 2 Kerne |
 | RAM                   | 1 GByte               | 2 GByte        |
 | Festplatte / SD-Karte | 1 GByte/Jahr/Zentrale |                |
-| Java                  | Version 8             |                |
+| Java                  | Version 11            |                |
 
 ## Update einer vorhandenen Installation
 
