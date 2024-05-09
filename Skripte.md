@@ -595,18 +595,20 @@ if (timeSeries.size>0) {
 Dieses Skript kann erst ab Version 3.3.0 ausgeführt werden. 
 
 ```Groovy
-// *** Manuelle Ablesungen einfügen V1.0.0 ***
+// *** Manuelle Ablesungen einfügen V1.0.1 ***
 
-def timestamp="01.09.2022 21:30"
+def timestamp="09.05.2024 10:15"
 def readings=[
-  9209.5,
-  139.763,
-  289.272
+  2940,
+  1404.5582,
+  953.656,
+  259,
 ]
 def dataPoints=[
   "User.000001:1.COUNTER", // Strom
   "User.000001:2.COUNTER", // Wasser
-  "User.000001:3.COUNTER"  // Gas
+  "User.000001:3.COUNTER", // Gas
+  "User.000001:4.COUNTER", // Strom Einspeisung
 ]
 
 // *** Skript ***
