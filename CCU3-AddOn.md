@@ -9,6 +9,14 @@ Dateien des CCU-Historians auf der CCU3/RaspberryMatic nach der Installation des
 * Log-Dateien: /var/log/ccu-historian-*.log
 * Start-/Stop-Skript: /usr/local/etc/config/rc.d/ccu-historian
 
+### Startskript
+
+Das Startskript `/usr/local/etc/config/rc.d/ccu-historian` erstellt beim ersten Start des CCU-Historians die Konfigurationsdatei `/usr/local/addons/ccu-historian/ccu-historian.config`.
+
+Bei jedem Start wird die IP-Adresse der CCU, falls diese sich geändert hat, in der Konfigurationsdatei aktualisiert. Dies kann unterbunden werden, wenn eine Datei `/usr/local/addons/ccu-historian/DISABLE_CONFIG_UPDATE` angelegt wird (z.B. mit `touch /usr/local/addons/ccu-historian/DISABLE_CONFIG_UPDATE`)
+
+## Kommandozeilenbefehle
+
 Auf der Kommandozeile/Konsole des RaspberryMarics können folgende Befehle verwendet werden:
 
 Stoppen des CCU-Historian:
