@@ -548,10 +548,10 @@ gesetzt wird, muss unter **Linux** als Pfadtrennzeichen ein Schrägstrich
 
 Unter **Windows** muss der rückwärtige Schrägstrich `\` in Pfaden
 verdoppelt werden, da er eine Sonderfunktion besitzt.  
-Beispiel: Der Pfad `C:\CCU-Historian\Backup\%Y-w%W.zip` für die
+Beispiel: Der Pfad `C:\CCU-Historian\Backup\%X-w%W.zip` für die
 Option `database.backup` muss wie folgt gesetzt werden:
 ```
-database.backup='C:\\CCU-Historian\\Backup\\%Y-w%W.zip'
+database.backup='C:\\CCU-Historian\\Backup\\%X-w%W.zip'
 ```
 Relative Pfade beginnen mit Punkt und Schrägstrich `./` und werden vom
 Verzeichnis der Datei `ccu-Historian.jar` aus ausgewertet.
@@ -1060,6 +1060,7 @@ Die verwendbaren Platzhalter haben folgende Bedeutungen:
 | Platzhalter | Bedeutung                                     |
 | ----------- | --------------------------------------------- |
 | %Y          | Jahr (4-stellig)                              |
+| %X          | Wochenjahr (4-stellig), verwendbar mit %W     |
 | %M          | Monat (2-stellig)                             |
 | %D          | Tag im Monat (2-stellig)                      |
 | %W          | Woche im Jahr (2-stellig)                     |
@@ -1097,7 +1098,7 @@ erstellt. Die erstellten Dateien sind z.B.: `db_2014-04-30.zip`,
 `db_2014-05-01.zip`, `db_2014-05-02.zip`, usw.
 
 ```
-database.backup='L:\\Backups\\%Y-w%W.gz'
+database.backup='L:\\Backups\\%X-w%W.gz'
 ```
 Das ist ein Beispiel mit Windows-Pfadangaben. Es wird am Beginn jeder Woche (jeden Montag um 00:00 Uhr) eine
 GZIP-komprimierte Backup-Datei erstellt. Die erstellten Dateien sind
