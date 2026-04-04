@@ -1324,8 +1324,8 @@ Die Ausgabe sieht wie folgt aus:
 usage: ccu-historian [options]
 options:
  -clean <date>          deletes all time series entries before the
-                        specified date (format is DD.MM.YYYY or
-                        YYYY-MM-DD) and then shuts down
+                        specified date (e.g. DD.MM.YYYY, YYYY-MM-DD or -xM
+                        for x months ago) and then shuts down
  -compact               compacts the database and then shuts down
  -config <file>         changes the path to the configuration file
  -createscript <file>   dumps the database to a file as SQL scipt and then
@@ -1357,7 +1357,7 @@ options:
 <td>-</td>
 <td>
 
-Löscht alle Zeitreiheneinträge vor dem angegebenen Datum (Datumsformat Tag.Monat.Jahr oder Jahr-Monat-Tag) und beendet sich dann.
+Löscht alle Zeitreiheneinträge vor dem angegebenen Datum und beendet sich dann. Folgende Datumsformate werden u.a. unterstützt: YYYY-MM-DD, DD.MM.YYYY. Relative Datumsformate können ebenfalls angegeben werden, z.B. `-6M` für 6 Monate zurück. Alle unterstützten Format sind im Abschnitt [Export von Zeitreihen](#export-von-zeitreihen) (siehe Parameter `b` und `e`) beschrieben.
 
 </td>
 </tr>
