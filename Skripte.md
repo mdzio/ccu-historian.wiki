@@ -623,6 +623,31 @@ readings.eachWithIndex { reading, idx ->
 println "Fertig"
 ```
 
+## Zählerablesungen löschen
+
+```
+// *** Einträge löschen V1.0.0 ***
+
+def timestamp="27.05.2024 18:40"
+def dataPoints=[
+  "User.000001:1.COUNTER", // Strom
+  "User.000001:2.COUNTER", // Wasser
+  "User.000001:3.COUNTER", // Gas
+  "User.000001:4.COUNTER", // Strom Einspeisung
+]
+
+// *** Skript ***
+
+def ts=parseDate(timestamp)
+def ts2=new Date(ts.time+1)
+dataPoints.each { id -> 
+  def dp=database.getDataPoint(new DataPointIdentifier(id))
+  def cnt=database.deleteTimeSeries(dp, ts, ts2)
+  println "$id: $cnt gelöscht"
+}
+println "Fertig"
+```
+ 
 ## Meta-Informationen aus der CCU zu einem Datenpunkt korrigieren
 
 Die CCU meldet für einige wenige Datenpunkte keine oder falsche Meta-Informationen (z.B. Min, Max, Einheit). Das kann bei der Trend-Darstellung unschön sein, da der CCU-Historian diese Daten für die Darstellung verwendet. Datenpunkte mit der gleichen Einheit werden z.B. auf dieselbe Skala gesetzt. Mit folgenden Skript können die Meta-Daten korrigiert werden.
