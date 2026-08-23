@@ -13,7 +13,7 @@
   * [systemd Unit-Datei](#systemd-unit-datei)
   * [Zeitzone anpassen](#zeitzone-anpassen)
   * [Zahlenformat anpassen](#zahlenformat-anpassen)
-* [Installation als Add-On auf einer CCU3 oder RaspberryMatic](CCU3-AddOn)
+* [Installation als Add-On auf einer CCU3 oder [OpenCCU](https://openccu.de)](CCU3-AddOn)
   * [CCU-Dateitransfer und Konsolenzugriff (siehe CCU-Jack)](https://github.com/mdzio/ccu-jack/wiki/CCU-Dateitransfer-und-Konsolenzugriff) 
 * [Trend-Grafiken in der Android App MQTT-Dash](MQTT-Dash)
 * [Skripte](skripte)

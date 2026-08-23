@@ -30,14 +30,14 @@ Autor dieses Handbuchs ist Mathias Dzionsko. Dieses Handbuch steht unter folgend
   * [Installationspakete](#installationspakete)
     * [Allgemeines Paket](#allgemeines-paket)
     * [Paket für Synology NAS](#paket-für-synology-nas)
-    * [Paket für CCU3 und RaspberryMatic](#paket-für-ccu3-und-raspberrymatic)
+    * [Paket für CCU3 und OpenCCU](#paket-für-ccu3-und-openccu)
   * [Systemvoraussetzungen](#systemvoraussetzungen)
   * [Update einer vorhandenen Installation](#update-einer-vorhandenen-installation)
   * [Sicherungskopie der Datenbank erstellen](#sicherungskopie-der-datenbank-erstellen)
 * [Konfiguration](#konfiguration)
   * [Liste aller Optionen](#liste-aller-optionen)
   * [Konfiguration der angeschlossenen Geräte](#konfiguration-der-angeschlossenen-geräte)
-    * [Optionen für eine CCU1/2/3 und RaspberryMatic mit Funkmodul](#optionen-für-eine-ccu123-und-raspberrymatic-mit-funkmodul)
+    * [Optionen für eine CCU1/2/3 und OpenCCU mit Funkmodul](#optionen-für-eine-ccu123-und-openccu-mit-funkmodul)
     * [Optionen für OCCU-basierte Zentralen](#optionen-für-occu-basierte-zentralen)
     * [Optionen für eine XMLRPC- bzw. BINRPC-Schnittstelle](#optionen-für-eine-xmlrpc--bzw-binrpc-schnittstelle)
     * [Beispiele](#beispiele)
@@ -356,7 +356,7 @@ devices.device1.watchdogProgram='Überwachung Historian'
 
 Die vorgegebene Zykluszeit von 5 Minuten kann bei Bedarf abgeändert werden. Die
 Zykluszeit wird in Millisekunden angegeben (s.a. 
-[Optionen für eine CCU1/2/3 und RaspberryMatic mit Funkmodul](#optionen-für-eine-ccu123-und-raspberrymatic-mit-funkmodul)).
+[Optionen für eine CCU1/2/3 und OpenCCU mit Funkmodul](#optionen-für-eine-ccu123-und-openccu-mit-funkmodul)).
 Beispiel für 10 Minuten:
 
 ```
@@ -434,7 +434,7 @@ Zusätzliche Kennzeichnung des ersten archivierten Wertes nachdem der CCU-Histor
 Für den CCU-Historian existieren verschiedene Installationspakete: Es
 wird ein allgemeines Paket angeboten, das auf jeder Plattform, das die
 Systemvoraussetzungen erfüllt, lauffähig ist. Und für bestimmte Geräte
-(z.B. Synology NAS, RaspberryMatic) werden Pakete angeboten, die den
+(z.B. Synology NAS, OpenCCU) werden Pakete angeboten, die den
 dort bereit gestellten Installationsmechanismus verwenden, und daher
 einfacher zu installieren sind.
 
@@ -459,7 +459,7 @@ Falls die Trend-Grafiken auf DSM Version 6 nicht angezeigt werden, so muss das J
 
 Für die DSM Version 7 kann das Java-Paket [Unofficial Java Installer](https://github.com/rednoah/java-installer) verwendet werden. Allerdings fehlen in diesem Paket noch Dateien für Schriftarten. Nachträglich können sie mit [dieser Anleitung](https://github.com/mdzio/ccu-historian/issues/261#issuecomment-861230407) installiert werden. Als Quellpaket für die Schriftarten sollte auf der Seite [Java-Downloads für alle Betriebssysteme](https://java.com/de/download/manual.jsp) im Abschnitt "Linux" das Paket "Linux" ausgewählt werden.
 
-### Paket für CCU3 und RaspberryMatic
+### Paket für CCU3 und OpenCCU
 
 Das Paket besitzt einen Dateinamen in der Form `ccu-historian-addon-X.Y.Z.tar.gz`. Es wird über die CCU Web-UI installiert.
 
@@ -469,7 +469,7 @@ Weitere Informationen zur Installation als Add-On sind bei den [Tipps & Tricks](
 
 **Für den Betrieb muss ein USB-Stick an der Zentrale angeschlossen sein.**
 
-Falls der USB-Stick mit dem Dateisystem FAT32 formatiert ist, ist die Datenbankgröße auf 4 GB beschränkt. Gerade die CCU-Software [RaspberryMatic](https://raspberrymatic.de) unterstützt noch weitere Dateisysteme, die besser verwendet werden sollten: 
+Falls der USB-Stick mit dem Dateisystem FAT32 formatiert ist, ist die Datenbankgröße auf 4 GB beschränkt. Gerade die CCU-Software OpenCCU unterstützt noch weitere Dateisysteme, die besser verwendet werden sollten: 
 1. F2FS (speziell für USB-Sticks und SD-Karten)
 2. EXT4 oder EXT3
 3. NTFS
@@ -890,7 +890,7 @@ Die verschiedenen Gerätetypen sind weiter unten näher beschrieben.</td>
 </tbody>
 </table>
 
-Hinweis: Für RaspberryMatic mit Funkmodul (RPI-RF-MOD oder HM-MOD-RPI-PCB) ist der Gerätetyp CCU3 zu setzen. Wird RaspberryMatic ohne eines dieser Funkmodule betrieben, muss der Typ CUSTOM_CCU verwendet werden (siehe auch [Optionen für OCCU-basierte Zentralen](#optionen-für-occu-basierte-zentralen)).
+Hinweis: Für OpenCCU mit Funkmodul (RPI-RF-MOD oder HM-MOD-RPI-PCB) ist der Gerätetyp CCU3 zu setzen. Wird OpenCCU ohne eines dieser Funkmodule betrieben, muss der Typ CUSTOM_CCU verwendet werden (siehe auch [Optionen für OCCU-basierte Zentralen](#optionen-für-occu-basierte-zentralen)).
 
 Ein Gerät kann eventuell durch zusätzliche Hardware und/oder Software
 erweitert werden. Zum Beispiel kann eine CCU1 mit der Software *CUxD*
@@ -912,10 +912,10 @@ setzen:
 
 Hinweis für die Anbindung des CUxD: Falls der CCU-Historian nicht zusammen mit dem CUxD auf der CCU betrieben wird, muss in der CCU-Firewall zusätzlich der Port 8701 freigeschaltet werden. Zudem ist der Netzwerkzugriff auf die BINRPC-Schnittstelle des CUxD durch die Konfigurationsoption ACCESS-RPC (s.a. Handbuch des CUxD) zu ermöglichen.
 
-### Optionen für eine CCU1/2/3 und RaspberryMatic mit Funkmodul
+### Optionen für eine CCU1/2/3 und OpenCCU mit Funkmodul
 
 In diesem Abschnitt sind die zusätzlichen Konfigurationsoptionen für ein
-Gerät vom Typ CCU1/2/3 und RaspberryMatic mit Funkmodul (RPI-RF-MOD oder HM-MOD-RPI-PCB) beschrieben.
+Gerät vom Typ CCU1/2/3 und OpenCCU mit Funkmodul (RPI-RF-MOD oder HM-MOD-RPI-PCB) beschrieben.
 
 | Optionsname                            | Standardwert | Beschreibung                                                                                                                                                                                                                       |
 | -------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -941,7 +941,7 @@ Der authentifizierte Zugriff auf die CCU-Schnittstellen kann in der _Systemsteue
 
 OCCU-basierte Zentralen, die nicht exakt in ihren Schnittstellen einer
 CCU1, CCU2 oder CCU3 entsprechen, müssen als `CUSTOM_CCU` konfiguriert werden.
-Dazu zählt beispielweise *RaspberryMatic*, wenn es ohne eines dieser 
+Dazu zählt beispielweise *OpenCCU*, wenn es ohne eines dieser 
 Funkmodule RPI-RF-MOD oder HM-MOD-RPI-PCB betrieben wird. Dann ist der Schnittstellenprozess für
 HM-IP nicht verfügbar.
 
@@ -951,7 +951,7 @@ als Plug-In konfiguriert werden. Folgende Plug-Ins stehen zur Verfügung:
 `HMIP_RF`, `JACK` (für den [CCU-Jack](https://github.com/mdzio/ccu-jack)).
 
 Beispiel:  
-*RaspberryMatic* ohne Funkmodul-Aufsatz aber mit Funk-LAN Gateway
+*OpenCCU* ohne Funkmodul-Aufsatz aber mit Funk-LAN Gateway
 (HM-LGW-O-TW-W-EU)
 ```
 devices.device1.type=CUSTOM_CCU
@@ -960,7 +960,7 @@ devices.device1.plugin1.type=BIDCOS_RF
 ```
 
 Beispiel:  
-*RaspberryMatic* ohne Funkmodul-Aufsatz aber mit Funk-LAN Gateway
+*OpenCCU* ohne Funkmodul-Aufsatz aber mit Funk-LAN Gateway
 (HM-LGW-O-TW-W-EU), Wired-LAN Gateway (HMW-LGW-O-DR-GS-EU) und CUxD
 ```
 devices.device1.type=CUSTOM_CCU
@@ -1215,7 +1215,7 @@ CCU-Historian auch die CCU erreichen kann. In der folgenden Beispielkonfiguratio
     einem Neustart der CCU aktiv!
   - Zur Fehlersuche sollte die CCU-Firewall auf *Vollzugriff*
     eingestellt werden!
-  - Ab der CCU3 Firmware Version **3.41.7** und RaspberryMatic Verion **3.41.11.20181124**
+  - Ab der CCU3 Firmware Version **3.41.7** und OpenCCU Version **3.41.11.20181124**
     muss ein CCU-Benutzer inkl. Passwort in der Konfigurationsdatei des CCU-Historians angegeben
     werden (s.a. [Optionen für eine CCU1/2/3](#optionen-für-eine-ccu123)). Alternativ kann
     die Authentifizierung in der CCU abgeschaltet werden: Das Häkchen bei *Einstellungen*
@@ -1225,7 +1225,7 @@ CCU-Historian auch die CCU erreichen kann. In der folgenden Beispielkonfiguratio
 
 ###  Firewall-Einstellungen bei AddOn-Installation
 
-Falls der CCU-Historian auf einer *CCU3* oder *RaspberryMatic* als AddOn installiert
+Falls der CCU-Historian auf einer *CCU3* oder *OpenCCU* als AddOn installiert
 wurde, muss die Firewall wie folgt eingestellt werden:
 
 ![](./media/ccu3-firewall.png)
@@ -2771,7 +2771,7 @@ Zurzeit unterstützte Aggregate:
 | first   | Erster Wert        |
 | last    | Letzter Wert       |
 
-Im Folgenden sind Beispiele in HM-Skript für eine CCU3 (bzw. RaspberryMatic) aufgelistet. `192.168.0.4:8080` ist IP-Adresse und Portnummer des CCU-Historians. 
+Im Folgenden sind Beispiele in HM-Skript für eine CCU3 (bzw. OpenCCU) aufgelistet. `192.168.0.4:8080` ist IP-Adresse und Portnummer des CCU-Historians. 
 
 Durchschnittswert der letzten 24 Stunden des Datenpunkts mit der ID 736:
 ```

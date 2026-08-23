@@ -1,8 +1,8 @@
-# Installation als Add-On auf einer CCU3 oder RaspberryMatic
+# Installation als Add-On auf einer CCU3 oder [OpenCCU](https://openccu.de)
 
 ## Allgemeines 
 
-Dateien des CCU-Historians auf der CCU3/RaspberryMatic nach der Installation des Add-Ons:
+Dateien des CCU-Historians auf der CCU3/OpenCCU nach der Installation des Add-Ons:
 * Hauptverzeichnis: /usr/local/addons/ccu-historian/ccu-historian
 * Datenbankverzeichnis (auf dem USB-Stick): /media/usb0/ccu-historian 
 * Konfigurationsdatei: /usr/local/addons/ccu-historian/ccu-historian.config
@@ -17,7 +17,7 @@ Bei jedem Start wird die IP-Adresse der CCU, falls diese sich geändert hat, in 
 
 ## Kommandozeilenbefehle
 
-Auf der Kommandozeile/Konsole des RaspberryMarics können folgende Befehle verwendet werden:
+Auf der Kommandozeile/Konsole der CCU3/OpenCCU können folgende Befehle verwendet werden:
 
 Stoppen des CCU-Historian:
 ```
@@ -40,7 +40,7 @@ Das Ende der Log-Dateien anschauen:
 ...
 ```
 
-Die Konfiguration editieren. Der [Editor VI](https://de.wikipedia.org/wiki/Vi) ist gewöhnungsbedürftig. Zurzeit bringt die CCU3/RaspberryMatic aber keinen anderen Editor mit:
+Die Konfiguration editieren. Der [Editor VI](https://de.wikipedia.org/wiki/Vi) ist gewöhnungsbedürftig. Zurzeit bringt die CCU3/OpenCCU aber keinen anderen Editor mit:
 ```
 vi /usr/local/addons/ccu-historian/ccu-historian.config
 ```
@@ -129,15 +129,15 @@ Und dann noch einmal _uninstall_ (siehe oben) ausführen.
 
 ## Datenbankzugriff über die Web-Konsole
 
-Über den Menüeintrag _Datenbank_ kann die Web-Konsole der eingebetteten Datenbank geöffnet werden. Vorab ist sicherzustellen, dass der Port 8083 in der Firewall der CCU3/RaspberryMatic freigeschaltet ist. Folgende Einstellungen sind vorzunehmen:
+Über den Menüeintrag _Datenbank_ kann die Web-Konsole der eingebetteten Datenbank geöffnet werden. Vorab ist sicherzustellen, dass der Port 8083 in der Firewall der CCU3/OpenCCU freigeschaltet ist. Folgende Einstellungen sind vorzunehmen:
 
 ![](media/ccu3-addon-database.png)
 
 Das einzugebende Passwort ist der Konfigurationsoption _database.password_ (Standard: ccu-historian) zu entnehmen.
 
-## RaspberryMatic *mit* Funk-LAN Gateway (HM-LGW-O-TW-W-EU) und *ohne* Funkmodul (HM-MOD-RPI-PCB)
+## OpenCCU *mit* Funk-LAN Gateway (HM-LGW-O-TW-W-EU) und *ohne* Funkmodul (HM-MOD-RPI-PCB)
 
-Falls RaspberryMatic in der o.g. Konfiguration betrieben wird, so wird der HM-IP-Schnittstellenprozess nicht gestartet, da das Funk-LAN Gateway kein HM-IP unterstützt. RaspberryMatic ist damit für Fremd-Software nicht mehr kompatibel zur CCU2.
+Falls OpenCCU in der o.g. Konfiguration betrieben wird, so wird der HM-IP-Schnittstellenprozess nicht gestartet, da das Funk-LAN Gateway kein HM-IP unterstützt. OpenCCU ist damit für Fremd-Software nicht mehr kompatibel zur CCU2.
 
 Deshalb darf in diesem Fall auch **nicht** mehr eine CCU2 im CCU-Historian konfiguriert werden:
 ```
